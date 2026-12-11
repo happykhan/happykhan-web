@@ -30,11 +30,20 @@ export default function HomePage() {
           </div>
           <div className={styles.portrait}>
             <Image
+              className={styles.dayPortrait}
               src="/images/nabil-interview-colour.webp"
               alt="Nabil-Fareed Alikhan beside a window, wearing glasses and a bow tie"
               fill
               sizes="(max-width: 680px) 100vw, 74vw"
               preload
+            />
+            <Image
+              className={styles.nightPortrait}
+              src="/images/nabil-interview-candlelit.webp"
+              alt="Nabil-Fareed Alikhan beside a candlelit window at night, wearing glasses and a bow tie"
+              fill
+              sizes="(max-width: 680px) 100vw, 74vw"
+              fetchPriority="high"
             />
           </div>
         </div>
