@@ -27,7 +27,6 @@ html.dark {
   --bow-tie-red: color-mix(in srgb, var(--red) 84%, var(--cream));
   --masthead-bg: var(--navy);
   --hero-bg: var(--navy);
-  --hero-image-opacity: 1;
   --figure-frame: #fff;
   --paper: var(--cream);
   --ink: var(--navy);
@@ -60,7 +59,6 @@ html.dark {
   color-scheme: dark;
   --masthead-bg: #0b121a;
   --hero-bg: #0e1b28;
-  --hero-image-opacity: 0.88;
   --figure-frame: var(--color-bg-secondary);
   --paper: #101820;
   --ink: #f1ede6;
