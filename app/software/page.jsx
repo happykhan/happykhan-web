@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 export const metadata = pageMetadata({
   title: 'Software',
-  description: 'Bioinformatics software by Nabil-Fareed Alikhan and collaborators, including BRIG, EnteroBase, GrapeTree and the Genomics Costing Tool.',
+  description: 'Bioinformatics software by Nabil-Fareed Alikhan and collaborators, including BRIG, EnteroBase, GrapeTree, QC.watch and the Genomics Costing Tool.',
   path: '/software',
 })
 
@@ -29,6 +29,12 @@ const softwareList = [
     description:
       "An experiment in running established bioinformatics tools entirely in the browser via WebAssembly. Tools including minimap2, Mash, and samtools are cross-compiled to run client-side with no installation, no server uploads, and near-native performance.",
     url: "https://genomicx.org/",
+  },
+  {
+    title: "QC.watch (formerly QualiBact)",
+    description:
+      "A versioned resource for assessing bacterial genome assemblies. It publishes species-specific quality thresholds that help laboratories and researchers flag assemblies for further review. Thresholds can change as new data become available.",
+    url: "https://www.qc.watch/",
   },
   {
     title: "Genomics Costing Tool",
