@@ -123,6 +123,7 @@
 }
 
 .portrait {
+  --portrait-position: 70% 24%;
   position: absolute;
   z-index: -1;
   inset: 0 0 0 26%;
@@ -131,9 +132,6 @@
 
 .sitePage .portrait img {
   display: block;
-  object-fit: cover;
-  object-position: 70% 24%;
-  opacity: 1;
   border-radius: 0;
 }
 
@@ -143,8 +141,8 @@
 }
 
 :global(html.dark) .sitePage .portrait .nightPortrait {
+  --portrait-position: 90% 24%;
   display: block;
-  object-position: 90% 24%;
 }
 
 .contact {
@@ -231,8 +229,8 @@
     height: 325px;
     mask-image: linear-gradient(black 50%, transparent 94%);
   }
-  .sitePage .portrait img,
-  :global(html.dark) .sitePage .portrait .nightPortrait { object-position: 94% 18%; }
+  .portrait,
+  :global(html.dark) .sitePage .portrait .nightPortrait { --portrait-position: 94% 18%; }
   .introduction h1 { font-size: clamp(2.33rem, 10.2vw, 4rem); }
   .role { margin-top: 0.7rem; }
   .promise { margin-top: 0.8rem; }

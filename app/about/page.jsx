@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { readPage } from '@/lib/content.mjs'
+import PreviewImage from '@/components/PreviewImage'
 
 export const metadata = pageMetadata({
   title: 'About',
@@ -8,7 +9,9 @@ export const metadata = pageMetadata({
 })
 
 export default async function AboutPage() {
-  const { frontmatter, content } = await readPage('about')
+  const { frontmatter, content } = await readPage('about', {
+    img: props => <PreviewImage {...props} sizes="(max-width: 768px) 100vw, 720px" />,
+  })
   const contact = await readPage('contact')
   
   return (

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import PreviewImage from './PreviewImage'
 import CodeBlockWrapper from './CodeBlockWrapper'
 import styles from './PublishedArticle.module.css'
 
@@ -23,7 +23,7 @@ export default function PublishedArticle({ slug, data, outline, children }) {
       )}
       {banner && (
         <figure className={styles.banner}>
-          <Image src={banner} alt={frontmatter.bannerDesc || ''} fill sizes="(max-width: 800px) 100vw, 800px" />
+          <PreviewImage src={banner} alt={frontmatter.bannerDesc || ''} fill sizes="(max-width: 800px) 100vw, 800px" />
         </figure>
       )}
       {outline}
