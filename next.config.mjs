@@ -26,11 +26,11 @@ export default {
     return [
       { source: coursePath, destination: trainingUrl('/'), permanent: true },
       { source: qualityControl.path, destination: trainingUrl(qualityControl.path), permanent: true },
-      ...courseLessonSlugs.flatMap((slug) => [
-        { source: `/posts/${slug}`, destination: trainingUrl(courseLessonPath(slug)), permanent: true },
-        { source: courseLessonPath(slug), destination: trainingUrl(courseLessonPath(slug)), permanent: true },
-        { source: `/posts/${slug}/files/:file*`, destination: trainingUrl(`/posts/${slug}/files/:file*`), permanent: true },
-      ]),
+      ...courseLessonSlugs.map((slug) => ({
+        source: courseLessonPath(slug),
+        destination: trainingUrl(courseLessonPath(slug)),
+        permanent: true,
+      })),
       ...Object.keys(qualityControlAnswers).map((slug) => ({
         source: `/exercise-answers/${slug}`,
         destination: trainingUrl(`/exercise-answers/${slug}`),
@@ -38,14 +38,14 @@ export default {
       })),
       ...Object.entries(legacyLessonFiles).flatMap(([slug, files]) => files.map((file) => ({
         source: `/posts/files/${file}`,
-        destination: trainingUrl(`/posts/${slug}/files/${file}`),
+        destination: `/posts/${slug}/files/${file}`,
         permanent: true,
       }))),
       ...Object.entries({
-        '/concepts/fastq-in-detail': courseLessonPath('bioinfo-formats-fastq-detail'),
-        '/posts/10-read-classification': courseLessonPath('qc-read-classification'),
-        '/posts/40-assembly-qc': courseLessonPath('qc-assembly-criteria'),
-        '/posts/50-assembly-qc-exercise': courseLessonPath('qc-assembly-exercise'),
+        '/concepts/fastq-in-detail': '/posts/bioinfo-formats-fastq-detail',
+        '/posts/10-read-classification': '/posts/qc-read-classification',
+        '/posts/40-assembly-qc': '/posts/qc-assembly-criteria',
+        '/posts/50-assembly-qc-exercise': '/posts/qc-assembly-exercise',
         '/quality-control/10-read-classification': courseLessonPath('qc-read-classification'),
         '/quality-control/20-short-read-qc': courseLessonPath('qc-short-read-practical'),
         '/quality-control/50-assembly-qc-exercise': courseLessonPath('qc-assembly-exercise'),

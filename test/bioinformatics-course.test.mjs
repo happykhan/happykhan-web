@@ -6,7 +6,7 @@ import { courseLessonPath, courseLessonSlugs, legacyLessonFiles, qualityControlA
 import { listBlogPosts, listPosts, readPost } from '../lib/content.mjs'
 import nextConfig from '../next.config.mjs'
 
-test('each course lesson has a source and a direct permanent redirect', async () => {
+test('each tutorial is in the blog and its course URL still redirects to training', async () => {
   const [allPosts, blogPosts, redirects] = await Promise.all([
     listPosts(),
     listBlogPosts(),
@@ -17,15 +17,14 @@ test('each course lesson has a source and a direct permanent redirect', async ()
   const redirectsBySource = new Map(redirects.map((redirect) => [redirect.source, redirect]))
 
   assert.equal(new Set(courseLessonSlugs).size, courseLessonSlugs.length)
-  assert.equal(blogSlugs.size + courseLessonSlugs.length, postSlugs.size)
+  assert.deepEqual(blogSlugs, postSlugs)
 
   for (const slug of courseLessonSlugs) {
     assert(postSlugs.has(slug), `Missing lesson source: ${slug}`)
-    assert(!blogSlugs.has(slug), `Lesson appears in the blog: ${slug}`)
-    const redirect = redirectsBySource.get(`/posts/${slug}`)
-    assert.equal(redirect?.destination, trainingUrl(courseLessonPath(slug)))
-    assert.equal(redirect?.permanent, true)
-    assert.equal(redirectsBySource.get(courseLessonPath(slug))?.destination, redirect.destination)
+    assert(!redirectsBySource.has(`/posts/${slug}`), `Blog post still redirects: ${slug}`)
+    const courseRedirect = redirectsBySource.get(courseLessonPath(slug))
+    assert.equal(courseRedirect?.destination, trainingUrl(courseLessonPath(slug)))
+    assert.equal(courseRedirect?.permanent, true)
   }
 })
 
@@ -34,9 +33,9 @@ test('each legacy course download redirects to a real public file', async () => 
   for (const [slug, files] of Object.entries(legacyLessonFiles)) {
     for (const file of files) {
       const redirect = redirects.find(({ source }) => source === `/posts/files/${file}`)
-      assert.equal(redirect?.destination, trainingUrl(`/posts/${slug}/files/${file}`))
+      assert.equal(redirect?.destination, `/posts/${slug}/files/${file}`)
       assert.equal(redirect?.permanent, true)
-      await access(new URL(`../public${new URL(redirect.destination).pathname}`, import.meta.url))
+      await access(new URL(`../public${redirect.destination}`, import.meta.url))
     }
   }
 })
