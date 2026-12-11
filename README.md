@@ -6,7 +6,7 @@ Personal site & knowledge garden: publications, software, bioinformatics notes, 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)
 
-Source for https://happykhan.com using Next.js 16 (App Router) with a primarily static export strategy for posts/pages/podcast episodes plus selective dynamic server components. Assets (images, transcripts, PDFs) live in `public/` and are versioned. Pre‑build scripts generate RSS feeds and a sitemap.
+Source for https://happykhan.com using Next.js 16 (App Router) with a primarily static export strategy for posts/pages/podcast episodes plus selective dynamic server components. Assets (images, transcripts, PDFs) live in `public/` and are versioned. Build scripts generate RSS feeds, and Next.js serves the sitemap and robots.txt.
 
 | Concern | Implementation |
 |---------|----------------|
@@ -15,7 +15,7 @@ Source for https://happykhan.com using Next.js 16 (App Router) with a primarily 
 | Markdown/MDX | `next-mdx-remote`, `remark` + `rehype-prism-plus` |
 | Images | Next `<Image />` with `plaiceholder` / blur placeholders |
 | Feeds | Custom Node scripts `gen-rss.mjs`, `gen-rss-microbinfie.mjs` |
-| Sitemap | `scripts/gen-sitemap.mjs` |
+| Sitemap | `app/sitemap.js` |
 | Citations | BibTeX parsing (`bibtex-parse-js`) + custom formatting |
 | Publications | Data loader `lib/publications.mjs` |
 | Podcast Import | `scripts/import_microbinfie.py` + advanced variant |
@@ -29,7 +29,6 @@ npm run build
 	node scripts/copy-assets.mjs
 	node scripts/gen-rss.mjs
 	node scripts/gen-rss-microbinfie.mjs
-	node scripts/gen-sitemap.mjs
 	next build
 ```
 
@@ -52,6 +51,12 @@ Scripts will copy content assets and start the dev server at `http://localhost:3
 | MicroBinfie Episodes | `content/microbinfie/` (MDX) + transcripts in `public/microbinfie-transcripts/` |
 | Publications | BibTeX file in external repo (journal) consumed at build |
 | Papers PDFs | `public/papers/` served directly |
+
+## Blog and Bioinformatics Course
+
+Edit blog posts in `content/posts/<slug>/index.mdx`. The Blog lists posts newest first at `/posts`.
+
+Edit the course in [happykhan/binfie-course](https://github.com/happykhan/binfie-course). It is published separately at `training.happykhan.com`. Keep the published lesson slugs stable so links and redirects from happykhan.com continue to work.
 
 ## How to update citations
 
@@ -83,7 +88,7 @@ Checklist before running advanced script:
 | Task | Script / Action |
 |------|-----------------|
 | Generate RSS feeds | `scripts/gen-rss.mjs`, `scripts/gen-rss-microbinfie.mjs` (auto in build) |
-| Generate Sitemap | `scripts/gen-sitemap.mjs` (auto in build) |
+| Generate Sitemap | `app/sitemap.js` (automatic) |
 | Move legacy static assets | `scripts/move-static-to-public.mjs` |
 | Copy misc content assets | `scripts/copy-assets.mjs` |
 
@@ -104,7 +109,7 @@ Environment considerations:
 app/              # Next.js App Router pages
 components/       # Reusable UI components (toggle, images, nav)
 content/          # Source markdown/MDX
-public/           # Static assets: images, transcripts, papers, feeds (rss*, sitemap.xml)
+public/           # Static assets: images, transcripts, papers, feeds (rss*)
 lib/              # Data loaders (content, publications, images)
 scripts/          # Build & import utilities
 netlify.toml      # Deployment config

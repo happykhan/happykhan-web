@@ -1,0 +1,229 @@
+:global(.site-main):has(.sitePage) {
+  max-width: none;
+  padding: 0;
+}
+
+.sitePage {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--homepage-body), system-ui, sans-serif;
+}
+
+.sitePage * {
+  box-sizing: border-box;
+}
+
+.sitePage :is(h1, h2, h3) {
+  color: inherit;
+  font-family: var(--homepage-display), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.sitePage a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+.sitePage :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.sitePage ::selection {
+  background: var(--cream);
+  color: var(--red-deep);
+}
+
+.sitePage svg {
+  flex-shrink: 0;
+}
+
+.header {
+  color: var(--cream);
+  background: var(--navy);
+  border-bottom: 1px solid color-mix(in srgb, var(--sky) 50%, var(--navy));
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 0.85rem var(--gutter);
+}
+
+.header nav {
+  margin-inline-start: auto;
+}
+
+.header a {
+  color: inherit;
+}
+
+.header a:hover {
+  color: inherit;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  font-family: var(--homepage-display), system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand svg {
+  color: var(--bow-tie-red);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-block: 1px solid color-mix(in srgb, var(--sky) 55%, var(--navy));
+  border-bottom: 4px solid var(--red);
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.heroInner {
+  display: flex;
+  align-items: center;
+  width: min(var(--measure), 100%);
+  min-height: clamp(30rem, 46vw, 42rem);
+  margin-inline: auto;
+  padding: 3.5rem var(--gutter);
+}
+
+.introduction h1 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3rem, 6.4vw, 6rem);
+  font-weight: 700;
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+  text-wrap: initial;
+}
+
+.role {
+  margin: 1.1rem 0 0;
+  color: color-mix(in srgb, var(--cream) 65%, var(--sky));
+  font-size: 1.05rem;
+}
+
+.promise {
+  max-width: 33ch;
+  margin: 1.2rem 0 0;
+  font-size: clamp(1.27rem, 2vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.portrait {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 26%;
+  mask-image: linear-gradient(to right, transparent, black 64%);
+}
+
+.sitePage .portrait img {
+  display: block;
+  object-fit: cover;
+  object-position: 70% 24%;
+  opacity: 1;
+  border-radius: 0;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.5rem 8%;
+  padding: 3.5rem var(--gutter);
+  background: var(--contact-bg);
+  color: var(--navy);
+}
+
+.contact h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.25vw, 4rem);
+  line-height: 1.06;
+}
+
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.email,
+.textLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid currentColor;
+  text-decoration: none;
+}
+
+.email {
+  font-size: clamp(1.2rem, 3vw, 2.35rem);
+  overflow-wrap: anywhere;
+}
+
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.3rem;
+}
+
+@media (max-width: 950px) {
+  .headerInner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.65rem;
+    padding-block: 0.65rem;
+  }
+
+  .header nav {
+    grid-column: 2;
+  }
+
+  .headerInner > button {
+    grid-area: 1 / 3;
+  }
+
+  .header nav:has([data-expanded="true"]) {
+    grid-column: 1 / -1;
+    margin-inline-start: 0;
+  }
+
+  .header nav:has([data-expanded="true"]) button {
+    position: absolute;
+    top: 0.65rem;
+    right: calc(var(--gutter) + 44px + 0.65rem);
+  }
+}
+
+@media (max-width: 680px) {
+  .heroInner {
+    display: block;
+    min-height: 0;
+    padding-block: 230px 1.75rem;
+  }
+  .portrait {
+    inset: 0 0 auto;
+    height: 325px;
+    mask-image: linear-gradient(black 50%, transparent 94%);
+  }
+  .sitePage .portrait img { object-position: 94% 18%; }
+  .introduction h1 { font-size: clamp(2.33rem, 10.2vw, 4rem); }
+  .role { margin-top: 0.7rem; }
+  .promise { margin-top: 0.8rem; }
+  .contact { grid-template-columns: 1fr; padding-block: 2.5rem; }
+}

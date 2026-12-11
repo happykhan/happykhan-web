@@ -31,3 +31,10 @@ test('matches a clean search term against a formatted BibTeX title', () => {
   assert.equal(publicationMatchesSearch(record, 'Streptococcus'), true)
   assert.equal(publicationMatchesSearch(record, 'unrelated'), false)
 })
+
+test('matches every search term across bibliographic fields', () => {
+  const publication = { entryTags: { ...record.entryTags, author: 'Alikhan, Nabil-Fareed' } }
+  assert.equal(publicationMatchesSearch(publication, '  Alikhan 2019  '), true)
+  assert.equal(publicationMatchesSearch(publication, '2019 Streptococcus'), true)
+  assert.equal(publicationMatchesSearch(publication, 'Alikhan 2022'), false)
+})

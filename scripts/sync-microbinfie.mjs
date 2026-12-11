@@ -146,7 +146,12 @@ function extractItemData(item) {
 // Main sync function
 async function syncEpisodes() {
   console.log('Fetching SoundCloud RSS feed...')
-  const items = await fetchSoundCloudRSS()
+  const items = await fetchSoundCloudRSS().catch((error) => {
+    if (!process.argv.includes('--if-available')) throw error
+    console.warn(`Could not fetch the SoundCloud feed. Using the checked-in podcast archive. (${error.message})`)
+    return null
+  })
+  if (!items) return
   console.log(`Found ${items.length} episodes in RSS feed`)
   
   let created = 0
@@ -183,8 +188,12 @@ async function syncEpisodes() {
         guests: [], // User will fill this in manually
       }
       
-      const content = `${data.summary || data.description}\n\n[Episode transcript](/microbinfie-transcripts/episode-${episodeNum || 'unknown'}.txt)\n`
-      
+      const transcript = `microbinfie-transcripts/episode-${episodeNum || 'unknown'}.txt`
+      const transcriptLink = await fileExists(path.join(process.cwd(), 'public', transcript))
+        ? `\n\n[Episode transcript](/${transcript})`
+        : ''
+      const content = `${data.summary || data.description}${transcriptLink}\n`
+
       const fileContent = matter.stringify(content, frontmatter)
       await fs.writeFile(newFilePath, fileContent, 'utf8')
       console.log(`✅ Created: ${slug}`)

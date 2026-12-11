@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/page-metadata.mjs'
 
 import CVSectionToggle from '@/components/CVSectionToggle.jsx'
 import { getCVYamlData } from '@/lib/content.mjs'
@@ -10,9 +11,11 @@ import EducationCards from '@/components/EducationCards'
 import ConferenceCard from '@/components/ConferenceCard.jsx'
 import InfoCard from '@/components/InfoCard.jsx'
 
-export const metadata = {
-  title: 'CV — Nabil‑Fareed Alikhan',
-}
+export const metadata = pageMetadata({
+  title: 'CV',
+  description: 'The academic CV of Nabil-Fareed Alikhan, covering research, software, teaching and supervision.',
+  path: '/cv',
+})
 
   export default async function Page() {
     const cv = await getCVYamlData()

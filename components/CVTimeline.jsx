@@ -1,7 +1,8 @@
 "use client"
 
 
-import React, { useState } from 'react'
+import { useState } from 'react'
+import styles from './CVTimeline.module.css'
 
 export default function CVTimeline({ positions }) {
   return (
@@ -9,19 +10,10 @@ export default function CVTimeline({ positions }) {
       {positions.map((position, index) => (
         <div
           key={index}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '120px 1fr',
-            gap: '1.5rem',
-            marginBottom: '1.5rem',
-            position: 'relative',
-          }}
+          className={styles.entry}
         >
           {/* Date column */}
-          <div style={{
-            textAlign: 'right',
-            paddingTop: '0.15rem',
-          }}>
+          <div className={styles.date}>
             <div style={{
               fontSize: '0.8rem',
               fontWeight: '600',
@@ -35,7 +27,7 @@ export default function CVTimeline({ positions }) {
           </div>
 
           {/* Timeline connector */}
-          <div style={{
+          <div className={styles.marker} aria-hidden="true" style={{
             position: 'absolute',
             left: '120px',
             top: '6px',
@@ -46,7 +38,7 @@ export default function CVTimeline({ positions }) {
           }} />
 
           {/* Timeline dot */}
-          <div style={{
+          <div className={styles.marker} aria-hidden="true" style={{
             position: 'absolute',
             left: '120px',
             top: '6px',
@@ -61,14 +53,13 @@ export default function CVTimeline({ positions }) {
 
           {/* Content column */}
           <div
+            className={styles.content}
             style={{
               background: 'var(--color-bg-secondary)',
               border: '1px solid var(--color-border)',
               borderRadius: '8px',
               padding: '1rem', // symmetrical top and bottom padding
               transition: 'all 0.2s ease',
-              width: '80%', // reduce width by 20%
-              marginLeft: '0',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateX(3px)'

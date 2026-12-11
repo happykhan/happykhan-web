@@ -111,11 +111,13 @@ export default function MicrobinfieFilter({ episodes }) {
       <div style={{ marginBottom: '2rem' }}>
         <input
           type="text"
-          placeholder="Search episodes..."
+          aria-label="Search episodes"
+          placeholder="Search episodes…"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           style={{
             width: '100%',
+            boxSizing: 'border-box',
             padding: '0.75rem 1rem',
             fontSize: '1rem',
             border: '1px solid var(--color-border)',
@@ -223,7 +225,7 @@ export default function MicrobinfieFilter({ episodes }) {
                   alignItems: 'flex-start',
                   gap: '1rem',
                 }}>
-                  <div style={{ flex: 1 }}>
+                  <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                     <Link 
                       href={`/microbinfie/${episode.slug}`}
                       style={{

@@ -1,0 +1,248 @@
+.overview {
+  max-width: 78rem;
+  min-height: calc(100svh - 5rem);
+  margin-inline: auto;
+  padding: 1.2rem var(--gutter) 3rem;
+}
+
+.courseTrail {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  font-size: .9rem;
+  color: var(--training-muted);
+}
+
+.overview h1 {
+  margin: .7rem 0 0;
+  font-size: clamp(1.85rem, 4vw, 2.9rem);
+  line-height: 1.1;
+}
+
+.courseIntro {
+  margin: .45rem 0 1rem;
+  color: var(--training-muted);
+}
+
+.catalogueToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: .65rem 0;
+  margin-bottom: 1rem;
+  border-block: 1px solid var(--training-border);
+}
+
+.catalogueSearch,
+.catalogueSelect {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--training-border);
+  border-radius: 6px;
+  background: var(--training-paper);
+  color: var(--training-ink);
+}
+
+.catalogueSearch {
+  width: min(100%, 20rem);
+  padding-inline: .65rem;
+  gap: .5rem;
+}
+
+.catalogueSearch input,
+.catalogueSelect select {
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.catalogueSearch input {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+}
+
+.catalogueSearch input::placeholder {
+  color: var(--training-muted);
+}
+
+.catalogueSelect select {
+  max-width: 100%;
+  min-height: 42px;
+  padding-inline: .65rem;
+  border: 0;
+  background: var(--training-paper);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.catalogueToolbar .moduleCount {
+  margin: 0 0 0 auto;
+  color: var(--training-muted);
+  font-size: .92rem;
+}
+
+.moduleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+  align-items: start;
+}
+
+.moduleGrid > div {
+  scroll-margin-top: 1rem;
+}
+
+.moduleCard {
+  border: 1px solid var(--training-border);
+  border-radius: 8px;
+  background: var(--training-paper);
+}
+
+.thumbnail {
+  position: relative;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 7px 7px 0 0;
+  border-bottom: 1px solid var(--training-border);
+  background: var(--training-field);
+}
+
+.thumbnail img {
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.thumbnail[data-topic="computing"] { background: var(--navy); }
+.thumbnail[data-topic="workflows"] { background: var(--training-rail); }
+
+.thumbnail pre {
+  margin: 0;
+  padding: .65rem;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-size: clamp(.62rem, 1.1vw, .9rem);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.moduleCardBody {
+  padding: .85rem;
+}
+
+.moduleCardBody > h2 {
+  min-height: 2.55em;
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.lessonCount,
+.cardDescription {
+  margin: .25rem 0;
+  color: var(--training-muted);
+}
+
+.lessonCount {
+  font-size: .88rem;
+}
+
+.cardDescription {
+  min-height: 4.65em;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .45rem;
+  margin-top: .6rem;
+}
+
+.cardActions .openModule {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+.cardActions > button {
+  padding-inline: .4rem;
+  font-size: .92rem;
+}
+
+.cardLessons {
+  margin-top: .6rem;
+}
+
+.cardLessons summary {
+  min-height: 44px;
+  padding-top: .5rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cardLessons p {
+  margin: 0 0 .35rem;
+  font-size: .94rem;
+}
+
+.cardLessons ol {
+  padding-left: 1.3rem;
+  margin: 0;
+}
+
+.overview :is(.courseTrail, .cardLessons, .licence) a,
+.lessonNav a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.licence,
+.emptyResult {
+  margin-top: 1.3rem;
+  color: var(--training-muted);
+  font-size: .93rem;
+}
+
+@media (max-width: 1050px) {
+  .moduleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .moduleCardBody > h2, .cardDescription { min-height: 0; }
+}
+
+@media (max-width: 520px) {
+  .overview { padding-top: .85rem; }
+  .moduleGrid { grid-template-columns: 1fr; }
+  .catalogueSearch { width: 100%; }
+  .catalogueSelect { max-width: 75%; }
+  .thumbnail { aspect-ratio: 2.3; }
+  .thumbnail pre { padding-left: 1.25rem; font-size: .86rem; }
+}
+
+.lessonNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  border-block: 1px solid var(--color-border);
+  padding-block: 0.8rem;
+  margin-block: 1.5rem;
+}

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { readPage } from '@/lib/content.mjs'
 import CodeBlockWrapper from '@/components/CodeBlockWrapper'
 import ImpactCarousel from './ImpactCarousel'
@@ -5,10 +6,11 @@ import './science.css'
 
 export async function generateMetadata() {
   const { frontmatter } = await readPage('science')
-  return {
+  return pageMetadata({
     title: frontmatter.title || 'Science',
     description: frontmatter.description || 'Research vision and impact.',
-  }
+    path: '/science',
+  })
 }
 
 export default async function SciencePage() {

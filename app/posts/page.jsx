@@ -1,47 +1,43 @@
-import { listPosts } from "@/lib/content.mjs"
-import FieldNotesFilter from '@/components/FieldNotesFilter'
+import { listBlogPosts } from '@/lib/content.mjs'
+import { pageMetadata } from '@/lib/page-metadata.mjs'
+import styles from './posts.module.css'
 
-export const metadata = {
-  title: 'Research Notes — Happykhan',
-  description: 'Technical guides and essays about bioinformatics and microbial genomics',
-}
+export const metadata = pageMetadata({
+  title: 'Blog',
+  description: 'Posts by Nabil-Fareed Alikhan about microbial genomics, bioinformatics, software and research.',
+  path: '/posts',
+})
 
-export default async function FieldNotesPage() {
-  const posts = await listPosts()
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+export default async function BlogPage() {
+  const posts = await listBlogPosts()
 
   return (
-    <section>
-      <h1>Research Notes</h1>
-      <p style={{ 
-        fontSize: '1.1rem', 
-        lineHeight: 1.6,
-        color: 'var(--color-text-secondary)',
-        marginBottom: '2rem',
-        borderLeft: '3px solid var(--color-primary)',
-        paddingLeft: '1rem',
-      }}>
-        A knowledge base of technical guides and essays about science, especially bioinformatics and microbial genomics.
-      </p>
-      
-      <FieldNotesFilter posts={posts} />
+    <section className={styles.blog} aria-labelledby="blog-title">
+      <header className={styles.intro}>
+        <h1 id="blog-title">Blog</h1>
+        <p>Microbial genomics, bioinformatics and working in research.</p>
+        <a href="/rss.xml">Subscribe via RSS</a>
+      </header>
 
-      <hr style={{ margin: '3rem 0', border: 'none', borderTop: '1px solid var(--color-border)' }} />
-      <section aria-labelledby="license-heading" style={{ marginTop: '2rem' }}>
-        <h2 id="license-heading">License</h2>
-        <p>
-          Unless otherwise stated, content presented here is under a{' '} 
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 licence</a>,
-          {' '}which basically means you are free to:
-        </p>
-        <ul>
-          <li><strong>Share</strong> — copy and redistribute the material in any medium or format for any purpose, even commercially.</li>
-          <li><strong>Adapt</strong> — remix, transform, and build upon the material for any purpose, even commercially.</li>
-        </ul>
-        <p>On the conditions:</p>
-        <ul>
-          <li><strong>Attribution</strong> — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</li>
-          <li><strong>ShareAlike</strong> — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.</li>
-        </ul>
+      <ul className={styles.posts}>
+        {posts.map(({ slug, title, date, excerpt }) => (
+          <li key={slug}>
+            <h2><a href={`/posts/${slug}`}>{title}</a></h2>
+            {date && <time dateTime={new Date(date).toISOString()}>{dateFormat.format(new Date(date))}</time>}
+            {excerpt && <p>{excerpt}</p>}
+          </li>
+        ))}
+      </ul>
+      <section className={styles.licence} aria-labelledby="license-heading">
+        <h2 id="license-heading">Licence</h2>
+        <p>Unless otherwise stated, you can share and adapt these posts, including commercially, under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 licence</a>. Give credit, link to the licence, indicate changes and share adaptations under the same licence.</p>
       </section>
     </section>
   )

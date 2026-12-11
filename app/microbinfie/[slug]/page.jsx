@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { listMicrobinfie, readMicrobinfie } from "@/lib/content.mjs"
 import CodeBlockWrapper from '@/components/CodeBlockWrapper'
 import GuestCard from '@/components/GuestCard'
@@ -11,10 +12,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params
   const { frontmatter } = await readMicrobinfie(slug)
-  return {
+  return pageMetadata({
     title: frontmatter.title || slug,
-    description: frontmatter.description || frontmatter.excerpt || 'MicroBinFie article.'
-  }
+    description: frontmatter.description || frontmatter.excerpt || 'An episode of the MicroBinfie podcast.',
+    path: `/microbinfie/${slug}`,
+  })
 }
 
 export default async function MicrobinfiePostPage({ params }) {

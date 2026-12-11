@@ -37,17 +37,17 @@ export default function DarkModeToggle() {
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       style={{
         background: 'transparent',
-        border: '1px solid var(--color-text)',
+        border: '1px solid currentColor',
         borderRadius: '6px',
         padding: '0.5rem',
         cursor: 'pointer',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        width: '40px',
-        height: '40px',
+        width: '44px',
+        height: '44px',
         transition: 'transform 0.2s ease, border-color 0.3s ease',
-        color: 'var(--color-text)',
+        color: 'inherit',
       }}
       onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
       onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}

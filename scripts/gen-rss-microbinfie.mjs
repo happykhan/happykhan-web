@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { listMicrobinfie } from '../lib/content.mjs'
-import { siteMetadata } from '../siteMetadata.mjs'
+import { feedIdentityOrigin, siteMetadata } from '../siteMetadata.mjs'
 
 // Helper to strip markdown and convert to plain text
 function stripMarkdown(markdown) {
@@ -76,7 +76,7 @@ async function main() {
       items.push({
         title: frontmatter.title || p.slug,
         link: frontmatter.link || (siteMetadata.url + '/microbinfie/' + p.slug),
-        guid: frontmatter.guid || (siteMetadata.url + '/microbinfie/' + p.slug),
+        guid: frontmatter.guid || `${feedIdentityOrigin}/microbinfie/${p.slug}`,
         pubDate: date,
         description: contentSummary, // Use MDX content (plain text)
         duration: frontmatter.duration || '',

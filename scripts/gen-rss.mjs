@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import matter from 'gray-matter'
-import { listPosts } from '../lib/content.mjs'
-import { siteMetadata } from '../siteMetadata.mjs'
+import { listBlogPosts } from '../lib/content.mjs'
+import { feedIdentityOrigin, siteMetadata } from '../siteMetadata.mjs'
 
 // Escape XML special characters
 function escapeXml(str) {
@@ -50,7 +50,7 @@ function extractFirstParagraph(markdown) {
 }
 
 async function main() {
-  const posts = await listPosts()
+  const posts = await listBlogPosts()
   const items = []
   const postsDir = path.join(process.cwd(), 'content', 'posts')
   
@@ -92,7 +92,7 @@ async function main() {
     items.push({
       title: frontmatter.title || p.slug,
       link: postUrl,
-      id: postUrl, // Use permalink as ID (globally unique, never changes)
+      id: `${feedIdentityOrigin}/posts/${p.slug}`,
       published: toRFC3339(pubDate),
       updated: toRFC3339(updatedDate),
       summary: description,
@@ -102,12 +102,14 @@ async function main() {
 
   // Build Atom feed (preferred format per best practices)
   const feedUrl = `${siteMetadata.url}/feed.atom`
+  const blogUrl = `${siteMetadata.url}/posts`
+  const feedTitle = `${siteMetadata.author}’s Blog`
   
   const atom = `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${escapeXml(siteMetadata.title)}</title>
-  <id>${escapeXml(siteMetadata.url)}</id>
-  <link rel="alternate" href="${escapeXml(siteMetadata.url)}"/>
+  <title>${escapeXml(feedTitle)}</title>
+  <id>${escapeXml(feedIdentityOrigin)}</id>
+  <link rel="alternate" href="${escapeXml(blogUrl)}"/>
   <link rel="self" href="${escapeXml(feedUrl)}"/>
   <updated>${toRFC3339(mostRecentDate)}</updated>
   <author>
@@ -132,8 +134,8 @@ ${items.map(item => `  <entry>
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>${escapeXml(siteMetadata.title)}</title>
-  <link>${escapeXml(siteMetadata.url)}</link>
+  <title>${escapeXml(feedTitle)}</title>
+  <link>${escapeXml(blogUrl)}</link>
   <description>${escapeXml(siteMetadata.description)}</description>
   <atom:link href="${escapeXml(feedUrl.replace('feed.atom', 'rss.xml'))}" rel="self" type="application/rss+xml"/>
 ${items.map(item => `  <item>

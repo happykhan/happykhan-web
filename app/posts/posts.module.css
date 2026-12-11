@@ -1,0 +1,56 @@
+.blog {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.blog .intro h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(3.25rem, 7.5vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.intro p {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.15rem, 2.25vw, 1.45rem);
+}
+
+.blog a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.posts {
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+}
+
+.posts li {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.posts time {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.posts h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.licence {
+  border-top: 1px solid var(--color-border);
+}
+
+.licence h2 {
+  font-size: 1.35rem;
+}
+
+.posts p {
+  margin: 0.4rem 0 0;
+}

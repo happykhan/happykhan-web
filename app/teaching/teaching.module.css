@@ -1,0 +1,97 @@
+.page {
+  --teaching-rule: var(--section-rule);
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.page :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.introLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.intro h1 {
+  font-size: clamp(3.25rem, 7.5vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.intro p {
+  max-width: 46ch;
+  font-size: clamp(1.2rem, 2.25vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.page a {
+  text-decoration: underline;
+}
+
+.page a:hover {
+  color: var(--color-primary-hover);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
+  gap: 1.4rem 3rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--teaching-rule);
+}
+
+.section + .section {
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.section h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries > li + li {
+  border-top: 1px solid var(--teaching-rule);
+  margin-top: 1.3rem;
+  padding-top: 1.3rem;
+}
+
+.entries h3 {
+  max-width: 36ch;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+}
+
+.entries p {
+  max-width: 65ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.entries .period {
+  margin-bottom: 0.35rem;
+  color: var(--color-primary-hover);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 680px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+}

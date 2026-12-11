@@ -1,240 +1,133 @@
-import { listPosts } from '@/lib/content.mjs'
-import { listMicrobinfie } from '@/lib/content.mjs'
-import { getPublications } from '@/lib/publications.mjs'
-import { getDailyItem } from '@/lib/daily-pick.mjs'
-import { cleanBibtexText, getPublicationSearchTerm } from '@/lib/bibtex-text.mjs'
 import Image from 'next/image'
+import { sitePageClassName } from './SiteHeader'
+import { siteMetadata } from '@/siteMetadata'
+import { pageMetadata } from '@/lib/page-metadata.mjs'
+import styles from './home.module.css'
+import editorial from './editorial.module.css'
 
-// Re-render regularly so the London-date selections change without a new deploy.
-export const revalidate = 900
+export const metadata = {
+  ...pageMetadata({ title: siteMetadata.title, description: siteMetadata.description, path: '/' }),
+  title: { absolute: siteMetadata.title },
+}
 
-const baseBtn = {
-  display: 'inline-block',
-  padding: '0.6rem 1rem',
-  borderRadius: 8,
-  textDecoration: 'none',
-  fontWeight: 600,
-  border: '1px solid var(--color-border)',
-  transition: 'all 0.2s',
-};
-
-const primaryBtn = {
-  ...baseBtn,
-  background: 'var(--color-primary)',
-  color: 'var(--color-bg)',
-  border: 'none',
-};
-
-const secondaryBtn = {
-  ...baseBtn,
-  background: 'transparent',
-  color: 'var(--color-primary)',
-  border: '1px solid var(--color-primary)',
-};
-
-const iconLink = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  width: 40,
-  height: 40,
-  borderRadius: 8,
-  border: '1px solid var(--color-border)',
-  color: 'var(--color-text)',
-  transition: 'all 0.2s',
-};
-
-export default async function HomePage() {
-  // Fetch all content
-  const posts = await listPosts()
-  const podcasts = await listMicrobinfie()
-  const publications = await getPublications()
-  
-  // Rotate through each collection without repeating an item within a cycle.
-  const featuredPost = getDailyItem(posts, 0)
-  const featuredPodcast = getDailyItem(podcasts, 1)
-  const featuredPaper = getDailyItem(publications, 2)
-  const featuredPaperTitle = cleanBibtexText(featuredPaper?.entryTags?.title)
-  const featuredPaperSearchTerm = getPublicationSearchTerm(featuredPaper?.entryTags?.title)
-
+function Arrow() {
   return (
-    <section>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', alignItems: 'start' }} className="home-layout">
-        <div>
-          <header style={{ marginBottom: '2.5rem' }}>
-            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
-              {/* Circular cartoon avatar */}
-              <div style={{ 
-                width: '120px', 
-                height: '120px', 
-                borderRadius: '50%', 
-                overflow: 'hidden',
-                flexShrink: 0
-              }}>
-                <Image 
-                  src="/images/avatar-cartoon.png"
-                  alt="Nabil-Fareed Alikhan cartoon avatar"
-                  width={120}
-                  height={120}
-                  style={{ objectFit: 'cover' }}
-                  priority
-                />
-              </div>
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none">
+      <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" strokeWidth="1.3" />
+    </svg>
+  )
+}
 
-              <p style={{ color: 'var(--color-text-secondary)', margin: 0, fontSize: '1.15rem', lineHeight: '1.7' }}>
-                Bioinformatics researcher and software developer specialising in microbial genomics. I build widely used open-source tools, publish peer-reviewed research, and co-host the MicroBinfie podcast. My work is recognised across the bacterial genomics community for its focus on practical, open science.
-              </p>
-            </div>
-            
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-              <a href="/software" style={secondaryBtn}>Software</a>
-              <a href="/cv" style={secondaryBtn}>CV</a>
-              <a href="/science" style={secondaryBtn}>Science</a>
-            </div>
-
-            {/* Social Links - Mobile inline */}
-            <div className="social-inline" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <a href="https://github.com/happykhan" aria-label="GitHub" style={iconLink}>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.85 3.15 8.96 7.51 10.41.55.1.75-.24.75-.53 0-.26-.01-1.12-.02-2.03-3.05.66-3.69-1.3-3.69-1.3-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.07-.67.07-.67 1.1.08 1.68 1.12 1.68 1.12.98 1.66 2.57 1.18 3.19.9.1-.71.38-1.18.69-1.45-2.43-.28-4.99-1.21-4.99-5.39 0-1.19.43-2.16 1.12-2.92-.11-.28-.48-1.42.11-2.95 0 0 .91-.29 2.98 1.11.86-.24 1.78-.36 2.7-.36s1.84.12 2.7.36c2.07-1.4 2.98-1.11 2.98-1.11.59 1.53.22 2.67.11 2.95.69.76 1.12 1.73 1.12 2.92 0 4.19-2.57 5.11-5.01 5.39.39.34.74 1.01.74 2.04 0 1.47-.01 2.66-.01 3.03 0 .29.2.64.76.53A10.52 10.52 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5z"/>
-                </svg>
-              </a>
-              <a href="https://mstdn.science/@happykhan" aria-label="Mastodon" rel="me" style={iconLink}>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path d="M23.193 7.879c0-5.206-3.411-6.732-3.411-6.732C18.062.357 15.108.025 12.041 0h-.076c-3.068.025-6.02.357-7.74 1.147 0 0-3.411 1.526-3.411 6.732 0 1.192-.023 2.618.015 4.129.124 5.092.934 10.109 5.641 11.355 2.17.574 4.034.695 5.535.612 2.722-.15 4.25-.972 4.25-.972l-.09-1.975s-1.945.613-4.129.539c-2.165-.074-4.449-.233-4.799-2.891a5.499 5.499 0 0 1-.048-.745s2.125.52 4.817.643c1.646.075 3.19-.097 4.758-.283 3.007-.359 5.625-2.212 5.954-3.905.517-2.665.475-6.507.475-6.507zm-4.024 6.709h-2.497V8.469c0-1.29-.543-1.944-1.628-1.944-1.2 0-1.801.776-1.801 2.312v3.349h-2.483v-3.35c0-1.536-.601-2.312-1.802-2.312-1.085 0-1.628.655-1.628 1.944v6.119H4.832V8.284c0-1.289.328-2.313.987-3.07.679-.757 1.568-1.146 2.673-1.146 1.278 0 2.246.491 2.886 1.474L12 6.585l.622-1.043c.64-.983 1.608-1.474 2.886-1.474 1.104 0 1.994.389 2.673 1.146.658.757.986 1.781.986 3.07v6.304z"/>
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/in/nabil-fareed-alikhan/" aria-label="LinkedIn" style={iconLink}>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path d="M6.94 8.56H4.17v8.37h2.77V8.56zM5.55 7.07a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69A1.69 1.69 0 0 0 3.86 5.4c0 .93.76 1.68 1.69 1.68zM19.62 16.93v-4.93c0-2.64-1.42-3.86-3.32-3.86-1.53 0-2.22.84-2.6 1.43v-1.22h-2.79v8.58h2.79v-4.76c0-1.26.24-2.48 1.8-2.48 1.53 0 1.55 1.43 1.55 2.56v4.68h2.57z"/>
-                </svg>
-              </a>
-            </div>
-          </header>
-
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.25rem', marginBottom: '1rem', marginTop: 0 }}>What's on this site</h2>
-        <ul style={{ lineHeight: '1.8', color: 'var(--color-text-secondary)' }}>
-          <li><strong><a href='posts/'>Research notes</a></strong> – My technical guides and essays on bioinformatics and microbial genomics, including popular posts on <a href="/posts/binfie-guide-serovar"><i>Salmonella</i> serotyping</a> and <a href="/posts/ggtree-start">phylogenetic visualization with R (ggtree)</a></li>
-          <li><strong><a href='microbinfie/'>MicroBinfie podcast</a></strong> – A searchable catalogue of past episodes. The podcast explores the fast-evolving field of microbial bioinformatics — where computer science meets microbiology — sharing insights, tips, and trends for both newcomers and experts.</li>
-          <li><strong><a href='publications/'>Publications</a></strong> – My peer-reviewed research papers. Searchable, with full PDfs</li>
-          <li><strong><a href='software/'>Software</a></strong> – Free and open-source tools for genomic analysis I have co-developed</li>
-        </ul>
-      </div>
-
-      <div style={{ marginBottom: '2.5rem' }}>
-        <h2 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', marginTop: 0 }}>Today's picks</h2>
-        <div style={{ display: 'grid', gap: '1.25rem' }} className="picks-grid">
-          
-          {/* Featured Post */}
-          {featuredPost && (
-            <a href={`/posts/${featuredPost.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <div style={{
-                border: '1px solid var(--color-border)',
-                borderRadius: '8px',
-                padding: '1.5rem',
-                height: '100%',
-                transition: 'border-color 0.2s, box-shadow 0.2s',
-                background: 'var(--color-bg)',
-              }}
-              className="feature-card">
-                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
-                  Research Note
-                </div>
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', fontWeight: 600 }}>
-                  {featuredPost.title}
-                </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-                  {featuredPost.date && new Date(featuredPost.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-                </p>
-              </div>
-            </a>
-          )}
-
-          {/* Featured Podcast */}
-          {featuredPodcast && (
-            <a href={`/microbinfie/${featuredPodcast.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <div style={{
-                border: '1px solid var(--color-border)',
-                borderRadius: '8px',
-                padding: '1.5rem',
-                height: '100%',
-                transition: 'border-color 0.2s, box-shadow 0.2s',
-                background: 'var(--color-bg)',
-              }}
-              className="feature-card">
-                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
-                  MicroBinfie Podcast
-                </div>
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', fontWeight: 600 }}>
-                  {featuredPodcast.title}
-                </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-                  {featuredPodcast.date && new Date(featuredPodcast.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-                </p>
-              </div>
-            </a>
-          )}
-
-          {/* Featured Paper */}
-          {featuredPaper && featuredPaper.entryTags && (
-            <a href={`/publications?search=${encodeURIComponent(featuredPaperSearchTerm)}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <div style={{
-                border: '1px solid var(--color-border)',
-                borderRadius: '8px',
-                padding: '1.5rem',
-                height: '100%',
-                transition: 'border-color 0.2s, box-shadow 0.2s',
-                background: 'var(--color-bg)',
-              }}
-              className="feature-card">
-                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
-                  Publication
-                </div>
-                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', fontWeight: 600 }}>
-                  {featuredPaperTitle}
-                </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', margin: 0 }}>
-                  {featuredPaper.entryTags.journal} ({featuredPaper.entryTags.year})
-                </p>
-              </div>
-            </a>
-          )}
-
-            </div>
+export default function HomePage() {
+  return (
+    <div className={sitePageClassName}>
+      <section className={styles.hero} id="introduction" tabIndex={-1} aria-labelledby="introduction-title">
+        <div className={styles.heroInner}>
+          <div className={styles.introduction}>
+            <h1 id="introduction-title">Nabil-Fareed Alikhan</h1>
+            <p className={styles.role}>Senior Bioinformatician, University of Oxford</p>
+            <p className={styles.promise}>I study pathogens, pandemics and the promise and perils of AI.</p>
+          </div>
+          <div className={styles.portrait}>
+            <Image
+              src="/images/nabil-interview-colour.webp"
+              alt="Nabil-Fareed Alikhan beside a window, wearing glasses and a bow tie"
+              fill
+              sizes="(max-width: 680px) 100vw, 74vw"
+              preload
+            />
           </div>
         </div>
+      </section>
 
-        {/* Social Media Links Sidebar - Desktop only */}
-        <div className="social-sidebar" style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          gap: '0.5rem',
-          padding: '1rem',
-          border: '1px solid var(--color-border)',
-          borderRadius: '8px',
-          background: 'var(--color-bg)',
-          alignSelf: 'start',
-          position: 'sticky',
-          top: '1rem'
-        }}>
-          <a href="https://github.com/happykhan" aria-label="GitHub" style={iconLink}>
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.85 3.15 8.96 7.51 10.41.55.1.75-.24.75-.53 0-.26-.01-1.12-.02-2.03-3.05.66-3.69-1.3-3.69-1.3-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.07-.67.07-.67 1.1.08 1.68 1.12 1.68 1.12.98 1.66 2.57 1.18 3.19.9.1-.71.38-1.18.69-1.45-2.43-.28-4.99-1.21-4.99-5.39 0-1.19.43-2.16 1.12-2.92-.11-.28-.48-1.42.11-2.95 0 0 .91-.29 2.98 1.11.86-.24 1.78-.36 2.7-.36s1.84.12 2.7.36c2.07-1.4 2.98-1.11 2.98-1.11.59 1.53.22 2.67.11 2.95.69.76 1.12 1.73 1.12 2.92 0 4.19-2.57 5.11-5.01 5.39.39.34.74 1.01.74 2.04 0 1.47-.01 2.66-.01 3.03 0 .29.2.64.76.53A10.52 10.52 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5z"/>
-            </svg>
-          </a>
-          <a href="https://mstdn.science/@happykhan" aria-label="Mastodon" rel="me" style={iconLink}>
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <path d="M23.193 7.879c0-5.206-3.411-6.732-3.411-6.732C18.062.357 15.108.025 12.041 0h-.076c-3.068.025-6.02.357-7.74 1.147 0 0-3.411 1.526-3.411 6.732 0 1.192-.023 2.618.015 4.129.124 5.092.934 10.109 5.641 11.355 2.17.574 4.034.695 5.535.612 2.722-.15 4.25-.972 4.25-.972l-.09-1.975s-1.945.613-4.129.539c-2.165-.074-4.449-.233-4.799-2.891a5.499 5.499 0 0 1-.048-.745s2.125.52 4.817.643c1.646.075 3.19-.097 4.758-.283 3.007-.359 5.625-2.212 5.954-3.905.517-2.665.475-6.507.475-6.507zm-4.024 6.709h-2.497V8.469c0-1.29-.543-1.944-1.628-1.944-1.2 0-1.801.776-1.801 2.312v3.349h-2.483v-3.35c0-1.536-.601-2.312-1.802-2.312-1.085 0-1.628.655-1.628 1.944v6.119H4.832V8.284c0-1.289.328-2.313.987-3.07.679-.757 1.568-1.146 2.673-1.146 1.278 0 2.246.491 2.886 1.474L12 6.585l.622-1.043c.64-.983 1.608-1.474 2.886-1.474 1.104 0 1.994.389 2.673 1.146.658.757.986 1.781.986 3.07v6.304z"/>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/nabil-fareed-alikhan/" aria-label="LinkedIn" style={iconLink}>
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <path d="M6.94 8.56H4.17v8.37h2.77V8.56zM5.55 7.07a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69A1.69 1.69 0 0 0 3.86 5.4c0 .93.76 1.68 1.69 1.68zM19.62 16.93v-4.93c0-2.64-1.42-3.86-3.32-3.86-1.53 0-2.22.84-2.6 1.43v-1.22h-2.79v8.58h2.79v-4.76c0-1.26.24-2.48 1.8-2.48 1.53 0 1.55 1.43 1.55 2.56v4.68h2.57z"/>
-            </svg>
-          </a>
+      <section className={editorial.selected} aria-labelledby="selected-work">
+        <div className={editorial.sheet}>
+          <span id="tinted" className={editorial.variantAnchor} aria-hidden="true" />
+          <h2 className={editorial.sectionLabel} id="selected-work">Selected work</h2>
+          <article className={editorial.lead}>
+            <div className={editorial.leadCopy}>
+              <h3>
+                <a href="https://doi.org/10.1371/journal.pgen.1010174">
+                  From Brazilian flocks to British case <span className={editorial.linkEnd}>records <Arrow /></span>
+                </a>
+              </h3>
+              <p className={editorial.deck}>Two types of Salmonella became more common in Brazilian chickens. We looked for a corresponding rise in human cases in the UK. The surveillance records showed none.</p>
+              <p className={editorial.byline}>Nabil-Fareed Alikhan and colleagues<br /><cite>PLOS Genetics</cite> · June 2022</p>
+            </div>
+            <figure>
+              <a className={editorial.figureLink} href="https://doi.org/10.1371/journal.pgen.1010174.g001" aria-label="Open the published Salmonella phylogeny">
+                <Image src="/images/salmonella-poultry-phylogeny.png" width={1000} height={707} sizes="(max-width: 680px) 90vw, 43vw" alt="Published phylogenetic tree of Salmonella from Brazilian poultry and UK imports" />
+              </a>
+              <figcaption>Alikhan et al. (2022), <a href="https://doi.org/10.1371/journal.pgen.1010174.g001">Figure 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+            </figure>
+          </article>
+
+          <div className={editorial.dispatches}>
+            <article>
+              <p className={editorial.source}>Pandemic surveillance · Quadram Institute</p>
+              <h3><a href="/cv-print">Behind the genome releases at <span className={editorial.linkEnd}>Quadram <Arrow /></span></a></h3>
+              <p>I built and ran the COG-UK infrastructure at Quadram that supported the release of more than 80,000 coronavirus genomes. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8461472/">our Norfolk study</a>, local sequencing helped the team rule out a suspected hospital outbreak.</p>
+            </article>
+            <article>
+              <p className={editorial.source}>MicroBinfie · Episode 150 · March 2026</p>
+              <h3><a href="https://microbinfie.github.io/2026/03/12/150-genomicx.html">Could I trust the browser <span className={editorial.linkEnd}>version? <Arrow /></span></a></h3>
+              <p>Researchers wanted to use familiar tools without installing Linux or uploading their files. AI helped me build the browser interface. When I asked it to compare the browser and desktop versions of Mash, it reported matching results on one small test. A full benchmark was still ahead.</p>
+            </article>
+          </div>
+          <nav className={editorial.archives} aria-label="Research archives">
+            <a href="/science">Research and impact <span aria-hidden="true">→</span></a>
+            <a href="/publications">All publications <span aria-hidden="true">→</span></a>
+            <a href="/posts">Blog <span aria-hidden="true">→</span></a>
+          </nav>
         </div>
-      </div>
-    </section>
-  );
+      </section>
+
+      <section className={editorial.index} aria-labelledby="software-title">
+        <div className={editorial.sheet}>
+          <header className={editorial.indexHeader}>
+            <h2 id="software-title">Software</h2>
+            <a href="/software">All software <span aria-hidden="true">→</span></a>
+          </header>
+          <div className={editorial.indexBody}>
+            <article className={editorial.brig}>
+              <div>
+                <h3><a href="https://brig.sourceforge.net/">BRIG</a></h3>
+                <p>I wrote BRIG to compare several bacterial genomes against one reference. The rings show where the genomes differ.</p>
+              </div>
+              <figure>
+                <a href="/images/brig-published-comparison.jpg" aria-label="View the full-size BRIG figure">
+                  <Image src="/images/brig-published-comparison.jpg" width={1200} height={1075} sizes="(max-width: 800px) 235px, 18vw" alt="A BRIG comparison plot made of concentric coloured rings." />
+                </a>
+                <figcaption>Each comparison gets a ring. <a href="https://doi.org/10.1186/1471-2164-12-402">Alikhan et al., 2011, fig. 1</a>. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+              </figure>
+            </article>
+            <div className={editorial.tools}>
+              <article>
+                <h3><a href="https://enterobase.warwick.ac.uk/">EnteroBase</a></h3>
+                <p>At Warwick I helped build the database and API that let researchers compare bacterial genomes across studies.</p>
+              </article>
+              <article>
+                <h3><a href="https://genomicx.org/">GenomicX</a></h3>
+                <p>Try tools like Mash and samtools in your browser. Your files stay on your computer.</p>
+              </article>
+            </div>
+          </div>
+          <p className={editorial.note}>From the blog <a href="/posts/better-online-presence-for-researchers">Why researchers need a website <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>
+
+      <section className={styles.contact} id="contact" tabIndex={-1} aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div className={styles.contactLinks}>
+          <a className={styles.email} href="mailto:nabil@happykhan.com">nabil@happykhan.com <Arrow /></a>
+          <a className={styles.textLink} href="/nabil-fareed-alikhan.vcf" download>Save my contact <Arrow /></a>
+          <div className={styles.socialLinks}>
+            <a href="https://github.com/happykhan">GitHub</a>
+            <a href="https://mstdn.science/@happykhan" rel="me">Mastodon</a>
+            <a href="/pages/contact">Full contact details</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }

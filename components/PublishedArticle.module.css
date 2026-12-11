@@ -1,0 +1,28 @@
+.article {
+  overflow-wrap: anywhere;
+}
+
+.date {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.banner {
+  position: relative;
+  height: clamp(10rem, 40vw, 18.75rem);
+  margin: 0 0 2rem;
+}
+
+.banner img {
+  object-fit: cover;
+}
+
+.article :is(pre, table) {
+  max-width: 100%;
+}
+
+.article table {
+  display: block;
+  overflow-x: auto;
+}

@@ -1,144 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Happykhan.com - Nabil-Fareed Alikhan</title>
+  <title>Nabil-Fareed Alikhan’s Blog</title>
   <id>https://happykhan.com</id>
-  <link rel="alternate" href="https://happykhan.com"/>
-  <link rel="self" href="https://happykhan.com/feed.atom"/>
-  <updated>2024-11-11T00:00:00.000Z</updated>
+  <link rel="alternate" href="https://www.happykhan.com/posts"/>
+  <link rel="self" href="https://www.happykhan.com/feed.atom"/>
+  <updated>2023-08-17T00:00:00.000Z</updated>
   <author>
     <name>Nabil-Fareed Alikhan</name>
   </author>
   <entry>
-    <title>Practical: Read Classification with Kraken2</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/qc-read-classification"/>
-    <id>https://happykhan.com/posts/qc-read-classification</id>
-    <published>2024-11-11T00:00:00.000Z</published>
-    <updated>2024-11-11T00:00:00.000Z</updated>
-    <summary type="text">One of the things to help us understand what&apos;s in our data is to classify the reads using Kraken2. We can use Kraken2 to classify reads against a database of known sequences. This is a quick way to get an idea of what is in our data. We can then visualise the results in another tools like Krona or Pavian.</summary>
-    <content type="html">
-
-One of the things to help us understand what&apos;s in our data is to classify the reads using Kraken2. We can use Kraken2 to classify reads against a database of known sequences. This is a quick way to get an idea of what is in our data. We can then visualise the results in another tools like Krona or Pavian. 
-
-Kraken 2 is a bioinformatics tool and software platform designed for the taxonomic classification of DNA sequences in metagenomic data. Metagenomics involves the study of genetic material collected from environmental samples, such as soil, water, or clinical specimens, to understand the microbial diversity present in these samples. Kraken 2 is a popular tool in this field, as it allows researchers to assign taxonomic labels to the sequences, helping them identify the microorganisms present in the samples.
-
-For this exercise, we have three of the same samples that were processed in three different labs, for a total of nine samples. Usually, you know which organisms have been sent to you, but in this case I will let you figure that out from the data provided. 
-
-:::Thanks
-    Many thanks to Andrea Telatin and Thanh Le Viet, who provided these sequence data. 
-:::
-
-**Your tasks are:**
-
-* Download/Upload the sequenced read data 
-* Process them with Kraken2 
-* View the Kraken2 report
-* Visualise the result in Pavian and/or Krona 
-
-:::Tip 
-    Remember that there are three original isolates (Sample-1, Sample-3, Sample-8), that have been processed by three different groups (Lab-1, Lab-2, Lab-3); This means that we expect &quot;Lab-1-Sample-1&quot;, &quot;Lab-2-Sample-1&quot;, &quot;Lab-3-Sample-1&quot; to be the same.
-:::
-
-Then use this information to answer the following questions:
-
-* **Which species were each sample supposed to be?**
-* **Are there indications of contamination?** 
-* **If there is contamination, what are the top three (in terms of abundance) other species identified?**
-* **For each sample, how many reads were unclassified?**
-* **Consider the typical genome size for each species, and calculate whether the samples have enough coverage for genome assembly**.
-* **What are some possible sources of contamination (if any)? You can simply speculate.**
-
-The rest of this page gives information on how to answer these questions. The [answers to these questions is here](/exercise-answers/read-class-answers).
-
-:::Tip 
-    We previous discussed the requirements regarding yield in [&quot;A framework for QC&quot;](/posts/qc-framework). In this case, we would like at least 20X coverage.
-:::
-
-## Help! I&apos;m stuck
-If you are having problems getting Kraken2 to run, [here are the report output files](files/Kraken2-Reports.zip). These files have enough information to answer the questions above. You use these files in Pavian as well.
-
-There are some [krona plots available here](files/Krona_pie_chart_on_data_85,_data_84,_and_others__HTML_html.html).
-
-
-## Running Kraken2 on these samples 
-I will use [https://usegalaxy.eu/](https://usegalaxy.eu/) as an easy way to run Kraken2, and it will allow you to follow along. You may be able to do this on the command-line later using [some instructions here](/posts/qc-read-classification-cmd)
-
-:::Note
-    It&apos;s more important to understand the output, so if you are short on time; please skip to the following exercises exploring the results. 
-:::
-
-### Log in to Galaxy and upload the data 
-
-Using the data linked above, upload the sequenced reads to Galaxy - be sure to create these in a List of Pairs collection. 
-
-![alt text](./galaxy-collection.png)
-
-The collection should look like this, a list of nine pairs, and each pair has a forward and reverse. 
-
-![alt text](./galaxy-sample.png)
-
-
-### Running Kraken2 
-
-You should be able to find Kraken2 with the search bar on the left. The input should be Paired Collection and should be the collection of data you uploaded. 
-
-![alt text](./galaxy-kraken2.png)
-
-The database I selected was &quot;Preprint refseq indexes PlusPF&quot;. If you use a different database, you will get slightly different results. 
-
-:::Warning
-    Remember to &quot;Print a report&quot; under the Create a report dropdown 
-:::
-
-![alt text](./galaxy-kraken2-report.png)
-
-If this is all in order, click Run tool. It may take some time to run, so [here are the report output files](files/Kraken2-Reports.zip) I prepared earlier that you can use for the next step. 
-
-## Exploring the results in the Kraken2 report
-
-Open the Kraken reports you created in Galaxy, or [use the prepared reports here](files/Kraken2-Reports.zip). The report files are text files and should open in any text editor. It will look something like this,
-
-![alt text](./report.png)
-
-
-There are six columns in each report file: 
-
-* Percentage of fragments covered by the clade rooted at this taxon
-* Number of fragments covered by the clade rooted at this taxon
-* Number of fragments assigned directly to this taxon
-* A rank code, indicating (U)nclassified, (R)oot, (D)omain, (K)ingdom, (P)hylum, (C)lass, (O)rder, (F)amily, (G)enus, or (S)pecies. Taxa that are not at any of these 10 ranks have a rank code that is formed by using the rank code of the closest ancestor rank with a number indicating the distance from that rank. E.g., &quot;G2&quot; is a rank code indicating a taxon is between genus and species and the grandparent taxon is at the genus rank.
-* NCBI taxonomic ID number
-* Indented scientific name
-
-## Exploring the results with Pavian 
-
-Pavian is available on a seperate website: [https://fbreitwieser.shinyapps.io/pavian/](https://fbreitwieser.shinyapps.io/pavian/). To use it, download the Kraken reports you created in Galaxy, or [use the prepared reports here](files/Kraken2-Reports.zip). Extact the report files from the zip file, and upload them into Pavian. 
-
-![Pavian input](./pavian.png)
-
-
-## Exploring the results with Krona
-
-There are two steps that take the Kraken2 report and create the visualisation with Krona. You must convert reports with the &quot;Krakentools Convert kraken report file&quot; as shown below. 
-
-![Kraken2 to Krona input](./galaxy-kraken-krona.png)
-
-You must then use the output of this step in Krona, and set the input type to be Tabular.
-
-![Kraken2 to Krona input](./galaxy-kron.png)
-
-The output will be an HTML file, with the results of all the samples; You can open this directly in Galaxy using the &quot;eye&quot;.
-
-![Kraken2 to Krona input](./galaxy-krona-output.png)
-
-**If you have difficulty running Krona, [here are the precalulated results](files/Krona_pie_chart_on_data_85,_data_84,_and_others__HTML_html.html)**
-
-**This content was prepared as part of the GenEpi-BioTrain programme funded by ECDC. The GenEpi-BioTrain programme is an interdisciplinary course in genomic and epidemiology, which was held at Institut Pasteur between May 27th and June 7th, 2024.**
-
-</content>
-  </entry>
-  <entry>
     <title>Five lazy tips for grant writing</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/five-lazy-grant-tips"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/five-lazy-grant-tips"/>
     <id>https://happykhan.com/posts/five-lazy-grant-tips</id>
     <published>2023-08-17T00:00:00.000Z</published>
     <updated>2023-08-17T00:00:00.000Z</updated>
@@ -191,7 +63,7 @@ Good hunting.
   </entry>
   <entry>
     <title>Introduction to MLST as it applies to E. coli</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/intro-mlst-ecoli"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/intro-mlst-ecoli"/>
     <id>https://happykhan.com/posts/intro-mlst-ecoli</id>
     <published>2023-06-04T00:00:00.000Z</published>
     <updated>2023-06-04T00:00:00.000Z</updated>
@@ -322,7 +194,7 @@ Below is a reading list of key publications to help understand MLST (in general)
   </entry>
   <entry>
     <title>One Health as it pertains to antimicrobial resistance as it pertains to microbial genomics</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/one-health-many-definitions"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/one-health-many-definitions"/>
     <id>https://happykhan.com/posts/one-health-many-definitions</id>
     <published>2023-03-13T00:00:00.000Z</published>
     <updated>2023-03-13T00:00:00.000Z</updated>
@@ -381,7 +253,7 @@ For example (and my apologies to my comrades in plasmid biology for picking on t
   </entry>
   <entry>
     <title>Comparing Midjourney versions 3 and 4 for science themed images</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/mj3-vs-mj4"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/mj3-vs-mj4"/>
     <id>https://happykhan.com/posts/mj3-vs-mj4</id>
     <published>2022-11-13T00:00:00.000Z</published>
     <updated>2022-11-13T00:00:00.000Z</updated>
@@ -486,7 +358,7 @@ There are a number of online helpers for prompt generation:
   </entry>
   <entry>
     <title>A bioinformatician&apos;s guide to serovars and antigenic formulae in Salmonella</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/binfie-guide-serovar"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/binfie-guide-serovar"/>
     <id>https://happykhan.com/posts/binfie-guide-serovar</id>
     <published>2022-10-31T00:00:00.000Z</published>
     <updated>2022-10-31T00:00:00.000Z</updated>
@@ -697,7 +569,7 @@ SALMONELLA
   </entry>
   <entry>
     <title>What is Mastodon?</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/what-is-mastodon"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/what-is-mastodon"/>
     <id>https://happykhan.com/posts/what-is-mastodon</id>
     <published>2022-10-28T00:00:00.000Z</published>
     <updated>2022-10-28T00:00:00.000Z</updated>
@@ -766,7 +638,7 @@ There are other instances that you may find closer to your interests:
   </entry>
   <entry>
     <title>How to use rMLST and its application to Acinetobacter</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/rmlst-in-acinetobacter"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/rmlst-in-acinetobacter"/>
     <id>https://happykhan.com/posts/rmlst-in-acinetobacter</id>
     <published>2022-10-09T00:00:00.000Z</published>
     <updated>2022-10-09T00:00:00.000Z</updated>
@@ -894,7 +766,7 @@ Not a conclusive result overall. It is now time to ask an expert why three diffe
 
 Great. Looks like I&apos;ve set myself up for a sequel and there _are_ some other existing datasets to play with, including
 
-- [Roberts et al. 2022](&lt;https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(22)00181-1/fulltext&gt;)
+- [Roberts et al. 2022](&lt;https://www.repository.cam.ac.uk/items/69d6157f-6230-4551-90c8-280e2da82172&gt;)
 - [Diancourt et al. 2010](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0010034)
 
 Regardless of our mixed results, the process I&apos;ve described here is something you can apply to any other genus.
@@ -902,7 +774,7 @@ Regardless of our mixed results, the process I&apos;ve described here is somethi
   </entry>
   <entry>
     <title>Downloading and installing software for the rMLST comparison</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/supp-methods-for-rmlst-acineto"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/supp-methods-for-rmlst-acineto"/>
     <id>https://happykhan.com/posts/supp-methods-for-rmlst-acineto</id>
     <published>2022-10-07T00:00:00.000Z</published>
     <updated>2022-10-07T00:00:00.000Z</updated>
@@ -974,7 +846,7 @@ for fasta_path, name in [(path.join(&apos;ncbi_dataset/data&apos;,x), x) for x i
   </entry>
   <entry>
     <title>In support of rMLST</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/support_for_rmlst"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/support_for_rmlst"/>
     <id>https://happykhan.com/posts/support_for_rmlst</id>
     <published>2022-10-01T00:00:00.000Z</published>
     <updated>2022-10-01T00:00:00.000Z</updated>
@@ -1045,7 +917,7 @@ There is a [follow up post](/posts/rmlst-in-acinetobacter) where I dive into the
   </entry>
   <entry>
     <title>Drawing phylogenetic trees with Microreact</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/drawing-phylogenetic-trees-with-microreact"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/drawing-phylogenetic-trees-with-microreact"/>
     <id>https://happykhan.com/posts/drawing-phylogenetic-trees-with-microreact</id>
     <published>2022-08-30T00:00:00.000Z</published>
     <updated>2022-08-30T00:00:00.000Z</updated>
@@ -1150,7 +1022,7 @@ And there are numerous libraries you can use in `R`, like `ggtree` that [I descr
   </entry>
   <entry>
     <title>The process of transforming data</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/the-process-of-transforming-data"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/the-process-of-transforming-data"/>
     <id>https://happykhan.com/posts/the-process-of-transforming-data</id>
     <published>2022-08-25T00:00:00.000Z</published>
     <updated>2022-08-25T00:00:00.000Z</updated>
@@ -1290,7 +1162,7 @@ In the next section, I will refer all this back to microbial genomics and explai
   </entry>
   <entry>
     <title>Creating AI generated images at home with Stable Diffusion</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/text-to-image-with-stable-diffusion"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/text-to-image-with-stable-diffusion"/>
     <id>https://happykhan.com/posts/text-to-image-with-stable-diffusion</id>
     <published>2022-08-23T00:00:00.000Z</published>
     <updated>2022-08-23T00:00:00.000Z</updated>
@@ -1392,7 +1264,7 @@ I had a lot of help from this [Google Collab notebook](https://colab.research.go
   </entry>
   <entry>
     <title>Abstraction in computer science</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/abstraction-in-computer-science"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/abstraction-in-computer-science"/>
     <id>https://happykhan.com/posts/abstraction-in-computer-science</id>
     <published>2022-08-22T00:00:00.000Z</published>
     <updated>2022-08-22T00:00:00.000Z</updated>
@@ -1429,7 +1301,7 @@ These days, this format of providing a singular base call with measure of qualit
   </entry>
   <entry>
     <title>What do we truly need to know to do Bioinformatics</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/what-is-bioinformatics"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/what-is-bioinformatics"/>
     <id>https://happykhan.com/posts/what-is-bioinformatics</id>
     <published>2022-08-21T00:00:00.000Z</published>
     <updated>2022-08-21T00:00:00.000Z</updated>
@@ -1466,7 +1338,7 @@ With this definition done, we can then discuss the topics that need to be known 
   </entry>
   <entry>
     <title>Advice for PHD students and tips for the rest of us</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/phd-tips"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/phd-tips"/>
     <id>https://happykhan.com/posts/phd-tips</id>
     <published>2022-07-05T00:00:00.000Z</published>
     <updated>2022-07-05T00:00:00.000Z</updated>
@@ -1674,7 +1546,7 @@ rather than one perfect one.
   </entry>
   <entry>
     <title>Conferences for microbial genomics, bioinformatics and microbiology</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/my-wishlist-of-conferences"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/my-wishlist-of-conferences"/>
     <id>https://happykhan.com/posts/my-wishlist-of-conferences</id>
     <published>2022-07-02T00:00:00.000Z</published>
     <updated>2022-07-02T00:00:00.000Z</updated>
@@ -1843,7 +1715,7 @@ Gather junior and senior investigators worldwide whose research encompassing all
   </entry>
   <entry>
     <title>Drawing phylogenetic trees in R (ggtree)</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/ggtree-start"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/ggtree-start"/>
     <id>https://happykhan.com/posts/ggtree-start</id>
     <published>2022-06-27T00:00:00.000Z</published>
     <updated>2022-06-27T00:00:00.000Z</updated>
@@ -2030,7 +1902,7 @@ ggtree(my_tree, layout=&quot;circular&quot;) +
   </entry>
   <entry>
     <title>The scientist&apos;s eight surefire steps to self sabotage</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/self-sabotage"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/self-sabotage"/>
     <id>https://happykhan.com/posts/self-sabotage</id>
     <published>2022-06-24T00:00:00.000Z</published>
     <updated>2022-06-24T00:00:00.000Z</updated>
@@ -2060,7 +1932,7 @@ And I wound up drafting a version for scientists.
   </entry>
   <entry>
     <title>The dark secret about containers in Bioinformatics</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/dark-secret-about-containers"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/dark-secret-about-containers"/>
     <id>https://happykhan.com/posts/dark-secret-about-containers</id>
     <published>2022-06-23T00:00:00.000Z</published>
     <updated>2022-06-23T00:00:00.000Z</updated>
@@ -2117,889 +1989,8 @@ If you want to use (docker) containers, STAPH-B has a great set of pre-built one
 </content>
   </entry>
   <entry>
-    <title>Variations on map projections in R</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/map-projections-in-r"/>
-    <id>https://happykhan.com/posts/map-projections-in-r</id>
-    <published>2022-05-20T00:00:00.000Z</published>
-    <updated>2022-05-20T00:00:00.000Z</updated>
-    <summary type="text">In this example we will:</summary>
-    <content type="html">
-In this example we will:
-
-- Use some crazy projections
-- Do some themeing for our maps
-
-Inspired by https://xkcd.com/977/
-
-**Requirements:**
-
-- `R`
-- `ggplot2`
-- `sf`
-- `rnaturalearth`
-- `lwgeom`
-- `cowplot`
-- `rnaturalearthhires`
-- `rnaturalearthdata`
-
-If you have difficulties installing `rnaturalearth` and `sf` natively on your system,
-I have found it possible by installing `R` and the packages in a `conda` environment.
-I explain [how to do this, here](/posts/conda-install-r).
-
-This post is part of a series about making maps in R:
-
-- [Making a map in R](/posts/making-a-map-in-r)
-- [Advanced map making in R](/posts/advanced-map-making-in-r)
-- [Variations on map projections in R](/posts/map-projections-in-r)
-
-# Getting started
-
-```r
-library(&quot;rnaturalearth&quot;)
-library(&quot;ggplot2&quot;)
-library(sf)
-library(lwgeom)
-library(cowplot)
-
-# You also need to install rnaturalearthhires for this to work.
-# devtools::install_github(&quot;ropensci/rnaturalearthhires&quot;)
-# devtools::install_github(&quot;ropensci/rnaturalearthdata&quot;)
-
-# Get some data to put on the map
-
-label_frame &lt;- data.frame(&quot;Label&quot; = c(&quot;Brisbane&quot;, &quot;Perth&quot;), &quot;Lat&quot; = c(-27.4705, -31.9523), &quot;Lon&quot; = c(153.0260, 115.8613))
-label_frame &lt;- st_as_sf(x=label_frame, coords = c(&quot;Lon&quot;, &quot;Lat&quot;), crs = &quot;EPSG:4326&quot;)
-```
-
-# Projections in R
-
-I will post the projection and the R script stuff below it.
-
-## Van der Grinten (4)
-
-![Van der Grinten](./vandergrinten.png)
-
-```r
-options(repr.plot.width=12, repr.plot.height=8)
-
-world_sf &lt;- ne_countries(returnclass = &quot;sf&quot;)
-
-# Themed with minimal grid from cowplot
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf )  +
-    ggtitle(&quot;van der Grinten IV&quot;)+
-  theme_minimal_grid()+
-    coord_sf(crs= &quot;+proj=vandg4&quot;)
-world
-```
-
-## Robinson Projection
-
-![Robinson projection](./robinson.png)
-
-```r
-world_sf &lt;- ne_countries(returnclass = &quot;sf&quot;)
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf, fill= &quot;antiquewhite&quot;)  +
-    geom_sf_label(data = label_frame, aes(label = Label)) +
-    coord_sf(crs= &quot;+proj=robin&quot;) +
-    theme_minimal_grid() +
-    ggtitle(&quot;Robinson projection&quot;)
-world
-```
-
-## Winkel triple projection
-
-![Winkel triple projection](./winkel.png)
-
-From: https://wilkelab.org/practicalgg/articles/Winkel_tripel.html
-
-```r
-
-crs_wintri &lt;- &quot;+proj=wintri +datum=WGS84 +no_defs +over&quot;
-world_wintri &lt;- st_transform_proj(world_sf, crs = crs_wintri)
-
-grat_wintri &lt;-
-  st_graticule(lat = c(-89.9, seq(-80, 80, 20), 89.9)) %&gt;%
-  st_transform_proj(crs = crs_wintri)
-
-
-ggplot(world_wintri) +
-  geom_sf(size = 0.5/.pt) +
-  geom_sf(data = grat_wintri, color = &quot;gray30&quot;, size = 0.25/.pt) +
-  coord_sf(datum = NULL) +
-  theme_map() +
-    ggtitle(&quot;Winkel tripel projection&quot;)
-```
-
-## Interrupted Goode Homolosine projection
-
-![Interrupted Goode Homolosine projection](./goode.png)
-
-From https://wilkelab.org/practicalgg/articles/goode.html
-
-```r
-
-options(repr.plot.width=12, repr.plot.height=8)
-
-world_sf &lt;- ne_countries(returnclass = &quot;sf&quot;)
-crs_goode = &quot;+proj=igh&quot;
-
-# projection outline in long-lat coordinates
-lats &lt;- c(
-  90:-90, # right side down
-  -90:0, 0:-90, # third cut bottom
-  -90:0, 0:-90, # second cut bottom
-  -90:0, 0:-90, # first cut bottom
-  -90:90, # left side up
-  90:0, 0:90, # cut top
-  90 # close
-)
-longs &lt;- c(
-  rep(180, 181), # right side down
-  rep(c(80.01, 79.99), each = 91), # third cut bottom
-  rep(c(-19.99, -20.01), each = 91), # second cut bottom
-  rep(c(-99.99, -100.01), each = 91), # first cut bottom
-  rep(-180, 181), # left side up
-  rep(c(-40.01, -39.99), each = 91), # cut top
-  180 # close
-)
-
-goode_outline &lt;-
-  list(cbind(longs, lats)) %&gt;%
-  st_polygon() %&gt;%
-  st_sfc(
-    crs = &quot;+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs&quot;
-  )
-
-goode_outline &lt;- st_transform(goode_outline, crs = crs_goode)
-
-# get the bounding box in transformed coordinates and expand by 10%
-xlim &lt;- st_bbox(goode_outline)[c(&quot;xmin&quot;, &quot;xmax&quot;)]*1.1
-ylim &lt;- st_bbox(goode_outline)[c(&quot;ymin&quot;, &quot;ymax&quot;)]*1.1
-
-# turn into enclosing rectangle
-goode_encl_rect &lt;-
-  list(
-    cbind(
-      c(xlim[1], xlim[2], xlim[2], xlim[1], xlim[1]),
-      c(ylim[1], ylim[1], ylim[2], ylim[2], ylim[1])
-    )
-  ) %&gt;%
-  st_polygon() %&gt;%
-  st_sfc(crs = crs_goode)
-
-# calculate the area outside the earth outline as the difference
-# between the enclosing rectangle and the earth outline
-goode_without &lt;- st_difference(goode_encl_rect, goode_outline)
-
-world &lt;- ggplot(data = world_sf) +
-  geom_sf(size = 0.5/.pt) +
-  geom_sf(data = goode_without, fill = &quot;white&quot;, color = &quot;NA&quot;) +
-  coord_sf(crs = crs_goode) +
-  theme_minimal_grid()+
-    ggtitle(&quot;Interrupted Goode Homolosine projection&quot;)
-world
-```
-
-# Hobo Dyer projection
-
-A lot of these projections like Gall Peters and Hobo Dyer are Equal Area Cylindrical projections with specific settings.
-
-![Hobo Dyer projection](./hobo.png)
-
-```r
-options(repr.plot.width=12, repr.plot.height=8)
-
-world_sf &lt;- ne_countries(returnclass = &quot;sf&quot;)
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf, color = &quot;grey&quot;, fill = &quot;black&quot;)  +
-    ggtitle(&quot;Hobo Dyer projection&quot;)+
-  theme_map()+
-    coord_sf(crs= &quot;+proj=cea +lon_0=0 +lat_ts=37.5 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs&quot;)
-world
-
-```
-
-## Equidistant Cylindrical (Plate Carrée)
-
-![Equidistant Cylindrical (Plate Carrée)](./plate.png)
-
-```r
-options(repr.plot.width=12, repr.plot.height=8)
-
-world_sf &lt;- ne_countries(returnclass = &quot;sf&quot;)
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf)  +
-    ggtitle(&quot;Equidistant Cylindrical (Plate Carrée)&quot;) +
-  theme_minimal_grid()+
-    coord_sf(crs= &quot;+proj=eqc&quot;) +
-    theme(panel.grid.major = element_line(color = gray(.5), linetype = &quot;dashed&quot;, size = 0.5),
-          panel.background = element_rect(fill = &quot;aliceblue&quot;))
-world
-```
-
-## Globes!
-
-A lot of options for a globe Orthographic (`+proj=ortho`) works fine but the proportions look a bit flat.
-
-- Geostationary Satellite View : `+proj=geos +h=35785831.0 +lon_0=-70 +sweep=y`
-- There&apos;s also Near-sided perspective: `+proj=nsper +h=3000000 +lat_0=-23 +lon_0=130`
-- Lambert azimuthal equal-area projection is another option
-
-![Near-sided perspective](./near.png)
-
-![Geostationary Satellite View](./geo.png)
-
-![Lambert azimuthal equal-area projection](./lambert.png)
-
-```r
-options(repr.plot.width=12, repr.plot.height=8)
-
-world_sf &lt;- ne_countries(returnclass = &quot;sf&quot;)
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf)  +
-    ggtitle(&quot;Near-sided perspective&quot;) +
-  theme_minimal_grid()+
-    coord_sf(crs= &quot;+proj=nsper +h=3000000 +lat_0=-23 +lon_0=130&quot;)
-
-world
-
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf)  +
-    ggtitle(&quot;Geostationary Satellite View&quot;) +
-  theme_minimal_grid()+
-    coord_sf(crs= &quot;+proj=geos +h=35785831.0 +lon_0=20 +sweep=y &quot;)
-
-world
-
-world &lt;- ggplot() +
-    geom_sf(data = world_sf)  +
-    ggtitle(&quot;Lambert azimuthal equal-area projection&quot;) +
-  theme_minimal_grid()+
-    coord_sf(crs= &quot;+proj=laea +x_0=0 +y_0=0 +lon_0=-74 +lat_0=40&quot;)
-world
-```
-
-# Peirce Quincuncial &amp; Waterman butterfly
-
-Doesn&apos;t really work, I don&apos;t think it is supported.
-Someone implemented something for R here: https://github.com/cspersonal/peirce-quincuncial-projection
-
-Waterman butterfly is also not implemented either.
-
-![Peirce Quincuncial](./pierce.png)
-
-```r
-world &lt;- ggplot() +
-    geom_sf(data = world_sf)  +
-    ggtitle(&quot;Peirce Quincuncial&quot;) +
-    coord_sf(crs= &quot;+proj=peirce_q +lon_0=25 +shape=square&quot;)
-
-world
-```
-
-## Gall Peters projection
-
-A lot of these projections like Gall Peters and Hobo Dyer are Equal Area Cylindrical projections with specific settings.
-
-![Gall-Peters projection](./gall.png)
-
-```r
-world &lt;- ggplot() +
-    geom_sf(data = world_sf)  +
-    ggtitle(&quot;Gall Peters projection&quot;) +
-  theme_minimal_grid()+
-    coord_sf(crs= &quot;+proj=cea +lon_0=0 +x_0=0 +y_0=0 +lat_ts=45 +ellps=WGS84 +datum=WGS84 +units=m +no_defs&quot;)
-
-world
-gall.png
-```
-</content>
-  </entry>
-  <entry>
-    <title>Advanced map making tricks for R (projections, choropleths and showing specific regions)</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/advanced-map-making-in-r"/>
-    <id>https://happykhan.com/posts/advanced-map-making-in-r</id>
-    <published>2022-05-18T00:00:00.000Z</published>
-    <updated>2022-05-18T00:00:00.000Z</updated>
-    <summary type="text">In this example we will:</summary>
-    <content type="html">
-In this example we will:
-
-- Look at `rnaturalearth`
-- Make a choropleth
-- Play with projections a bit more.
-
-**Requirements:**
-
-- `R`
-- `ggplot2`
-- `sf`
-- `rnaturalearth`
-- `ggrepel`
-- `dplyr`
-- `ggsflabel`
-- `rnaturalearthhires`
-- `rnaturalearthdata`
-
-If you have difficulties installing `rnaturalearth` and `sf` natively on your system,
-I have found it possible by installing `R` and the packages in a `conda` environment.
-I explain [how to do this, here](/posts/conda-install-r).
-
-This post is part of a series about making maps in R:
-
-- [Making a map in R](/posts/making-a-map-in-r)
-- [Advanced map making in R](/posts/advanced-map-making-in-r)
-- [Variations on map projections in R](/posts/map-projections-in-r)
-
-# Pulling out a specific country/region with rnaturalearth
-
-```r
-library(&quot;rnaturalearth&quot;)
-# You also need to install rnaturalearthhires for this to work.
-# devtools::install_github(&quot;ropensci/rnaturalearthhires&quot;)
-# devtools::install_github(&quot;ropensci/rnaturalearthdata&quot;)
-au_sf &lt;- ne_states(geounit = &quot;australia&quot;,
-                   returnclass = &quot;sf&quot;)
-plot(au_sf)
-
-```
-
-![rnaturalearth output](./natural_data.png)
-
-# Some example data to show on our map
-
-I found some numbers for the percentage of people in Australia who live in the capital
-for each state. If you didn&apos;t know, despite Australia being so big, most people live in
-one of the state capitals.
-
-```r
-options(repr.plot.width=10, repr.plot.height=6)
-states &lt;- c(&quot;Australian Capital Territory&quot; ,&quot;New South Wales&quot;,
-            &quot;Northern Territory&quot;, &quot;Queensland&quot;, &quot;South Australia&quot;, &quot;Tasmania&quot;,
-            &quot;Victoria&quot;, &quot;Western Australia&quot;)
-
-pop_in_cap &lt;- c(99.6, 63.0, 54.0, 46.0, 73.5, 41.0, 71.0, 73.4)
-df &lt;- data.frame(states, pop_in_cap)
-df
-# Let&apos;s plot it just to see what we are working with.
-ggplot(data=df, aes(x=states, y=pop_in_cap, fill=states)) +
-    geom_bar(stat=&quot;identity&quot;) +
-    ylab(&quot;Population in capital&quot;) +
-    xlab(&quot;State&quot;) +
-    theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
-```
-
-![Au population in cities for each state](./au_pop_table.png)
-
-![Au population in cities for each state](./au_pop_chart.png)
-
-# Chrolopeth map
-
-From Wiki:
-
-&gt; A choropleth map is a type of statistical thematic map that uses intensity of color to
-&gt; correspond with an aggregate summary of a geographic characteristic within spatial enumeration units,
-&gt; such as population density or per-capita income.
-
-So this is basically, a map with a heatmap. You would have seen these before. One of the ones I&apos;ve been looking at a lot (because of Covid19) is the [lineage map from Sanger](https://covid19.sanger.ac.uk/lineages/raw)
-
-Let&apos;s try to make one with our sample data.
-
-```r
-library(&quot;ggplot2&quot;)
-library(&quot;rnaturalearth&quot;)
-library(&quot;dplyr&quot;)
-library(ggrepel)
-library(sf)
-options(repr.plot.width=15, repr.plot.height=8)
-in_sf &lt;- ne_states(geounit = &quot;australia&quot;,
-                   returnclass = &quot;sf&quot;)
-
-in_sf_label &lt;- in_sf  %&gt;% filter(name != &quot;Lord Howe Island&quot;, name != &quot;Macquarie Island&quot;, name != &quot;Jervis Bay Territory&quot;)
-# Let&apos;s ignore some small regions
-
-in_sf &lt;- in_sf %&gt;% select(name) %&gt;%
-  left_join(. , df, by=c(&quot;name&quot;=&quot;states&quot;))
-
-in_sf$pop_in_cap[ is.na(in_sf$pop_in_cap)] = 0
-
-australia &lt;- ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap))  +
-  geom_label_repel(data = in_sf_label,
-                   aes(x=longitude,y = latitude, label = name),
-                   size = 3, force = 5, force_pull = 5)
-australia
-```
-
-![Au population in cities for each state](./au_cho.png)
-
-# Map projections in R
-
-[Previously we used the baked in map projections](/posts/making-a-map-in-r) from `ggplot` using `coord_map()`. Now I will try to customise it as we like.
-Map projections are intensely complicated, and I frankly have no idea what I am doing.
-
-The trick here is that internally everything we are looking at is just a vector graphic and to add in something like a map projection we need to transform the shapes to fit that projection. In the next few examples I will use `coord_sf()` to take our ggplots and transform them to show a projected map.
-
-## Standardised projections with EPSG
-
-Rather than having to figure out all the settings yourself, people have created templates you can use.
-These have been picked to be the best compromise between showing something sensible while being true
-to the proportions of the different land masses. It is quite difficult to show something that is
-round - like the Earth - on a flat plane.
-
-The one I found to be useful is the EPSG:
-
-&gt; The EPSG is a structured dataset of CRS and
-&gt; Coordinate Transformations. It was originally compiled by
-&gt; the, now defunct, European Petroleum Survey Group. Here
-&gt; are some websites: https://epsg.io/ &gt; http://spatialreference.org/
-
-There are different projections for different regions all over the world. There are many options
-depending on which region you want to show, and the type of projection you would like to use.
-
-For Australia, for instance, I found these to be common:
-
-- EPSG:3857 &quot;WGS 84 (ensemble) / Pseudo-Mercator (Web Mercator)&quot; https://epsg.io/3857 - Most common!
-- EPSG:3577 &quot;GDA94 / Australian Albers&quot; (My favourite) https://epsg.io/3577
-- EPSG:4203 &quot;AGD84&quot; https://epsg.io/4203-1236
-
-Let&apos;s see what the difference would be.
-This is your standard Mercator (should look like google maps)
-
-```r
-australia &lt;-  ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap)) +
-    coord_sf(crs= 3857)
-australia
-```
-
-![Au population in cities for each state](./au_merc.png)
-
-This next one is with a bit curvature, but you can still recognize all the states. I like it.
-Can you see the difference to the one above?
-
-```r
-australia &lt;-  ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap)) +
-    coord_sf(crs= 3577)
-australia
-```
-
-![Au population in cities for each state](./au_proj.png)
-
-This last one is supposed to be a &quot;Geocentric translations (geog2D domain)&quot; centering on Western Australia (right).
-
-```r
-australia &lt;-  ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap)) +
-    coord_sf(crs= 8017)
-australia
-```
-
-![Au population in cities for each state](./au_weird_proj.png)
-
-## Custom settings and PROJ
-
-You can fully customise the map and the projection using the &quot;PROJ&quot; strings. https://proj.org/index.html
-
-This is a deep rabbit hole though, and it can get weird. So I would recommend
-sticking to the standards above. Let&apos;s look at a few custom projections.
-
-```r
-australia &lt;-  ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap)) +
-  geom_label_repel(data = in_sf_label,
-                   aes(x=longitude,y = latitude, label = name),
-                   size = 3, force = 5, force_pull = 5) +
-  coord_sf( crs= &quot;+proj=ortho  +lat_0=-30 +lon_0=133&quot;)
-australia
-```
-
-![Au population in cities for each state](./custom_proj.png)
-
-Nothing too special here, orthographic like above and The lat long settings are basically centring on the middle of the nation
-Let&apos;s look at a another one.
-
-```r
-australia &lt;-  ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap)) +
-  coord_sf( crs= &quot;+proj=latlong  +lat_0=-30 +lon_0=133&quot;)
-australia
-```
-
-![Au population in cities for each state](./proj_flat.png)
-
-This is the same map like before but it has a normal (flat) conversion of lat and long.
-Let&apos;s try a strange one.
-
-```r
-australia &lt;-  ggplot() +
-    geom_sf(data = in_sf, aes(fill = pop_in_cap)) +
-  coord_sf( crs= &quot;+init=epsg:3577 +proj=ortho +ellps=GRS80
-+datum=GGRS87&quot;)
-australia
-```
-
-![Au population in cities for each state](./proj_weird.png)
-
-This is _EPSG:3577, orthographic projection and an Ellipsoid specified_
-
-Here are all the parameters you can feed through the proj string
-
-| Param   | Description                                      |
-| ------- | ------------------------------------------------ |
-| +a      | Semimajor radius of the ellipsoid axis           |
-| +b      | Semiminor radius of the ellipsoid axis           |
-| +datum  | Datum name                                       |
-| +ellps  | Ellipsoid name                                   |
-| +lat_0  | Latitude of origin                               |
-| +lat_1  | Latitude of first standard parallel              |
-| +lat_2  | Latitude of second standard parallel             |
-| +lat_ts | Latitude of true scale                           |
-| +lon_0  | Central meridian                                 |
-| +over   | Allow longitude output outside -180 to 180 range |
-| +proj   | Projection name                                  |
-| +south  | Denotes southern hemisphere UTM zone             |
-| +units  | meters                                           |
-| +x_0    | False easting                                    |
-| +y_0    | False northing                                   |
-| +zone   | UTM zone                                         |
-
-See https://proj.org/index.html for details
-
-# Adding labels and annotations
-
-Let&apos;s use the weird map projection from before and try to pin some cities on the map.
-
-It&apos;s not clearly explained in a lot of tutorials how to do this. Usually they do not apply any projection - the map is a flat mercator map - and if that is the case you can just feed in the lat/lon as X, Y co-ords and everything works out (like the first map I made).
-
-When we do work with projections, things change. When we specify a set of co-ordinates we also need to specify what projection those co-ordinates are based on. After playing around with it for a while, it seems that is it best to ALWAYS be explicit about the projection settings, which means that when you import or create any set of co-ordinates to put on a map you should also specify the `crs`.
-
-I have rationalised it as such; If I tell you that Brisbane&apos;s longitude is 153.0260, what is that in reference to? For instance, where is 0\* in this case? We usually mean Grenwich is 0 but that is not always the case, and when ever we use projections in R all those assumptions are thrown out the window. I will try to illustrate that below:
-
-```r
-label_frame &lt;- data.frame(&quot;Label&quot; = c(&quot;Brisbane&quot;, &quot;Perth&quot;), &quot;Lat&quot; = c(-27.4705, -31.9523), &quot;Lon&quot; = c(153.0260, 115.8613))
-
-label_frame &lt;- st_as_sf(x=label_frame, coords = c(&quot;Lon&quot;, &quot;Lat&quot;), crs = &quot;EPSG:4326&quot;)
-st_is_longlat(label_frame)
-
-label_frame$geometry
-
-# This is our weird projection from above.
-this_crs = &quot;+init=epsg:3577 +proj=ortho +ellps=GRS80
-+datum=GGRS87&quot;
-
-st_transform(label_frame, this_crs)
-
-```
-
-![Tranforming our coords](./transform_geom.png)
-
-Let us step through it. First, I have created a crude dataframe of two city locations.
-
-The `st_as_sf` takes our raw co-ord numbers and converts it into a geometry point.
-This not only has our lat / long info, but also the projection infomation (`crs`).
-Because these are _normal_ lat/longs I have used a standard EPSG specification
-which is &quot;EPSG:4326, WGS 84 -- WGS84 - World Geodetic System 1984, used in GPS&quot;.
-A _normal_ map; Grenwich is 0 etc. etc.
-
-To check everything is ok, we can use `st_is_longlat` to check if it is the correct format.
-Sometimes if the `crs` is invalid, it will silently fail and keep lon/lat the same,
-you then run into problems when you try to plot the values.
-
-If we see what this looks like before we transform, the geometry information is still recognisable as a `normal` lat/long.
-
-We then use `st_transform` to convert the co-ordinates into our weird projection.
-
-When we look at the new co-ords, the x, y coords are now totally different, e.g. Brisbane&apos;s co-ords
-go from `POINT (153.026 -27.4705)` to `POINT (2031772 -2924851)`.
-
-In practice we don&apos;t need to do the `st_transform` ourselves when we are plotting.
-`coord_sf` will apply the transformations to every layer in the ggplot. We just need to be careful about
-making sure that the data points we give are in the correct format, and have a projection specified. See the example below.
-
-```r
-this_crs = &quot;+init=epsg:3577 +proj=ortho +ellps=GRS80+datum=GGRS87&quot;
-
-label_frame &lt;- data.frame(
-    &quot;Label&quot; = c(&quot;Brisbane&quot;, &quot;Perth&quot;),
-    &quot;Lat&quot; = c(-27.4705, -31.9523),
-    &quot;Lon&quot; = c(153.0260, 115.8613))
-
-label_frame &lt;- st_as_sf(x=label_frame, coords = c(&quot;Lon&quot;, &quot;Lat&quot;), crs = &quot;EPSG:4326&quot;)
-
-australia &lt;-  ggplot(data = in_sf) +
-   geom_sf(aes(fill = pop_in_cap)) +
-   geom_sf(data = label_frame, size = 6, shape = 23, fill = &quot;darkred&quot;) +
-   coord_sf(crs=this_crs)
-australia
-```
-
-![Tranforming our coords](./proj_weird_diamond.png)
-
-Again we create the dataframe and convert it to the correct geometry object - as above.
-Then we plot. I am using city co-ords to make red diamonds on the map.
-We can pass it through like normal, no need to transform explicitly. `coord_sf` applies to the whole figure.
-
-## So what happens if we do it wrong?
-
-`crs` is required for `st_as_sf`, it will not work otherwise but let&apos;s say we give the correct lat long but give a weird `crs`.
-
-```r
-this_crs = &quot;+init=epsg:3577 +proj=ortho +ellps=GRS80
-+datum=GGRS87&quot;
-
-label_frame &lt;- data.frame(&quot;Label&quot; = c(&quot;Brisbane&quot;, &quot;Perth&quot;), &quot;Lat&quot; = c(-27.4705, -31.9523), &quot;Lon&quot; = c(153.0260, 115.8613))
-
-label_frame &lt;- st_as_sf(x=label_frame, coords = c(&quot;Lon&quot;, &quot;Lat&quot;), crs = this_crs)
-
-australia &lt;-  ggplot(data = in_sf) +
-    geom_sf(aes(fill = pop_in_cap)) +
-    geom_sf(data = label_frame, size = 6, shape = 23, fill = &quot;darkred&quot;) +
-    coord_sf(crs=this_crs)
-australia
-```
-
-![Broken points](./au_bad_diamond.png)
-
-Oops. Let&apos;s try this again, without the tranformation step and feeding it to geom_label_repel (exactly like we did in the map at the start).
-
-```r
-this_crs = &quot;+init=epsg:3577 +proj=ortho +ellps=GRS80
-+datum=GGRS87&quot;
-
-label_frame &lt;- data.frame(&quot;Label&quot; = c(&quot;Brisbane&quot;, &quot;Perth&quot;), &quot;Lat&quot; = c(-27.4705, -31.9523), &quot;Lon&quot; = c(153.0260, 115.8613))
-
-australia &lt;-  ggplot(data = in_sf) +
-    geom_sf(aes(fill = pop_in_cap)) +
-      geom_label_repel(data = label_frame,
-                   aes(x=Lon,y = Lat, label = Label),
-                   size = 3, force = 5, force_pull = 5) +
-    coord_sf(crs=this_crs)
-australia
-
-# The labels repel, but the placement is broken.
-```
-
-![Labels are broken](./au_bad_label.png)
-
-A lot tutorials do not explain the transformation properly. They usually create their data from some other library or resource that has all the correct information baked in, so they often import the map, the data, make the plot and then apply the projection transform to the plot i.e. with `coord_sf` and everything works fine.
-
-Let&apos;s do one example where the labels are correct.
-
-```r
-this_crs = &quot;+init=epsg:3577 +proj=ortho +ellps=GRS80
-+datum=GGRS87&quot;
-
-label_frame &lt;- data.frame(&quot;Label&quot; = c(&quot;Brisbane&quot;, &quot;Perth&quot;), &quot;Lat&quot; = c(-27.4705, -31.9523), &quot;Lon&quot; = c(153.0260, 115.8613))
-label_frame &lt;- st_as_sf(x=label_frame, coords = c(&quot;Lon&quot;, &quot;Lat&quot;), crs = &quot;EPSG:4326&quot;)
-
-
-australia &lt;-  ggplot(data = in_sf) +
-    geom_sf(aes(fill = pop_in_cap)) +
-    geom_sf_label(data = label_frame, aes(label = Label)) +
-    coord_sf(crs=this_crs)
-australia
-```
-
-![Labels are fixed](./au_good_label.png)
-
-# Adding repl labels
-
-`geom_sf_label` in the example above can be tranformed by `coord_sf`, which is why the labels show up in the correct place. But the labels will not automatically adjust themselves if your figure has many crowded labels. That&apos;s why I used `geom_label_repel` at the start - but `geom_label_repel` cant be transformed by `coord_sf`!
-
-So how can we have both the automcatic label adjustment and the projection correction
-(without having to calculate all the positioning ourselves)? We have to use something else:
-`geom_sf_label_repel` that will give us both features.
-
-The geom_sf_label_repel is in a separate library. Install using `devtools::install_github(&quot;yutannihilation/ggsflabel&quot;)`
-
-```r
-library(ggsflabel)
-
-# The geom_sf_label_repel is in a seperate library
-# install using
-# devtools::install_github(&quot;yutannihilation/ggsflabel&quot;)
-
-australia &lt;-  ggplot(data = in_sf) +
-    geom_sf(aes(fill = pop_in_cap)) +
-    geom_sf(data = label_frame, size = 4, shape = 23, fill = &quot;darkred&quot;) +
-    geom_sf_label_repel(
-        data = label_frame,
-        aes(geometry = geometry, label = Label),
-        size = 6, force = 5, force_pull = 5) +
-    coord_sf(crs=this_crs)
-australia
-```
-
-![Au map with repl labels](./au_map_repl_labels.png)
-</content>
-  </entry>
-  <entry>
-    <title>How to make a map in R</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/making-a-map-in-r"/>
-    <id>https://happykhan.com/posts/making-a-map-in-r</id>
-    <published>2022-05-15T00:00:00.000Z</published>
-    <updated>2022-05-15T00:00:00.000Z</updated>
-    <summary type="text">I recently made a map in R showing our SARS-CoV-2 collaborations. I thought
-that it came out really well and maybe other people might want to make a map
-(about anything). Here I will show you how to make a map in R that shows which
-countries have a monarchy, as a simple illustrative example.</summary>
-    <content type="html">
-I recently made a map in R showing our SARS-CoV-2 collaborations. I thought
-that it came out really well and maybe other people might want to make a map
-(about anything). Here I will show you how to make a map in R that shows which
-countries have a monarchy, as a simple illustrative example.
-
-Here is what the final map looked like:
-
-![The output map](./sc2map.png)
-
-**Requirements:**
-
-- `R`
-- `ggplot2`
-- `sf`
-- `dplyr`
-- `ggrepel`
-- `cowplot`
-- `maps`
-
-I had some difficulties installying `cowplot` and `sf` natively on my laptop,
-I only found it possible by installing `R` and the packages in a `conda` environment.
-I explain [how to do this, here](/posts/conda-install-r).
-
-This post is part of a series about making maps in R:
-
-- [Making a map in R](/posts/making-a-map-in-r)
-- [Advanced map making in R](/posts/advanced-map-making-in-r)
-- [Variations on map projections in R](/posts/map-projections-in-r)
-
-The Full `R` script is here:
-
-```r file=map.R
-library(ggplot2)
-library(sf)
-# install sf via conda, esp. if you have installed R through conda.
-library(dplyr)
-library(ggrepel)
-library(cowplot)
-require(maps)
-
-# Resize the final preview figure.
-options(repr.plot.width=15, repr.plot.height=10)
-
-# Countries with a Monarchy. A list from the internet.
-my_countries &lt;- c( &quot;Andorra&quot;, &quot;Antigua&quot;, &quot;Australia&quot;,  &quot;Bahamas&quot;, &quot;Bahrain&quot;, &quot;Belgium&quot;,
-&quot;Belize&quot;, &quot;Bhutan&quot;, &quot;Cambodia&quot;,  &quot;Canada&quot;, &quot;Denmark&quot;, &quot;Swaziland&quot;,
-&quot;Grenada&quot;, &quot;Jamaica&quot;, &quot;Japan&quot;, &quot;Jordan&quot;, &quot;Kuwait&quot;, &quot;Lesotho&quot;, &quot;Liechtenstein&quot;,
-&quot;Luxembourg&quot;,  &quot;Malaysia&quot;, &quot;Monaco&quot;, &quot;Morocco&quot;, &quot;Netherlands&quot;,
-&quot;New Zealand&quot;, &quot;Norway&quot;, &quot;Oman&quot;, &quot;Papua New Guinea&quot;, &quot;Qatar&quot;, &quot;Saint Kitts&quot;,
-&quot;Saint Lucia&quot;, &quot;Saint Vincent&quot;, &quot;Saudi Arabia&quot;, &quot;Solomon Islands&quot;,
-&quot;Spain&quot;, &quot;Sweden&quot;, &quot;Thailand&quot;, &quot;Tonga&quot;, &quot;Tuvalu&quot;, &quot;United Arab Emirates&quot;, &quot;UK&quot;,
-&quot;Vatican City&quot;)
-
-# Retrieve the map data
-country.maps &lt;- map_data(&quot;world&quot;)
-
-# Mutation to indicate which countries to highlight
-country.maps &lt;- mutate(country.maps ,
-    Monarch = ifelse(region %in% my_countries,
-        &quot;Countries with a Monarch&quot;, NA))
-
-# This is to position the region name labels
-country.maps.labels &lt;- country.maps %&gt;%
-   group_by(region) %&gt;%
-   filter(region %in% my_countries) %&gt;%
-   summarise(long = mean(long), lat = mean(lat))
-
-# Now to plot
-p &lt;- ggplot(country.maps, aes(x = long, y =lat)) +
-  ggtitle(&quot;Countries with a Monarch&quot;) +
-  # We fill according to the value in the Monarch field. See mutation above,
-  # Differnt values in the Monarch field (e.g. the Monarch&apos;s name) would give
-  # different colour coding
-  geom_polygon(aes( group = group, fill = Monarch)) +
-  # geom_label_repel to automatically spread out the labels
-  geom_label_repel(data = country.maps.labels, aes(x = long, y = lat, label = region),
-                  nudge_x = .1, nudge_y = 0.1,
-                  point.padding = unit(0.1, &quot;lines&quot;),
-                  size = 6,
-                  force_pull = 5,
-                  segment.alpha = 0.3,
-                  min.segment.length = 0.5,
-                  alpha = 0.7, show.legend = F,
-                  box.padding = 0.5,
-                  segment.curvature = -0.01,
-                  segment.ncp = 1,
-                  segment.angle = 30,
-                  max.overlaps = 50,
-                  force = 5) +
-  scale_fill_viridis_d(na.value=&apos;grey70&apos;, alpha = .9) +
-  theme_minimal_grid() +
-  theme(legend.position = &quot;bottom&quot;,
-    # Remove all the axis around the edges
-       axis.title.y=element_blank(),
-       axis.ticks.y=element_blank(),
-       axis.text.y=element_blank(),
-       axis.ticks.x=element_blank(),
-       axis.text.x=element_blank(),
-       axis.title.x=element_blank()) +
-      theme(panel.background = element_rect(fill = &quot;aliceblue&quot;))
-      # Colour the background/ocean
-p
-```
-
-You may want zoom in on a certain part of the world. You can do so by giving specific latitudes and longitudes
-to `coord_sf`. The example below takes our previous map and clips out Antarctica and New Zealand.
-Because it is not a real map if it does not clip out New Zealand.
-
-```r
- # coord_sf specifies the lat/long boundaries to zoom in.
- # Value are picked manually looking at google maps.
-p &lt;- p +     coord_sf(ylim = c(70, -60), xlim = c(-125 , 160), expand = FALSE)
-
-p
-```
-
-![Map of monarchy no kiwis](./sc2map-no-kiwi.png)
-
-BTW, as a final reminder; You can save the output with `ggsave`
-
-```r
-ggsave(p, filename = &quot;map.png&quot;,  width = 15, height = 5)
-ggsave(p, filename = &quot;map.svg&quot;,  width = 15, height = 5)
-```
-
-If you want to play around with the map projection, use `coord_map` like below.
-To do this, you may need to install `r-mapproj` as well.
-
-```r
-if (require(&quot;maps&quot;)) {
-newmap &lt;- ggplot(country.maps, aes(x = long, y =lat)) +
-  geom_polygon(aes( group = group, fill = Monarch)) +
-    coord_map(&quot;orthographic&quot;) +
-
-      scale_fill_viridis_d(na.value=&apos;grey70&apos;, alpha = .9) +
-  theme_minimal_grid()
-newmap
-}
-```
-
-![Map of monarchy curved](./sc2map-curved.png)
-</content>
-  </entry>
-  <entry>
     <title>What is Mamba</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/what-is-mamba"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/what-is-mamba"/>
     <id>https://happykhan.com/posts/what-is-mamba</id>
     <published>2022-04-10T00:00:00.000Z</published>
     <updated>2022-04-10T00:00:00.000Z</updated>
@@ -3052,7 +2043,7 @@ mamba install prokka
   </entry>
   <entry>
     <title>How to install (with Conda) jupyter, R and R packages</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/conda-install-r"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/conda-install-r"/>
     <id>https://happykhan.com/posts/conda-install-r</id>
     <published>2022-03-25T00:00:00.000Z</published>
     <updated>2022-03-25T00:00:00.000Z</updated>
@@ -3167,7 +2158,7 @@ environment for each project.
   </entry>
   <entry>
     <title>Easy resources researchers can use to promote a better online presence</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/digital-platforms-for-reseacher"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/digital-platforms-for-reseacher"/>
     <id>https://happykhan.com/posts/digital-platforms-for-reseacher</id>
     <published>2022-02-13T00:00:00.000Z</published>
     <updated>2022-02-13T00:00:00.000Z</updated>
@@ -3227,7 +2218,7 @@ If you want to hear more about this with different points of view, we talk about
   </entry>
   <entry>
     <title>Promoting a better online presence for researchers</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/better-online-presence-for-researchers"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/better-online-presence-for-researchers"/>
     <id>https://happykhan.com/posts/better-online-presence-for-researchers</id>
     <published>2022-02-02T00:00:00.000Z</published>
     <updated>2022-02-02T00:00:00.000Z</updated>
@@ -3264,7 +2255,7 @@ If you want to hear more about this with different points of view, we talk about
   </entry>
   <entry>
     <title>Dirty python script to merge fasta files</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/fasta-quick-cat"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/fasta-quick-cat"/>
     <id>https://happykhan.com/posts/fasta-quick-cat</id>
     <published>2021-07-24T00:00:00.000Z</published>
     <updated>2021-07-24T00:00:00.000Z</updated>
@@ -3311,7 +2302,7 @@ with open(&quot;merged_output.fasta&quot;, &quot;w&quot;) as output_handle:
   </entry>
   <entry>
     <title>How zip up a folder of loose FASTQ files</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/zip-on-hpc"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/zip-on-hpc"/>
     <id>https://happykhan.com/posts/zip-on-hpc</id>
     <published>2020-07-16T00:00:00.000Z</published>
     <updated>2020-07-16T00:00:00.000Z</updated>
@@ -3352,7 +2343,7 @@ ls *.fastq | xargs -I {} sbatch --wrap=&quot;pigz {}&quot;
   </entry>
   <entry>
     <title>How to fix Singularity build has run out of space</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/build-no-space"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/build-no-space"/>
     <id>https://happykhan.com/posts/build-no-space</id>
     <published>2019-10-23T00:00:00.000Z</published>
     <updated>2019-10-23T00:00:00.000Z</updated>
@@ -3391,7 +2382,7 @@ Either of these could help avoid writing docker layers to `/root/.singularity/do
   </entry>
   <entry>
     <title>Timed phylogenies with BactDating</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/timed-phylo-with-bactdating"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/timed-phylo-with-bactdating"/>
     <id>https://happykhan.com/posts/timed-phylo-with-bactdating</id>
     <published>2019-08-16T00:00:00.000Z</published>
     <updated>2019-08-16T00:00:00.000Z</updated>
@@ -3489,7 +2480,7 @@ The more samples the better but you should have at least 100 before you take you
   </entry>
   <entry>
     <title>Shortest passwordless ssh tutorial</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/shortest-passwordless-ssh-tutorial"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/shortest-passwordless-ssh-tutorial"/>
     <id>https://happykhan.com/posts/shortest-passwordless-ssh-tutorial</id>
     <published>2013-08-23T00:00:00.000Z</published>
     <updated>2013-08-23T00:00:00.000Z</updated>
@@ -3534,7 +2525,7 @@ ln -s authorized_keys2 authorized_keys (or viceversa)
   </entry>
   <entry>
     <title>BRIG in Action</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/brig-in-action"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/brig-in-action"/>
     <id>https://happykhan.com/posts/brig-in-action</id>
     <published>2011-08-23T00:00:00.000Z</published>
     <updated>2011-08-23T00:00:00.000Z</updated>
@@ -3627,7 +2618,7 @@ From [Hornung et al.](https://doi.org/10.1371/journal.pone.0055045) (2013) &apos
   </entry>
   <entry>
     <title>Getting tRNAscan to work on Linux</title>
-    <link rel="alternate" type="text/html" href="https://happykhan.com/posts/getting-trnascan-to-work-on-linux"/>
+    <link rel="alternate" type="text/html" href="https://www.happykhan.com/posts/getting-trnascan-to-work-on-linux"/>
     <id>https://happykhan.com/posts/getting-trnascan-to-work-on-linux</id>
     <published>2011-08-21T00:00:00.000Z</published>
     <updated>2011-08-21T00:00:00.000Z</updated>
