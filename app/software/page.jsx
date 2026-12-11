@@ -58,7 +58,7 @@ export default function SoftwarePage() {
                 {software.title}
               </a>
             </h2>
-            <p style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6', marginBottom: '1rem' }}>
+            <p className="prose-paragraph" style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6', marginBottom: '1rem' }}>
               {software.description}
             </p>
             <a 
