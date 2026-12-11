@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { listMicrobinfie, listPosts } from '@/lib/content.mjs'
+import { listMicrobinfie, listBlogPosts } from '@/lib/content.mjs'
 import { getDailyItems } from '@/lib/daily-pick.mjs'
 import ShareContactButton from '@/components/ShareContactButton'
 import { siteMetadata } from '@/siteMetadata'
@@ -26,8 +26,8 @@ const siteDiscoveries = [
     href: '/software',
   },
   {
-    title: 'Research notes',
-    description: 'Practical guides and longer explanations',
+    title: 'Blog',
+    description: 'Posts on bioinformatics and research',
     href: '/posts',
   },
   {
@@ -71,11 +71,11 @@ export const metadata = {
 }
 
 export default async function HiPage() {
-  const [posts, podcasts] = await Promise.all([listPosts(), listMicrobinfie()])
+  const [posts, podcasts] = await Promise.all([listBlogPosts(), listMicrobinfie()])
   const discoveryPool = [
     ...posts.map((post) => ({
       title: post.title,
-      description: 'Research note',
+      description: 'Blog post',
       href: `/posts/${post.slug}`,
     })),
     ...podcasts.map((podcast) => ({

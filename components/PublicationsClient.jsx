@@ -1,78 +1,74 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import PublicationCard from '@/components/PublicationCard'
 import { publicationMatchesSearch } from '@/lib/bibtex-text.mjs'
+import styles from './Publications.module.css'
 
 export default function PublicationsClient({ publications }) {
   const searchParams = useSearchParams()
-  const [filterText, setFilterText] = useState('')
-  
-  // Pre-fill search from URL parameter
+  const [filterText, setFilterText] = useState(() => searchParams.get('search') ?? '')
+
   useEffect(() => {
-    const searchQuery = searchParams.get('search')
-    if (searchQuery) {
-      setFilterText(searchQuery)
-    }
+    setFilterText(searchParams.get('search') ?? '')
   }, [searchParams])
-  
-  const filteredPubs = publications.filter(record => publicationMatchesSearch(record, filterText))
-  
+
+  const filtered = publications.filter(record => publicationMatchesSearch(record, filterText))
+  const publicationsByYear = new Map()
+  for (const record of filtered) {
+    const year = record.entryTags.year || 'Undated'
+    if (!publicationsByYear.has(year)) publicationsByYear.set(year, [])
+    publicationsByYear.get(year).push(record)
+  }
+
   return (
-    <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
-      <h1>Publications</h1>
-      
-      <p style={{ 
-        fontSize: '1rem', 
-        color: 'var(--color-text-secondary)', 
-        marginBottom: '1.5rem' 
-      }}>
-        View my complete publication list on{' '}
-        <a 
-          href="https://scholar.google.com/citations?user=BpzrleYAAAAJ&hl=en" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          style={{ 
-            color: 'var(--color-primary)',
-            textDecoration: 'none',
-            fontWeight: 500,
-          }}
-        >
-          Google Scholar →
-        </a>
-      </p>
-      
-      <div style={{ marginBottom: '2rem' }}>
-        <input
-          type="text"
-          placeholder="Search publications..."
-          value={filterText}
-          onChange={(e) => setFilterText(e.target.value)}
-          style={{
-            width: '100%',
-            padding: '0.75rem',
-            fontSize: '1rem',
-            border: '1px solid var(--color-border)',
-            borderRadius: '4px',
-            backgroundColor: 'var(--color-bg-secondary)',
-            color: 'var(--color-text)'
-          }}
-        />
+    <div className={styles.publications}>
+      <header className={styles.intro}>
+        <h1>Publications</h1>
+        <p>
+          Full publication record on{' '}
+          <a href="https://scholar.google.com/citations?user=BpzrleYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+            Google Scholar <span aria-hidden="true">↗</span>
+          </a>.
+        </p>
+      </header>
+
+      <div className={styles.tools}>
+        <div className={styles.field}>
+          <label htmlFor="publication-search">Search publications</label>
+          <div className={styles.search}>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="10.8" cy="10.8" r="5.8" />
+              <path d="m15 15 4 4" />
+            </svg>
+            <input
+              id="publication-search"
+              type="search"
+              placeholder="Title, author, journal or year"
+              value={filterText}
+              onChange={event => setFilterText(event.target.value)}
+            />
+          </div>
+        </div>
+        <span className={styles.count} role="status">
+          {filtered.length === publications.length
+            ? `${publications.length} publications`
+            : `${filtered.length} of ${publications.length} publications`}
+        </span>
       </div>
-      
-      <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>
-        Showing {filteredPubs.length} of {publications.length} publications
-      </p>
-      
-      <div>
-        {filteredPubs.map((record) => (
-          <PublicationCard
-            key={record.citationKey}
-            {...record.entryTags}
-          />
-        ))}
-      </div>
+
+      {filtered.length === 0 && <p className={styles.empty}>No publications match that search.</p>}
+      {[...publicationsByYear].map(([year, records]) => (
+        <section className={styles.year} key={year} aria-labelledby={`publications-${year}`}>
+          <h2 id={`publications-${year}`}>{year}</h2>
+          <div>
+            {records.map(record => (
+              <PublicationCard key={record.citationKey} {...record.entryTags} pdfHref={record.pdfHref} />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   )
 }

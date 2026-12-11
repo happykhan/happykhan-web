@@ -1,9 +1,11 @@
+import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { readPage } from '@/lib/content.mjs'
 
-export const metadata = {
-  title: 'About - Happy Khan',
-  description: 'About Nabil-Fareed Alikhan'
-}
+export const metadata = pageMetadata({
+  title: 'About',
+  description: 'About Nabil-Fareed Alikhan, microbial genomicist and bioinformatician at the University of Oxford.',
+  path: '/about',
+})
 
 export default async function AboutPage() {
   const { frontmatter, content } = await readPage('about')

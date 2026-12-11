@@ -1,0 +1,38 @@
+---
+title: 'Episode 152: Deacon part 2'
+date: '2026-04-09T05:00:38.000Z'
+link: 'https://soundcloud.com/microbinfie/152-deacon-part-2'
+guid: 'tag:soundcloud,2010:tracks/2279339567'
+duration: '00:27:54'
+author: Microbial Bioinformatics
+subtitle: 'In this follow-up Software Deep Dive episode, we …'
+explicit: 'no'
+image: 'https://i1.sndcdn.com/avatars-zaAfxNNfdHXxZYQz-LNe7Zw-original.jpg'
+audioUrl: >-
+  https://feeds.soundcloud.com/stream/2279339567-microbinfie-152-deacon-part-2.mp3
+audioLength: '26788760'
+audioType: audio/mpeg
+tags:
+  - microbinfie
+  - podcast
+guests: []
+---
+In this follow-up Software Deep Dive episode, we continue our conversation with Dr. Bede Constantinides (University of Birmingham) about the design and implementation of Deacon, a fast host-read removal tool for metagenomics.
+
+Deacon uses minimizers and k-mer set membership queries instead of alignment, allowing it to filter reads extremely quickly while balancing sensitivity and specificity. The tool is written in Rust, producing a small, fast binary and enabling very high throughput.
+
+We also discuss benchmarking with diverse viral and bacterial datasets, why tools like Kraken2 are not always ideal for host depletion, and why host read removal remains an unsolved problem—especially when balancing privacy, computational cost, and preservation of microbial reads.
+
+Links
+
+Deacon
+https://github.com/bede/deacon
+
+Hostile
+https://github.com/bede/hostile/
+
+Bede Constantinides
+http://bede.im/
+
+Kraken2
+https://ccb.jhu.edu/software/kraken2/

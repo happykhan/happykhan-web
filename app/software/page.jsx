@@ -1,7 +1,9 @@
-export const metadata = {
-  title: 'Software - Happy Khan',
-  description: 'My Software Projects'
-}
+import { pageMetadata } from '@/lib/page-metadata.mjs'
+export const metadata = pageMetadata({
+  title: 'Software',
+  description: 'Bioinformatics software developed by Nabil-Fareed Alikhan and collaborators, including BRIG, EnteroBase and GrapeTree.',
+  path: '/software',
+})
 
 const softwareList = [
   {

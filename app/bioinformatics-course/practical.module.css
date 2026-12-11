@@ -1,0 +1,100 @@
+.desktopOutline {
+  border-block: 1px solid var(--training-border);
+  margin: .5rem 0 1.35rem;
+  padding: .65rem 0 .8rem;
+}
+
+.desktopOutline p,
+.menuOutline p {
+  margin: 0 0 .3rem;
+  font-weight: 700;
+}
+
+.menuOutline {
+  margin-inline: .9rem;
+  padding: .35rem .55rem .85rem;
+}
+
+.outlineList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .15rem 1.25rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.outlineList a {
+  display: inline-block;
+  padding: .2rem 0;
+}
+
+.outlineList a[href^="#exercise"] {
+  color: var(--training-accent);
+  font-weight: 650;
+}
+
+.practical article :is(h2, h3)[id] {
+  scroll-margin-top: 1rem;
+}
+
+.practical article a[href^="/exercise-answers/"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .25rem .65rem;
+  border: 1px solid var(--training-border);
+  border-radius: 4px;
+  background: var(--training-field);
+  color: var(--training-ink);
+  font-weight: 650;
+}
+
+.footer {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .45rem;
+  margin-top: 1rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--training-border);
+  background: var(--training-paper);
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+@media (max-width: 780px) {
+  .desktopOutline {
+    display: none;
+  }
+
+  .menuOutline .outlineList {
+    grid-template-columns: 1fr;
+  }
+
+  .menuOutline .outlineList li {
+    margin: 0;
+  }
+
+  .menuOutline .outlineList a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  .menuOutline .outlineList a[href^="#exercise"] {
+    color: var(--sky-field);
+  }
+
+  .footer {
+    font-size: .95rem;
+  }
+}

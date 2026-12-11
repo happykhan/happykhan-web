@@ -1,93 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-
-// Helper function to clean LaTeX/BibTeX formatting from text
-function cleanText(text) {
-  if (!text) return ''
-
-  let cleaned = text
-    .replace(/\\\\/g, '')                 // Remove double backslashes
-    .replace(/\\%/g, '%')                 // Replace \% with %
-    .replace(/\\&/g, '&')                 // Replace \& with &
-    .replace(/\\textasciitilde/g, '~')    // Replace \textasciitilde with ~
-    .replace(/\\textasciicircum/g, '^')   // Replace \textasciicircum with ^
-    .replace(/\\textgreater/g, '>')       // Replace \textgreater with >
-    .replace(/\\textless/g, '<')          // Replace \textless with <
-    .replace(/\\textit\{([^}]*)\}/g, '$1')   // \textit{text} -> text
-    .replace(/\\textrm\{([^}]*)\}/g, '$1')   // \textrm{text} -> text
-    .replace(/\\textbf\{([^}]*)\}/g, '$1')   // \textbf{text} -> text
-    .replace(/\\emph\{([^}]*)\}/g, '$1')     // \emph{text} -> text
-    .replace(/\\mkern\d+mu/g, '')            // Remove \mkern1mu type spacing commands
-
-  // Handle LaTeX accent macros before stripping braces/commands
-  const accentMap = {
-    "'": '\\u0301', // acute
-    '`': '\\u0300',   // grave
-    '"': '\\u0308',  // diaeresis
-    '^': '\\u0302',   // circumflex
-    '~': '\\u0303',   // tilde
-    '=': '\\u0304',   // macron
-    '.': '\\u0307',   // dot above
-    'u': '\\u0306',   // breve
-    'v': '\\u030C',   // caron
-    'H': '\\u030B',   // double acute
-    'c': '\\u0327',   // cedilla
-    'd': '\\u0323',   // dot below
-    'b': '\\u0305'    // overline (approx for bar)
-  }
-
-  // Patterns: {\'o} and \'{o}
-  cleaned = cleaned.replace(/\{\\(["'`^~=.uvHcdb])([A-Za-z])\}/g, (_, accent, letter) => {
-    return letter + accentMap[accent]
-  })
-  cleaned = cleaned.replace(/\\(["'`^~=.uvHcdb])\{([A-Za-z])\}/g, (_, accent, letter) => {
-    return letter + accentMap[accent]
-  })
-  // Simple form: \'o (no braces around letter)
-  cleaned = cleaned.replace(/\\(["'`^~=.uvHcdb])([A-Za-z])/g, (_, accent, letter) => {
-    // Avoid converting commands like \textbf etc (already handled); ensure accent code in map
-    if (!accentMap[accent]) return letter
-    return letter + accentMap[accent]
-  })
-
-  // Ligatures & special letters
-  const specials = {
-    // NOTE: Do NOT map \\ss to ß to avoid unintended replacements in English text
-    '\\ae': 'æ', '\\AE': 'Æ', '\\oe': 'œ', '\\OE': 'Œ',
-    '\\aa': 'å', '\\AA': 'Å'
-    // NOTE: Intentionally NOT converting \o, \O, \l, \L, \i, \j to avoid accidental
-    // replacement when BibTeX uses these macros stylistically. They were causing
-    // unexpected characters like 'ø', 'ł', and dotless 'ı' in plain English titles.
-  }
-  Object.entries(specials).forEach(([k, v]) => {
-    cleaned = cleaned.replace(new RegExp(k, 'g'), v)
-  })
-
-  cleaned = cleaned
-    .replace(/[{}$]/g, '')                // Remove remaining braces, dollar signs
-    .replace(/\\[a-zA-Z]+/g, '')         // Remove other LaTeX commands
-    .replace(/\s+/g, ' ')                 // Normalize whitespace
-    .trim()
-
-  try {
-    cleaned = cleaned.normalize('NFC') // Compose accents
-  } catch (_) {
-    // ignore if not supported
-  }
-
-  // Safety: revert rarely desired accented replacements if they slipped through.
-  // (In case upstream data already contained these due to previous processing.)
-  cleaned = cleaned
-    .replace(/ø/g, 'o')
-    .replace(/Ø/g, 'O')
-    .replace(/ł/g, 'l')
-    .replace(/Ł/g, 'L')
-    .replace(/ı/g, 'i')
-    .replace(/ß/g, 'ss')
-
-  return cleaned
-}
+import { useId, useState } from 'react'
+import { cleanBibtexText } from '@/lib/bibtex-text.mjs'
+import styles from './Publications.module.css'
 
 // Convert LaTeX accent macros to Unicode characters
 function convertLatexAccents(text) {
@@ -315,175 +230,83 @@ function formatAuthorList(authorString) {
   // Split by " and " to get individual authors
   const authors = authorString.split(' and ')
   
-  // Format each author
-  const formatted = authors.map(formatAuthorName)
-  
-  // If more than 50 authors, show first 25 and last 25 with ellipsis
-  if (formatted.length > 50) {
-    const first25 = formatted.slice(0, 25)
-    const last25 = formatted.slice(-25)
-    return [...first25, '...', ...last25].join(', ')
-  }
-  
-  return formatted.join(', ')
+  return authors.map(formatAuthorName).join(', ')
 }
 
-export default function PublicationCard({ 
-  title, 
-  author, 
-  year, 
-  journal = '', 
-  publisher = '',
-  volume, 
-  number, 
-  pages, 
+export default function PublicationCard({
+  title,
+  author,
+  journal,
+  publisher,
+  volume,
+  number,
+  pages,
   abstract,
   pmid,
   doi,
-  keywords 
+  pdfHref,
+  keywords,
 }) {
-  const [isExpanded, setIsExpanded] = useState(false)
-  
-  const firstAuthor = (author?.split(',')[0] || '')
-    .replace(/\{\\["'`^~=.uvHcdb]([A-Za-z])\}/g, '$1')
-    .replace(/\\["'`^~=.uvHcdb]\{([A-Za-z])\}/g, '$1')
-    .replace(/\\["'`^~=.uvHcdb]([A-Za-z])/g, '$1')
-    .replace(/[{}\\]/g, '').trim() || 'Unknown'
-  const formattedAuthorList = formatAuthorList(author)
-  const safeDoi = doi?.replace(/\//g, '_') || ''
-  const safeTitle = cleanText(title) || 'Untitled'
-  const richTitle = renderLatexRich(title)
-  const cleanAbstract = cleanText(abstract)
-  const cleanKeywords = cleanText(keywords)?.replace(/,/g, ', ')
-  
-  const pdfFilename = `${firstAuthor.toLowerCase().replace(/\s+/g, '')}-${year}-${safeDoi}.pdf`
-  const pdfLink = `/papers/${pdfFilename}`
+  const detailsId = useId()
+  const [expanded, setExpanded] = useState(false)
+
+  const authors = author?.split(' and ') ?? []
+  const firstAuthor = cleanBibtexText(authors[0]?.split(',')[0]) || 'Unknown'
+  const byline = authors.length > 1 ? `${firstAuthor} et al.` : firstAuthor
+  const venue = cleanBibtexText(journal) || cleanBibtexText(publisher)
+  const issue = [volume, number].filter(Boolean).join(':')
+  const sourceDetails = [venue, issue, pages?.replace('--', '–')].filter(Boolean).join(' ')
+  const isPreprint = /^(medRxiv|bioRxiv|VeriXiv)\b/i.test(venue) || /^10\.1101\/\d+([.]|$)/.test(doi ?? '')
   const doiLink = doi ? `https://doi.org/${doi}` : null
   const pubmedLink = pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}` : null
-  const venue = (cleanText(journal) || '').trim() || (cleanText(publisher) || '').trim()
-  
+  const paperLink = doiLink || pubmedLink || pdfHref
+  const hasDetails = abstract || keywords || (doiLink && pubmedLink)
+  const displayTitle = title ? renderLatexRich(title) : 'Untitled'
+
   return (
-    <>
-      <style jsx>{`
-        .has-tooltip {
-          position: relative;
-        }
-        
-        .has-tooltip::after {
-          content: attr(data-tooltip);
-          position: absolute;
-          bottom: 100%;
-          left: 0;
-          background: rgba(0, 0, 0, 0.9);
-          color: white;
-          padding: 0.5rem 0.75rem;
-          border-radius: 4px;
-          font-size: 0.85rem;
-          font-weight: normal;
-          white-space: normal;
-          max-width: 400px;
-          width: max-content;
-          opacity: 0;
-          visibility: hidden;
-          transition: opacity 0.1s, visibility 0.1s;
-          pointer-events: none;
-          z-index: 1000;
-          margin-bottom: 0.5rem;
-          line-height: 1.4;
-        }
-        
-        .has-tooltip:hover::after {
-          opacity: 1;
-          visibility: visible;
-        }
-      `}</style>
-      <div style={{ 
-        border: '1px solid var(--color-border)', 
-        borderRadius: '8px', 
-        padding: '1.5rem', 
-        marginBottom: '1rem',
-        backgroundColor: 'var(--color-bg-secondary)'
-      }}>
-      <h3 
-        style={{ 
-          marginTop: 0, 
-          fontSize: '1.1rem', 
-          fontWeight: 600, 
-          cursor: keywords ? 'help' : 'default',
-          position: 'relative',
-          display: 'inline-block',
-          color: 'var(--color-text)'
-        }}
-        data-tooltip={cleanKeywords || undefined}
-        className={keywords ? 'has-tooltip' : ''}
-      >
-        {richTitle}
-      </h3>
-      
-      <p style={{ color: 'var(--color-text-secondary)', margin: '0.5rem 0' }}>
-        {firstAuthor} et al. ({year}) {venue} {volume}
-        {number && `:${number} `}
-        {pages && pages.replace('--', '-')}
-      </p>
-      
-      {abstract && (
-        <details 
-          style={{ marginTop: '0.75rem' }}
-          onToggle={(e) => setIsExpanded(e.target.open)}
-        >
-          <summary style={{ cursor: 'pointer', color: 'var(--color-primary)' }}>
-            {isExpanded ? 'Hide Details' : 'Show Details'}
-          </summary>
-          <div style={{ marginTop: '0.75rem', fontSize: '0.9rem' }}>
-            <p style={{ fontWeight: 600, color: 'var(--color-text)', marginBottom: '0.5rem' }}>
-              Authors:
-            </p>
-            <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1rem', lineHeight: '1.5' }}>
-              {renderLatexRich(formattedAuthorList)}
-            </p>
-            
-            <p style={{ fontWeight: 600, color: 'var(--color-text)', marginBottom: '0.5rem' }}>
-              Abstract:
-            </p>
-            <div style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6', marginBottom: '1rem' }}>
-              {renderLatexRich(abstract)}
-            </div>
-            
-            {doi && (
-              <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', fontFamily: 'monospace' }}>
-                DOI: <a 
-                  href={doiLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--color-primary)', textDecoration: 'none' }}
-                >
-                  {doi}
-                </a>
-              </p>
-            )}
-          </div>
-        </details>
-      )}
-      
-      <div style={{ marginTop: '1rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        {doiLink && (
-          <a href={doiLink} target="_blank" rel="noopener noreferrer" 
-             style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>
-            Online Link
-          </a>
-        )}
-        {pubmedLink && (
-          <a href={pubmedLink} target="_blank" rel="noopener noreferrer"
-             style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>
-            PubMed
-          </a>
-        )}
-        <a href={pdfLink} target="_blank" rel="noopener noreferrer"
-           style={{ color: 'var(--color-primary)', textDecoration: 'none' }}>
-          PDF
-        </a>
+    <article className={styles.row}>
+      <div>
+        <h3>
+          {paperLink
+            ? <a href={paperLink} target="_blank" rel="noopener noreferrer">{displayTitle}</a>
+            : displayTitle}
+        </h3>
+        <p className={styles.meta}>
+          {byline}
+          {sourceDetails && <> · {sourceDetails}</>}
+          {isPreprint && <span className={styles.preprint}>Preprint</span>}
+        </p>
       </div>
-    </div>
-    </>
+      {(hasDetails || pdfHref) && (
+        <div className={styles.actions}>
+          {hasDetails && (
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={detailsId}
+              onClick={() => setExpanded(value => !value)}
+            >
+              {abstract ? 'Abstract' : 'Details'}
+            </button>
+          )}
+          {pdfHref && <a href={pdfHref} target="_blank" rel="noopener noreferrer">PDF</a>}
+        </div>
+      )}
+      {hasDetails && (
+        <div id={detailsId} className={styles.abstract} hidden={!expanded}>
+          <p><strong>Authors</strong></p>
+          <p>{renderLatexRich(formatAuthorList(author))}</p>
+          {abstract && (
+            <>
+              <p><strong>Abstract</strong></p>
+              <p>{renderLatexRich(abstract)}</p>
+            </>
+          )}
+          {keywords && <p><strong>Keywords</strong> {cleanBibtexText(keywords)}</p>}
+          {doiLink && <p><strong>DOI</strong> <a href={doiLink} target="_blank" rel="noopener noreferrer">{doi}</a></p>}
+          {pubmedLink && <p><a href={pubmedLink} target="_blank" rel="noopener noreferrer">PubMed</a></p>}
+        </div>
+      )}
+    </article>
   )
 }

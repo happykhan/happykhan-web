@@ -8,19 +8,7 @@
   --icon-filter: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --card-bg: #181c22;
-    --card-border: #2a2e36;
-    --card-title: #7bb6ff;
-    --card-sub: #bbb;
-    --card-meta: #b0b8c9;
-    --card-date: #7a8699;
-    --icon-filter: grayscale(0.2) brightness(1.3);
-  }
-}
-
-html.dark, body.dark, :root.dark {
+html.dark {
   --card-bg: #181c22;
   --card-border: #2a2e36;
   --card-title: #7bb6ff;
@@ -30,15 +18,30 @@ html.dark, body.dark, :root.dark {
   --icon-filter: grayscale(0.2) brightness(1.3);
 }
 :root {
-  --color-primary: #0066cc;
-  --color-primary-hover: #0052a3;
-  --color-text: #1a1a1a;
-  --color-text-secondary: #666;
-  --color-border: #e0e0e0;
-  --color-bg: #ffffff;
-  --color-bg-secondary: #f7f7f7;
+  --navy: #003049;
+  --sky: #669bbc;
+  --cream: #faf3e7;
+  --red: #c1121f;
+  --red-deep: #780000;
+  --bow-tie-red: color-mix(in srgb, var(--red) 84%, var(--cream));
+  --paper: var(--cream);
+  --ink: var(--navy);
+  --sky-field: color-mix(in srgb, var(--sky) 28%, var(--cream));
+  --contact-bg: color-mix(in srgb, var(--sky) 84%, var(--cream));
+  --section-rule: color-mix(in srgb, var(--ink) 32%, var(--paper));
+  --color-primary: #155778;
+  --color-primary-hover: var(--red-deep);
+  --color-link: var(--color-primary);
+  --color-text: var(--ink);
+  --color-text-secondary: #435c69;
+  --color-border: var(--section-rule);
+  --color-bg: var(--paper);
+  --color-bg-secondary: #eee8dd;
   --color-code-bg: #1e1e1e;
-  --color-bg-frame: #E7EFF6;
+  --color-bg-frame: var(--paper);
+  --font-heading: var(--homepage-display);
+  --gutter: clamp(20px, 5.2vw, 76px);
+  --measure: 1350px;
   --max-width: 1100px;
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
@@ -48,39 +51,95 @@ html.dark, body.dark, :root.dark {
 }
 
 html.dark {
-  --color-primary: #4a9eff;
-  --color-primary-hover: #6db3ff;
-  --color-text: #e4e4e4;
-  --color-text-secondary: #a0a0a0;
-  --color-border: #333;
-  --color-bg: #0d1117;
-  --color-bg-secondary: #161b22;
-  /* Dark mode code block background: use a deep navy instead of near-black for improved distinction */
+  --paper: #101c25;
+  --ink: #faf3e7;
+  --sky-field: #193749;
+  --section-rule: #536c7c;
+  --color-primary: #addbfc;
+  --color-primary-hover: #d5ebfb;
+  --color-text-secondary: #b1c3cd;
+  --color-bg-secondary: #1b2b37;
   --color-code-bg: #16212b;
-  --color-bg-frame: #1a1a1a;
 }
 
 html, body {
   margin: 0;
-  padding: 0;
-  font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: var(--homepage-body), system-ui, sans-serif;
   line-height: 1.6;
   background: var(--color-bg-frame);
   color: var(--color-text);
   font-size: 16px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  min-height: 100%;
 }
 
 body {
-  max-width: var(--max-width);
-  padding: var(--spacing-xl);
-  margin: auto;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--color-bg);
-  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.site-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  min-width: 0;
+  flex: 1 0 auto;
+  margin-inline: auto;
+  padding: clamp(1.8rem, 4.5vw, 4rem) var(--gutter);
+}
+
+.site-main:has(.print-cv, .contact-page) {
+  max-width: none;
+  padding: 0;
+}
+
+.site-footer {
+  background: var(--navy);
+  color: var(--cream);
+  border-top: 1px solid var(--sky);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.site-footer-inner {
+  box-sizing: border-box;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: 1.4rem var(--gutter);
+}
+
+.site-footer-links {
+  display: flex;
+  gap: 0.4rem 1.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 3;
+  inset: 0.65rem auto auto var(--gutter);
+  transform: translateY(-200%);
+  padding: 0.55rem 0.85rem;
+  background: var(--navy);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 /* Standalone digital contact pages */
@@ -528,23 +587,9 @@ th {
 
 /* Mobile responsiveness */
 @media (max-width: 768px) {
-  body {
-    padding: var(--spacing-md);
-  }
-  
   h1 { font-size: 1.75rem; }
   h2 { font-size: 1.5rem; }
   h3 { font-size: 1.25rem; }
-  
-  /* Hide desktop nav on small screens */
-  .desktop-nav {
-    display: none !important;
-  }
-  
-  /* Show mobile menu button on small screens */
-  .mobile-menu-button {
-    display: block !important;
-  }
   
   /* About page layout - stack on mobile */
   .about-container {
@@ -554,42 +599,6 @@ th {
   .contact-box {
     position: static !important;
   }
-
-  /* Home page responsive */
-  .home-layout {
-    grid-template-columns: 1fr !important;
-  }
-
-  .social-sidebar {
-    display: none !important;
-  }
-
-  .social-inline {
-    display: flex !important;
-  }
-
-  .picks-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* Desktop: hide inline social, show sidebar, 3-column picks */
-@media (min-width: 769px) {
-  .home-layout {
-    grid-template-columns: 1fr auto !important;
-  }
-
-  .social-inline {
-    display: none !important;
-  }
-
-  .social-sidebar {
-    display: flex !important;
-  }
-
-  .picks-grid {
-    grid-template-columns: repeat(3, 1fr) !important;
-  }
 }
 
 /* About page two-column layout */
@@ -598,12 +607,6 @@ th {
   grid-template-columns: 1fr 300px;
   gap: 2rem;
   align-items: start;
-}
-
-/* Featured content card hover effect */
-.feature-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Admonitions (callouts from remark-directive) */

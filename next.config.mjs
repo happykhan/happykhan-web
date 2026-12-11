@@ -1,8 +1,6 @@
-/** @type {import('next').NextConfig} */
+import { courseLessonPath, courseLessonSlugs, coursePath, legacyLessonFiles, qualityControl, qualityControlAnswers, trainingUrl } from './lib/bioinformatics-course.mjs'
 
-/**
- * Redirect old numbered post and microbinfie URLs to their new list pages
- */
+/** @type {import('next').NextConfig} */
 export default {
   // Enable typed routes for App Router
   typedRoutes: true,
@@ -15,19 +13,59 @@ export default {
   },
   async redirects() {
     return [
+      { source: coursePath, destination: trainingUrl('/'), permanent: true },
+      { source: qualityControl.path, destination: trainingUrl(qualityControl.path), permanent: true },
+      ...courseLessonSlugs.flatMap((slug) => [
+        { source: `/posts/${slug}`, destination: trainingUrl(courseLessonPath(slug)), permanent: true },
+        { source: courseLessonPath(slug), destination: trainingUrl(courseLessonPath(slug)), permanent: true },
+        { source: `/posts/${slug}/files/:file*`, destination: trainingUrl(`/posts/${slug}/files/:file*`), permanent: true },
+      ]),
+      ...Object.keys(qualityControlAnswers).map((slug) => ({
+        source: `/exercise-answers/${slug}`,
+        destination: trainingUrl(`/exercise-answers/${slug}`),
+        permanent: true,
+      })),
+      ...Object.entries(legacyLessonFiles).flatMap(([slug, files]) => files.map((file) => ({
+        source: `/posts/files/${file}`,
+        destination: trainingUrl(`/posts/${slug}/files/${file}`),
+        permanent: true,
+      }))),
+      ...Object.entries({
+        '/concepts/fastq-in-detail': courseLessonPath('bioinfo-formats-fastq-detail'),
+        '/posts/10-read-classification': courseLessonPath('qc-read-classification'),
+        '/posts/40-assembly-qc': courseLessonPath('qc-assembly-criteria'),
+        '/posts/50-assembly-qc-exercise': courseLessonPath('qc-assembly-exercise'),
+        '/quality-control/10-read-classification': courseLessonPath('qc-read-classification'),
+        '/quality-control/20-short-read-qc': courseLessonPath('qc-short-read-practical'),
+        '/quality-control/50-assembly-qc-exercise': courseLessonPath('qc-assembly-exercise'),
+        '/seq-analysis/ecoli-intro': '/posts/intro-mlst-ecoli',
+      }).map(([source, destination]) => ({
+        source,
+        destination: destination.startsWith(`${coursePath}/`) ? trainingUrl(destination) : destination,
+        permanent: true,
+      })),
       {
-        source: '/posts/:id(\\d+)',
-        destination: '/posts/',
+        source: '/images/Nabil-FareedAlikhan-portSQ.jpg',
+        destination: '/pages/Nabil-FareedAlikhan-portSQ.jpg',
         permanent: true,
       },
       {
-        source: '/posts',
-        has: [
-          {
-            type: 'query',
-            key: 'page',
-          },
-        ],
+        source: '/posts/legionella.png',
+        destination: '/posts/support_for_rmlst/legionella.png',
+        permanent: true,
+      },
+      {
+        source: '/microbinfie-transcripts/episode-9.txt',
+        destination: '/microbinfie-transcripts/episode-09.txt',
+        permanent: true,
+      },
+      {
+        source: '/quality-control/img/:file',
+        destination: trainingUrl('/quality-control/img/:file'),
+        permanent: true,
+      },
+      {
+        source: '/posts/:id(\\d+)',
         destination: '/posts/',
         permanent: true,
       },

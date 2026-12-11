@@ -1,12 +1,15 @@
+import { pageMetadata } from '@/lib/page-metadata.mjs'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { listMicrobinfie } from "@/lib/content.mjs"
 import MicrobinfieFilter from '@/components/MicrobinfieFilter'
 import { SoundCloudIcon, ApplePodcastsIcon, SpotifyIcon, RSSIcon } from '@/components/PodcastPlatformIcons'
 
-export const metadata = {
-  title: 'MicroBinfie Podcast — Happykhan',
-}
+export const metadata = pageMetadata({
+  title: 'MicroBinfie Podcast',
+  description: 'Episodes of MicroBinfie, a podcast about microbial bioinformatics.',
+  path: '/microbinfie',
+})
 
 export default async function MicrobinfieIndexPage() {
   const allEpisodes = await listMicrobinfie()
