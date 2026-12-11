@@ -1,11 +1,18 @@
 import { courseLessonPath, courseLessonSlugs, coursePath, legacyLessonFiles, qualityControl, qualityControlAnswers, trainingUrl } from './lib/bioinformatics-course.mjs'
 
+const publicAssets = ['./public/**/*']
+
 /** @type {import('next').NextConfig} */
 export default {
   // Enable typed routes for App Router
   typedRoutes: true,
-  // Publications lists the PDFs at build time. The files are served from public/.
+  // These static pages read images or list PDFs at build time. The files are deployed as static assets.
   outputFileTracingExcludes: {
+    '/': publicAssets,
+    '/about': publicAssets,
+    '/posts/\\[slug\\]': publicAssets,
+    '/bioinformatics-course/\\[slug\\]': publicAssets,
+    '/exercise-answers/\\[slug\\]': publicAssets,
     '/publications': ['./public/papers/**/*'],
   },
   images: {
