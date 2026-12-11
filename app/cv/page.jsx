@@ -151,7 +151,7 @@ export const metadata = pageMetadata({
         ))}
       </div>
     ) : (
-      <div style={{ color: '#888', fontSize: '0.97rem', marginBottom: '2rem' }}>
+      <div style={{ color: 'var(--color-text-secondary)', fontSize: '0.97rem', marginBottom: '2rem' }}>
         No teaching or supervision records found.
       </div>
     )}

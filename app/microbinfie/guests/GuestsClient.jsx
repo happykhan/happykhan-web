@@ -95,7 +95,7 @@ export default function GuestsClient({ guests }) {
               
               <div style={{
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--color-on-primary)',
                 borderRadius: '50%',
                 width: '48px',
                 height: '48px',

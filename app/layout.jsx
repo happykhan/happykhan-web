@@ -53,13 +53,13 @@ export default function RootLayout({ children }) {
         <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(() => { try {
-  const ls = localStorage.getItem('theme');
-  const mql = window.matchMedia('(prefers-color-scheme: dark)');
-  const theme = ls ? ls : (mql.matches ? 'dark' : 'light');
-  if (theme === 'dark') document.documentElement.classList.add('dark');
-  document.documentElement.style.colorScheme = theme;
-} catch {} })();`,
+            __html: `(() => {
+  let preference;
+  try { preference = localStorage.getItem('theme'); } catch {}
+  const isDark = preference === 'dark' ||
+    (preference !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark', isDark);
+})();`,
           }}
         />
         {/* Google tag (gtag.js) */}
