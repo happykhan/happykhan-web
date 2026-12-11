@@ -4,6 +4,10 @@ import { courseLessonPath, courseLessonSlugs, coursePath, legacyLessonFiles, qua
 export default {
   // Enable typed routes for App Router
   typedRoutes: true,
+  // Publications lists the PDFs at build time. The files are served from public/.
+  outputFileTracingExcludes: {
+    '/publications': ['./public/papers/**/*'],
+  },
   images: {
     // Enable image optimization with AVIF and WebP support
     formats: ['image/avif', 'image/webp'],
