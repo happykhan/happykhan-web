@@ -3,37 +3,47 @@
 import { useEffect, useState } from 'react'
 
 export default function DarkModeToggle() {
-  const [isDark, setIsDark] = useState(false)
+  const [isDark, setIsDark] = useState(null)
 
   useEffect(() => {
-    // Check for saved preference or system preference
-    const savedTheme = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setIsDark(true)
-      document.documentElement.classList.add('dark')
-      document.documentElement.style.colorScheme = 'dark'
+    const root = document.documentElement
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+
+    function syncPreference() {
+      let preference
+      try {
+        preference = localStorage.getItem('theme')
+      } catch {}
+      const dark = preference === 'dark' || (preference !== 'light' && systemTheme.matches)
+      root.classList.toggle('dark', dark)
+      setIsDark(dark)
+    }
+
+    function syncStorage(event) {
+      if (event.key === 'theme' || event.key === null) syncPreference()
+    }
+
+    syncPreference()
+    systemTheme.addEventListener('change', syncPreference)
+    window.addEventListener('storage', syncStorage)
+    return () => {
+      systemTheme.removeEventListener('change', syncPreference)
+      window.removeEventListener('storage', syncStorage)
     }
   }, [])
 
-  const toggleDarkMode = () => {
-    if (isDark) {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
-      setIsDark(false)
-      document.documentElement.style.colorScheme = 'light'
-    } else {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-      setIsDark(true)
-      document.documentElement.style.colorScheme = 'dark'
-    }
+  function toggleDarkMode() {
+    const dark = document.documentElement.classList.toggle('dark')
+    setIsDark(dark)
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
+    } catch {}
   }
 
   return (
     <button
       onClick={toggleDarkMode}
+      disabled={isDark === null}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       style={{
         background: 'transparent',
@@ -54,7 +64,7 @@ export default function DarkModeToggle() {
     >
       {isDark ? (
         // Sun icon for light mode
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="5"/>
           <line x1="12" y1="1" x2="12" y2="3"/>
           <line x1="12" y1="21" x2="12" y2="23"/>
@@ -67,7 +77,7 @@ export default function DarkModeToggle() {
         </svg>
       ) : (
         // Moon icon for dark mode
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       )}

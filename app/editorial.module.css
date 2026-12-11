@@ -102,7 +102,7 @@
   display: block;
   padding: clamp(0.6rem, 2vw, 1.35rem);
   border: 1px solid var(--rule);
-  background: #fff;
+  background: var(--figure-frame);
 }
 
 .sheet figcaption {

@@ -18,18 +18,24 @@ html.dark {
   --icon-filter: grayscale(0.2) brightness(1.3);
 }
 :root {
+  color-scheme: light;
   --navy: #003049;
   --sky: #669bbc;
   --cream: #faf3e7;
   --red: #c1121f;
   --red-deep: #780000;
   --bow-tie-red: color-mix(in srgb, var(--red) 84%, var(--cream));
+  --masthead-bg: var(--navy);
+  --hero-bg: var(--navy);
+  --hero-image-opacity: 1;
+  --figure-frame: #fff;
   --paper: var(--cream);
   --ink: var(--navy);
   --sky-field: color-mix(in srgb, var(--sky) 28%, var(--cream));
   --contact-bg: color-mix(in srgb, var(--sky) 84%, var(--cream));
   --section-rule: color-mix(in srgb, var(--ink) 32%, var(--paper));
   --color-primary: #155778;
+  --color-on-primary: #fff;
   --color-primary-hover: var(--red-deep);
   --color-link: var(--color-primary);
   --color-text: var(--ink);
@@ -51,11 +57,18 @@ html.dark {
 }
 
 html.dark {
-  --paper: #101c25;
-  --ink: #faf3e7;
-  --sky-field: #193749;
+  color-scheme: dark;
+  --masthead-bg: #0b121a;
+  --hero-bg: #0e1b28;
+  --hero-image-opacity: 0.88;
+  --figure-frame: var(--color-bg-secondary);
+  --paper: #101820;
+  --ink: #f1ede6;
+  --sky-field: #142333;
+  --contact-bg: #172838;
   --section-rule: #536c7c;
   --color-primary: #addbfc;
+  --color-on-primary: var(--paper);
   --color-primary-hover: #d5ebfb;
   --color-text-secondary: #b1c3cd;
   --color-bg-secondary: #1b2b37;
@@ -93,7 +106,7 @@ body {
 }
 
 .site-footer {
-  background: var(--navy);
+  background: var(--masthead-bg);
   color: var(--cream);
   border-top: 1px solid var(--sky);
   font-size: 0.95rem;
@@ -130,7 +143,7 @@ body {
   inset: 0.65rem auto auto var(--gutter);
   transform: translateY(-200%);
   padding: 0.55rem 0.85rem;
-  background: var(--navy);
+  background: var(--masthead-bg);
 }
 
 .skip-link:focus {
@@ -258,13 +271,13 @@ body:has(.contact-page) > main {
 .contact-button-primary {
   grid-column: 1 / -1;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .contact-button-primary:hover,
 .contact-button-primary:focus-visible {
   background: var(--color-primary-hover);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .contact-button-secondary {
@@ -383,6 +396,7 @@ body:has(.contact-page) > main {
 
 .contact-page-card {
   --color-primary: #4a9eff;
+  --color-on-primary: var(--color-bg);
   --color-primary-hover: #6db3ff;
   --color-text: #e4e4e4;
   --color-text-secondary: #a0a0a0;
