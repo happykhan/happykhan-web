@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 export const metadata = pageMetadata({
   title: 'Software',
-  description: 'Bioinformatics software developed by Nabil-Fareed Alikhan and collaborators, including BRIG, EnteroBase and GrapeTree.',
+  description: 'Bioinformatics software by Nabil-Fareed Alikhan and collaborators, including BRIG, EnteroBase, GrapeTree and the Genomics Costing Tool.',
   path: '/software',
 })
 
@@ -29,6 +29,12 @@ const softwareList = [
     description:
       "An experiment in running established bioinformatics tools entirely in the browser via WebAssembly. Tools including minimap2, Mash, and samtools are cross-compiled to run client-side with no installation, no server uploads, and near-native performance.",
     url: "https://genomicx.org/",
+  },
+  {
+    title: "Genomics Costing Tool",
+    description:
+      "An open-source web app that helps public health laboratories estimate the cost of setting up and running genomic surveillance. It uses the WHO Genomics Costing Tool methodology to estimate annual and per-sample costs, including equipment, consumables, staffing and facilities.",
+    url: "https://genomicscost.vercel.app/",
   },
 ]
 
