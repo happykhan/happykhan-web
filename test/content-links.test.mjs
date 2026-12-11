@@ -17,3 +17,15 @@ test('renders standalone autolinks and angle-bracket link destinations as extern
     assert(html.includes(`href="${url}"`), `Missing link to ${url} in ${slug}`)
   }
 })
+
+test('preserves inline colon notation and still renders block callouts', async () => {
+  const { content: serovars } = await readPost('binfie-guide-serovar')
+  const { content: maps } = await readPost('advanced-map-making-in-r')
+  const { content: practical } = await readPost('qc-short-read-practical')
+
+  const serovarHtml = renderToStaticMarkup(serovars)
+  assert(serovarHtml.includes('O157:H7'))
+  assert(serovarHtml.includes('Serogroup O:7'))
+  assert(renderToStaticMarkup(maps).includes('EPSG:3857'))
+  assert(renderToStaticMarkup(practical).includes('class="admonition admonition-tip"'))
+})
