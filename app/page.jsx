@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import PreviewImage from '@/components/PreviewImage'
 import { sitePageClassName } from './SiteHeader'
 import { siteMetadata } from '@/siteMetadata'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
@@ -29,20 +30,22 @@ export default function HomePage() {
             <p className={styles.promise}>I study pathogens, pandemics and the promise and perils of AI.</p>
           </div>
           <div className={styles.portrait}>
-            <Image
+            <PreviewImage
               className={styles.dayPortrait}
               src="/images/nabil-interview-colour.webp"
               alt="Nabil-Fareed Alikhan beside a window, wearing glasses and a bow tie"
               fill
               sizes="(max-width: 680px) 100vw, 74vw"
+              style={{ objectFit: 'cover', objectPosition: 'var(--portrait-position)' }}
               preload
             />
-            <Image
+            <PreviewImage
               className={styles.nightPortrait}
               src="/images/nabil-interview-candlelit.webp"
               alt="Nabil-Fareed Alikhan beside a candlelit window at night, wearing glasses and a bow tie"
               fill
               sizes="(max-width: 680px) 100vw, 74vw"
+              style={{ objectFit: 'cover', objectPosition: 'var(--portrait-position)' }}
               fetchPriority="high"
             />
           </div>
