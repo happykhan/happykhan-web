@@ -54,3 +54,27 @@
 .posts p {
   margin: 0.4rem 0 0;
 }
+
+.series {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.series p {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-secondary);
+}
+
+.seriesLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+}
+
+.seriesLinks a {
+  padding-block: 0.3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
