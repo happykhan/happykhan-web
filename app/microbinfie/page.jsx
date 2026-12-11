@@ -44,7 +44,7 @@ export default async function MicrobinfieIndexPage() {
               objectFit: 'cover',
             }}
           />
-          <p style={{ 
+          <p className="prose-paragraph" style={{
             fontSize: '1.1rem', 
             lineHeight: '1.6',
             color: 'var(--color-text)',

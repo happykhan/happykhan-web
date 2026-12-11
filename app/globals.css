@@ -480,6 +480,19 @@ p {
   line-height: 1.7;
 }
 
+/* Justify body copy on wider screens while keeping the last line at the start. */
+@media screen and (min-width: 769px) {
+  .site-main :where(article p, .vision-section p, .prose-paragraph):not(:where(
+    p:has(> br, > time:only-child, > img:only-child),
+    aside p,
+    table p
+  )) {
+    text-align: justify;
+    text-align-last: start;
+    hyphens: auto;
+  }
+}
+
 code, pre, kbd, samp {
   font-family: var(--font-mono), 'IBM Plex Mono', 'Courier New', Courier, monospace;
 }
