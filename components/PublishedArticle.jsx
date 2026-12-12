@@ -23,7 +23,7 @@ export default function PublishedArticle({ slug, data, outline, children }) {
       )}
       {banner && (
         <figure className={styles.banner}>
-          <PreviewImage src={banner} alt={frontmatter.bannerDesc || ''} fill sizes="(max-width: 800px) 100vw, 800px" />
+          <PreviewImage src={banner} alt={frontmatter.bannerAlt || ''} fill sizes="(max-width: 800px) 100vw, 800px" />
         </figure>
       )}
       {outline}
