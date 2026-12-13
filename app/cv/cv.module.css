@@ -1,0 +1,50 @@
+:global(body):has(.cv) {
+  --cv-paper: #fff;
+  background-color: #e7eff6;
+}
+
+:global(html.dark body):has(.cv) {
+  --cv-paper: #0d1117;
+  background-color: #1a1a1a;
+}
+
+:global(.site-main):has(> .cv) {
+  display: flow-root;
+  max-width: calc(var(--max-width) + 4rem);
+  padding: 0 2rem 2rem;
+  background-color: var(--cv-paper);
+  box-shadow: 0 0 20px rgb(0 0 0 / 10%);
+}
+
+.cv {
+  --color-primary: #0066cc;
+  --color-primary-hover: #0052a3;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #666;
+  --color-border: #e0e0e0;
+  --color-bg: var(--cv-paper);
+  --color-bg-secondary: #f7f7f7;
+  color: var(--color-text);
+  font-family: var(--cv-font-body), system-ui, sans-serif;
+}
+
+:global(html.dark) .cv {
+  --color-primary: #4a9eff;
+  --color-primary-hover: #6db3ff;
+  --color-text: #e4e4e4;
+  --color-text-secondary: #a0a0a0;
+  --color-border: #333;
+  --color-bg-secondary: #161b22;
+}
+
+.cv p {
+  text-align: start;
+  text-align-last: auto;
+  hyphens: manual;
+}
+
+@media (max-width: 768px) {
+  :global(.site-main):has(> .cv) {
+    padding-inline: 1rem;
+  }
+}
