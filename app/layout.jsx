@@ -81,7 +81,7 @@ gtag('config', 'G-DM7GCD9CRW');`,
           <div className="site-footer-inner">
             <nav className="site-footer-links" aria-label="Site information">
               <a href="/cv">CV</a>
-              <a href="/pages/contact">Contact</a>
+              <a href="/about#contact">Contact</a>
               <a href="/rss.xml">RSS (Blog)</a>
               <a href="/rss-microbinfie.xml">RSS (MicroBinfie)</a>
               <a href="https://github.com/happykhan">GitHub</a>
