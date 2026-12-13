@@ -45,7 +45,7 @@ Table 1 defines the minimum required read-level metrics and associated threshold
 1. <strong>Library integrity and complexity</strong> (mean_read_length_bp, duplication_rate, adapter_overrep_count, gc_percent)<br />
    Ensures proper library preparation and trimming.
 
-**Table 1. Minimum Read-Level QC Requirements**
+<ArticleTable id="table-1" caption="Table 1. Minimum Read-Level QC Requirements">
 
 | Metric | Software Metric Name | PASS | WARN | FAIL | Suggested Tool |
 | --- | --- | --- | --- | --- | --- |
@@ -59,6 +59,8 @@ Table 1 defines the minimum required read-level metrics and associated threshold
 | Adapter Overrepresentation | adapter_overrep_count | ≤5 | — | &gt;5 | fastp |
 | Species Identification | species_assignment | Required | — | Mismatch | Sylph |
 | MLST (optional) | mlst_st | Report | — | — | StringMLST, ARIBA |
+
+</ArticleTable>
 
 ### Rationale for Optional MLST Reporting
 
@@ -89,7 +91,7 @@ Assemblies must satisfy both validation steps. Assembly metrics collectively eva
 
 Table 3 contains a description of these metrics. No single metric is sufficient in isolation; interpretation must consider the full metric profile.
 
-**Table 2: Minimum Assembly-Level QC Requirements**
+<ArticleTable id="table-2" caption="Table 2: Minimum Assembly-Level QC Requirements">
 
 | Metric | Software Metric Name | Validation Range | Suggested Tool |
 | --- | --- | --- | --- |
@@ -102,7 +104,9 @@ Table 3 contains a description of these metrics. No single metric is sufficient 
 | Total Coding Sequences | cds_count | 1–20,000,000 | CheckM2 |
 | Genome Size (bp) | genome_size_bp | 1–20,000,000 | QUAST / CheckM2 |
 
-**Table 3: Glossary of Quality Control Metrics**
+</ArticleTable>
+
+<ArticleTable id="table-3" caption="Table 3: Glossary of Quality Control Metrics" layout="glossary">
 
 | Metric (Software Name) | Definition and Interpretation |
 | --- | --- |
@@ -122,6 +126,8 @@ Table 3 contains a description of these metrics. No single metric is sufficient 
 | assembly_contamination_percent | Estimated redundancy of single-copy marker genes in the assembly. Elevated values indicate potential mixed genomes or contamination. |
 | cds_count | Total number of predicted coding sequences. Abnormal values may reflect incomplete assembly or annotation artefacts. |
 | genome_size_bp | Total length of the assembled genome in base pairs. Deviation from expected species range may indicate contamination, plasmid overrepresentation, or collapsed repeats. |
+
+</ArticleTable>
 
 ## Contributors
 
@@ -188,13 +194,15 @@ GENOME_003 demonstrates multiple critical failures and would not be suitable for
 
 This example is provided to clarify reporting expectations and to support harmonized data submission across laboratories and consortia.
 
-**Table A1. Example ReadQC Submission (Three Genomes)**
+<ArticleTable id="table-a1" caption="Table A1. Example ReadQC Submission (Three Genomes)" layout="appendix">
 
 | sample_id | coverage_x | contamination_percent | q30_fraction | mean_read_length_bp | duplication_rate | gc_percent | n_content_fraction | adapter_overrep_count | species_assignment | mlst_st | qc_status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | GENOME_001 | 72 | 2.3 | 0.91 | 149 | 0.08 | 50 | 0.0002 | 1 | Escherichia coli | ST131 | PASS |
 | GENOME_002 | 24 | 8.7 | 0.78 | 95 | 0.23 | 50 | 0.0005 | 3 | Klebsiella pneumoniae | ST258 | WARN |
 | GENOME_003 | 15 | 27.5 | 0.65 | 78 | 0.34 | 40 | 0.004 | 9 | Salmonella enterica | NA | FAIL |
+
+</ArticleTable>
 
 Table A2 provides an example of assembly-level quality control (GenomeQC) reporting. The table includes structural assembly metrics, biological validation indicators, and overall QC status. The table demonstrates the distinction between:
 
@@ -207,7 +215,7 @@ GENOME_003 illustrates a biologically implausible assembly with low completeness
 
 This example highlights how combined metric interpretation informs overall compliance status.
 
-**Table A2. Example GenomeQC Submission (Three Genomes)**
+<ArticleTable id="table-a2" caption="Table A2. Example GenomeQC Submission (Three Genomes)" layout="appendix">
 
 | sample_id | n50_bp | contig_count | longest_contig_bp | gc_content_percent | completeness_percent | assembly_contamination_percent | cds_count | genome_size_bp | form_validation | species_validation | qc_status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -215,13 +223,15 @@ This example highlights how combined metric interpretation informs overall compl
 | GENOME_002 | 96,214 | 244 | 301,887 | 57.33 | 94.5 | 6.3 | 5,631 | 5,681,990 | PASS | WARN | WARN |
 | GENOME_003 | 18,502 | 1,102 | 84,991 | 46.12 | 81.3 | 14.8 | 4,102 | 4,211,334 | PASS | FAIL | FAIL |
 
+</ArticleTable>
+
 Table A3 outlines the required reporting of software tools, versions, and database releases used during ReadQC and GenomeQC analyses. Complete documentation of computational methods is essential for reproducibility, auditability, and inter-laboratory comparability. Submissions must include:
 
 - Exact software versions
 - Database name and release version (where applicable)
 - Confirmation of whether non-default parameters were used
 
-**Table A3. Required Software and Database Reporting**
+<ArticleTable id="table-a3" caption="Table A3. Required Software and Database Reporting">
 
 | Analysis Stage | Tool Name | Version | Database / Reference | Database Version / Release | Parameters Modified (Yes/No) |
 | --- | --- | --- | --- | --- | --- |
@@ -232,3 +242,5 @@ Table A3 outlines the required reporting of software tools, versions, and databa
 | Assembly Metrics | QUAST | 5.2.0 | N/A | N/A | No |
 | Completeness &amp; Contamination | CheckM2 | 1.0.1 | CheckM2 marker set | v1.0 | No |
 | GC Calculation | Custom Script | v1.0 | N/A | N/A | No |
+
+</ArticleTable>
