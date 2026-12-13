@@ -131,23 +131,31 @@
   font-size: .94rem;
 }
 
-.actions a, .intro a, .actions button {
+.actions a, .intro a {
   color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
 
 .actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
   background: none;
   border: none;
   padding: 0;
+  color: var(--color-primary);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
+.actions button:hover { color: var(--color-primary-hover); }
+.actions button svg { flex: none; }
+.actions button[aria-expanded='true'] svg { transform: rotate(180deg); }
+
 .abstract {
   grid-column: 1 / -1;
-  max-width: 72ch;
   padding: .75rem 0 0;
 }
 
