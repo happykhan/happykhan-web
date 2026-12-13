@@ -10,7 +10,7 @@ export const generalIndustryCv = {
     { label: 'Location', value: 'Oxford, UK' },
   ],
   expertise: [
-    { title: 'Genomics', text: 'Microbial population and comparative genomics; genomic surveillance; antimicrobial resistance; assembly quality control; benchmarking; biological interpretation. Research record (Google Scholar, 2 September 2026): h-index 30 and 12,364 citations.' },
+    { title: 'Genomics', text: 'Microbial population and comparative genomics; genomic surveillance; antimicrobial resistance; assembly quality control; benchmarking; biological interpretation. Research record (Google Scholar, 13 December 2026): h-index 32 and 13,100 citations.' },
     { title: 'Software and data', text: 'Python since 2009; Flask and APIs; SQL; JavaScript and TypeScript; React; Java; WebAssembly; scientific web applications and biological databases.' },
     { title: 'Computing and workflows', text: 'Linux and HPC; Nextflow DSL2; SLURM; Docker and Apptainer; practical AWS Batch and ECR; reproducible scientific workflows.' },
     { title: 'Leadership and delivery', text: 'Bioinformatics teams and services; cross-partner delivery; technical planning; stakeholder communication; mentoring; curriculum development and practical training.' },

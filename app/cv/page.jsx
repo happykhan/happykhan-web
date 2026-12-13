@@ -85,7 +85,7 @@ export const metadata = pageMetadata({
 
       <CVStats stats={stats} />
       <p style={{ margin: '-0.35rem 0 1.4rem', fontSize: '0.75rem', color: 'var(--card-meta)', textAlign: 'right' }}>
-        Citation metrics verified on Google Scholar, 2 September 2026
+        Citation metrics verified on Google Scholar, {stats.citationsVerified}
       </p>
 
       <h2 style={{ marginTop: '2rem', marginBottom: '1rem' }}>Education</h2>

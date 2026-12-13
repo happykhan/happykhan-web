@@ -256,7 +256,7 @@ export default async function PrintCVPage() {
                 </span>
             </div>
             <div style={{ fontSize: '7.5pt', opacity: 0.78 }}>
-                Google Scholar: h-index {stats.hIndex}, {stats.citations.toLocaleString()} citations (verified 2 September 2026)
+                Google Scholar: h-index {stats.hIndex}, {stats.citations.toLocaleString()} citations (verified {stats.citationsVerified})
             </div>
         </header>
 
