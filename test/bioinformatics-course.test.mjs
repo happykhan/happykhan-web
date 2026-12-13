@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import { access } from 'node:fs/promises'
 import { test } from 'node:test'
 
-import { courseLessonPath, courseLessonSlugs, legacyLessonFiles, qualityControlAnswers, trainingUrl } from '../lib/bioinformatics-course.mjs'
+import { courseLessonPath, courseLessonSlugs, legacyLessonFiles, qualityControlAnswers, trainingOnlyLessonSlugs, trainingUrl } from '../lib/bioinformatics-course.mjs'
 import { listBlogPosts, listPosts, readPost } from '../lib/content.mjs'
 import nextConfig from '../next.config.mjs'
 
-test('each tutorial is in the blog and its course URL still redirects to training', async () => {
+test('training-only lessons are unlisted and all lesson URLs still work', async () => {
   const [allPosts, blogPosts, redirects] = await Promise.all([
     listPosts(),
     listBlogPosts(),
@@ -17,11 +17,15 @@ test('each tutorial is in the blog and its course URL still redirects to trainin
   const redirectsBySource = new Map(redirects.map((redirect) => [redirect.source, redirect]))
 
   assert.equal(new Set(courseLessonSlugs).size, courseLessonSlugs.length)
-  assert.deepEqual(blogSlugs, postSlugs)
+  const trainingOnly = new Set(trainingOnlyLessonSlugs)
+  assert.equal(trainingOnly.size, 15)
+  assert.deepEqual(blogSlugs, new Set([...postSlugs].filter((slug) => !trainingOnly.has(slug))))
+  assert(blogSlugs.has('minimum-qc-bacterial-genome-assemblies'))
+  assert(blogSlugs.has('making-a-map-in-r'))
 
   for (const slug of courseLessonSlugs) {
     assert(postSlugs.has(slug), `Missing lesson source: ${slug}`)
-    assert(!redirectsBySource.has(`/posts/${slug}`), `Blog post still redirects: ${slug}`)
+    assert(!redirectsBySource.has(`/posts/${slug}`), `Original post URL redirects: ${slug}`)
     const courseRedirect = redirectsBySource.get(courseLessonPath(slug))
     assert.equal(courseRedirect?.destination, trainingUrl(courseLessonPath(slug)))
     assert.equal(courseRedirect?.permanent, true)

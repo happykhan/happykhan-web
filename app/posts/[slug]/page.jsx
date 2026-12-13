@@ -1,6 +1,6 @@
 import ArticleTable from '@/components/ArticleTable'
 import PublishedArticle from '@/components/PublishedArticle'
-import { listBlogPosts, readPost, readPostMetadata } from '@/lib/content.mjs'
+import { listBlogPosts, listPosts, readPost, readPostMetadata } from '@/lib/content.mjs'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { siteMetadata } from '@/siteMetadata'
 import styles from '../posts.module.css'
@@ -8,7 +8,7 @@ import styles from '../posts.module.css'
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return (await listBlogPosts()).map(({ slug }) => ({ slug }))
+  return (await listPosts()).map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }) {
