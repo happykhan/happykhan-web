@@ -1,3 +1,4 @@
+import { IBM_Plex_Sans, Libre_Franklin } from 'next/font/google'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 
 import CVSectionToggle from '@/components/CVSectionToggle.jsx'
@@ -10,6 +11,20 @@ import SkillRatings from '@/components/SkillRatings'
 import EducationCards from '@/components/EducationCards'
 import ConferenceCard from '@/components/ConferenceCard.jsx'
 import InfoCard from '@/components/InfoCard.jsx'
+import styles from './cv.module.css'
+
+const libreFranklin = Libre_Franklin({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--cv-font-body',
+})
+
+const ibmPlexSans = IBM_Plex_Sans({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-heading',
+})
 
 export const metadata = pageMetadata({
   title: 'CV',
@@ -29,7 +44,7 @@ export const metadata = pageMetadata({
   const attendance = confYaml.attendance || []
   
     return (
-      <article>
+      <article className={`${styles.cv} ${libreFranklin.variable} ${ibmPlexSans.variable}`}>
         <h1>Curriculum Vitae</h1>
 
       <div style={{ marginBottom: '0.75rem', fontSize: '0.9rem' }}>
