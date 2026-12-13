@@ -217,16 +217,6 @@
   border-top: 1px solid var(--rule);
 }
 
-.sheet .note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px 16px;
-  padding-top: 15px;
-  border-top: 1px solid var(--rule);
-  font-size: 15px;
-}
-
 @media (max-width: 800px) {
   .indexBody { grid-template-columns: 1fr 1fr; gap: 26px; }
   .brig { display: block; }
