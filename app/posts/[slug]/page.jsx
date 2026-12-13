@@ -1,3 +1,4 @@
+import ArticleTable from '@/components/ArticleTable'
 import PublishedArticle from '@/components/PublishedArticle'
 import { listBlogPosts, readPost, readPostMetadata } from '@/lib/content.mjs'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
@@ -37,7 +38,7 @@ async function MapsSeriesNavigation({ slug, series }) {
 
 export default async function PostPage({ params }) {
   const { slug } = await params
-  const data = await readPost(slug)
+  const data = await readPost(slug, { components: { ArticleTable } })
   const { frontmatter } = data
   const url = `${siteMetadata.url}/posts/${slug}`
   const article = {
