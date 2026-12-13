@@ -55,6 +55,18 @@
   margin: 0.4rem 0 0;
 }
 
+.post p:not(:where(
+  p:has(> br, > time:only-child, > img:only-child),
+  aside p,
+  table p,
+  nav p,
+  figcaption p
+)) {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+}
+
 .series {
   margin-top: 2.5rem;
   padding-top: 1rem;
