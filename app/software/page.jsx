@@ -31,7 +31,7 @@ const softwareList = [
     url: "https://genomicx.org/",
   },
   {
-    title: "QC.watch (formerly QualiBact)",
+    title: "QC.watch / QualiBact",
     description:
       "A versioned resource for assessing bacterial genome assemblies. It publishes species-specific quality thresholds that help laboratories and researchers flag assemblies for further review. Thresholds can change as new data become available.",
     url: "https://www.qc.watch/",
