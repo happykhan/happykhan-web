@@ -1,0 +1,234 @@
+---
+date: 2026-02-12
+title: "Minimum Quality Control Requirements For Trustworthy Microbial Genome Assemblies"
+tags:
+  - Posts
+---
+
+Whole genome sequencing (WGS) of microbial pathogens is now central to public health surveillance, outbreak investigation, antimicrobial resistance monitoring, and research. However, the reliability of downstream analyses depends critically on the quality of the underlying sequencing reads and genome assemblies.
+
+This document defines the minimum quality control (QC) information and thresholds required to consider a microbial genome assembly trustworthy for:
+
+- Publication
+- Public repository submission
+- Consortium data sharing
+- Downstream comparative genomic or epidemiological analysis
+
+Both raw read-level QC (ReadQC) and assembly-level QC (GenomeQC) are mandatory. Reporting one without the other is insufficient. All QC metrics must be reported alongside genome assemblies. Parameters, tools, and database versions must be specified. All submitted datasets must include threshold-based classification (PASS, WARN, FAIL).
+
+## Scope
+
+This guidance applies to bacterial whole genome sequencing (WGS) performed using short-read platforms, specifically Illumina-type paired-end sequencing, and to the generation of draft microbial genome assemblies derived from such data.
+
+The minimum quality control (QC) standards defined herein are intended to support routine public health and research applications, including:
+
+- <strong>Basic genotyping</strong>, such as MLST, cgMLST, in-silico serotyping, and SNP-based typing
+- <strong>Antimicrobial resistance (AMR) prediction</strong>, including detection of known resistance genes and chromosomal resistance-associated mutations
+- <strong>Basic phylogenetic analyses</strong>, including outbreak clustering and strain-level comparative genomics
+
+These requirements are designed to ensure that genome assemblies are sufficiently reliable for surveillance, inter-laboratory data sharing, and publication. They define minimum acceptable quality thresholds, not optimal or reference-grade standards. This guidance does not cover long-read or hybrid assemblies, finished/closed genomes, structural variant analysis, or applications requiring complete genome resolution.
+
+## Raw read-level quality control
+
+Read-level quality control (ReadQC) evaluates the integrity, purity, and technical suitability of sequencing data prior to genome assembly. High-quality assemblies cannot be generated from poor-quality reads; therefore, ReadQC constitutes the first mandatory validation step.
+
+All submitted datasets must include the metrics defined in Table 1, together with PASS/WARN/FAIL classification for each metric. Software name, version, and database release (where applicable) must be reported.
+
+Table 1 defines the minimum required read-level metrics and associated thresholds. The tools listed are provided as examples; equivalent validated tools may be used provided that identical metrics are generated and reported using the specified software-friendly metric names. Table 3 contains a description of these metrics. ReadQC metrics assess four major quality domains:
+
+1. <strong>Depth adequacy</strong> (coverage_x)<br />
+   Ensures sufficient data to reconstruct the genome reliably.
+1. <strong>Purity and taxonomic consistency</strong> (contamination_percent, species_assignment)<br />
+   Ensures the dataset represents a single organism and matches the declared species.
+1. <strong>Base-level accuracy</strong> (q30_fraction, n_content_fraction)<br />
+   Ensures low sequencing error rates to prevent false SNPs and incorrect AMR calls.
+1. <strong>Library integrity and complexity</strong> (mean_read_length_bp, duplication_rate, adapter_overrep_count, gc_percent)<br />
+   Ensures proper library preparation and trimming.
+
+**Table 1. Minimum Read-Level QC Requirements**
+
+| Metric | Software Metric Name | PASS | WARN | FAIL | Suggested Tool |
+| --- | --- | --- | --- | --- | --- |
+| Coverage (X-fold) | coverage_x | ≥30 | 20–29 | &lt;20 | Sylph |
+| Contamination (%) | contamination_percent | ≤10 | 11–20 | ≥20 | Sylph |
+| Q30 Fraction | q30_fraction | ≥0.80 | 0.70–0.79 | &lt;0.70 | fastp |
+| Mean Read Length (bp) | mean_read_length_bp | ≥100 | 80–99 | &lt;80 | fastp |
+| Duplication Rate | duplication_rate | ≤0.20 | 0.21–0.29 | ≥0.30 | fastp |
+| GC Content (%) | gc_percent | ≤5 of expected | — | &gt;5 | fastp |
+| Excess N Content | n_content_fraction | ≤0.001 | — | &gt;0.001 | fastp |
+| Adapter Overrepresentation | adapter_overrep_count | ≤5 | — | &gt;5 | fastp |
+| Species Identification | species_assignment | Required | — | Mismatch | Sylph |
+| MLST (optional) | mlst_st | Report | — | — | StringMLST, ARIBA |
+
+### Rationale for Optional MLST Reporting
+
+MLST is a widely used genotyping method and is strongly recommended where validated schemes exist. However, it is designated as optional in this guidance for several reasons.
+
+First, not all bacterial species have established or well-curated MLST schemes. Requiring MLST would therefore exclude valid assemblies from organisms lacking standardized typing frameworks.
+
+Second, some legacy MLST schemes have limited discriminatory power and may not reflect whole-genome phylogeny. In modern surveillance settings, higher-resolution approaches such as cgMLST or SNP-based analysis often provide more informative results.
+
+For species with robust and epidemiologically meaningful MLST schemes, reporting MLST is encouraged. However, absence of MLST (or a mixed ST call) alone does not invalidate an otherwise compliant genome assembly.
+
+## Assembly-level quality control
+
+Assembly-level quality control (GenomeQC) evaluates structural integrity, completeness, and biological plausibility of the reconstructed genome. Assemblies must undergo:
+
+1. <strong>Form validation</strong> (technical plausibility checks)
+1. <strong>Species-specific biological validation</strong> (reference-based range assessment)
+
+Form validation ranges ensure that metrics are structurally valid and within biologically possible limits. They do not represent quality thresholds. Species-specific expected ranges are available at: <br />
+[https://happykhan.github.io/qualibact/](https://happykhan.github.io/qualibact/)
+
+Assemblies must satisfy both validation steps. Assembly metrics collectively evaluate:
+
+- <strong>Contiguity</strong> (n50_bp, longest_contig_bp, contig_count)
+- <strong>Completeness</strong> (completeness_percent)
+- <strong>Contamination</strong> (assembly_contamination_percent)
+- <strong>Biological plausibility (Circumstance)</strong> (gc_content_percent, genome_size_bp, cds_count)
+
+Table 3 contains a description of these metrics. No single metric is sufficient in isolation; interpretation must consider the full metric profile.
+
+**Table 2: Minimum Assembly-Level QC Requirements**
+
+| Metric | Software Metric Name | Validation Range | Suggested Tool |
+| --- | --- | --- | --- |
+| N50 (bp) | n50_bp | 1–20,000,000 | QUAST |
+| Number of Contigs | contig_count | 1–20,000,000 | QUAST |
+| Longest Contig (bp) | longest_contig_bp | 1–20,000,000 | QUAST |
+| GC Content (%) | gc_content_percent | 1–100 | Custom script (see Appendix 1) |
+| Completeness (%) | completeness_percent | 1–100 | CheckM2 |
+| Contamination (%) | assembly_contamination_percent | 0–100 | CheckM2 |
+| Total Coding Sequences | cds_count | 1–20,000,000 | CheckM2 |
+| Genome Size (bp) | genome_size_bp | 1–20,000,000 | QUAST / CheckM2 |
+
+**Table 3: Glossary of Quality Control Metrics**
+
+| Metric (Software Name) | Definition and Interpretation |
+| --- | --- |
+| coverage_x | Average sequencing depth across the genome (X-fold coverage). Insufficient coverage increases the probability of missing loci, incomplete gene detection, and unreliable SNP calls. |
+| contamination_percent | Estimated proportion of reads assigned to taxa other than the expected species. Elevated values suggest mixed isolates, laboratory cross-contamination, or mislabelled samples. |
+| q30_fraction | Fraction of bases with Phred quality score ≥30. Lower values increase the likelihood of false-positive SNP calls and inaccurate antimicrobial resistance predictions. |
+| mean_read_length_bp | Average read length after trimming. Short reads reduce assembly contiguity and may impair accurate gene reconstruction. |
+| duplication_rate | Proportion of duplicate reads within the dataset. Elevated duplication may indicate PCR over-amplification and can bias effective coverage estimation. |
+| gc_percent | Percentage of reads with GC content inconsistent with expected species distribution. Elevated levels may indicate contamination or species misidentification. |
+| n_content_fraction | Fraction of reads containing excessive ambiguous bases (N). High values suggest sequencing chemistry or base-calling issues. |
+| adapter_overrep_count | Number of overrepresented adapter sequences detected in the dataset. Persistent adapter presence indicates incomplete trimming and may interfere with assembly. |
+| n50_bp | Contig length at which 50% of the total assembly length is contained in contigs of that length or longer. Low N50 indicates fragmentation; unusually high values may indicate misassembly. |
+| contig_count | Total number of contigs in the assembly. High counts suggest fragmentation; unusually low counts with abnormal metrics may indicate chimeric assembly. |
+| longest_contig_bp | Length of the largest contig in the assembly. Very short values indicate poor assembly; excessively large contigs may reflect assembly artefacts. |
+| gc_content_percent | Overall GC proportion of the assembled genome. Deviation from species-specific expectations suggests contamination or taxonomic misassignment. |
+| completeness_percent | Estimated proportion of expected single-copy marker genes present in the assembly. Low completeness indicates missing genomic content. |
+| assembly_contamination_percent | Estimated redundancy of single-copy marker genes in the assembly. Elevated values indicate potential mixed genomes or contamination. |
+| cds_count | Total number of predicted coding sequences. Abnormal values may reflect incomplete assembly or annotation artefacts. |
+| genome_size_bp | Total length of the assembled genome in base pairs. Deviation from expected species range may indicate contamination, plasmid overrepresentation, or collapsed repeats. |
+
+## Contributors
+
+This guidance was developed by the Centre for Genomic Pathogen Surveillance (CGPS) and the NIHR Global Health Research Unit - Genomic Surveillance of Antimicrobial Resistance. We define minimum quality control standards for short-read bacterial genome assemblies used in public health and research settings.
+
+**Members**
+
+- Nabil-Fareed Alikhan (CGPS, University of Oxford, United Kingdom)
+- Natacha Couto (CGPS, University of Oxford, United Kingdom)
+- Varun Shamanna (Central Research Laboratory, KIMS, India)
+- June Gayeta (Research Institute for Tropical Medicine, The Philippines)
+- Angela S. Garcia-Vega (Global Health Research Unit on Genomic Surveillance of Antimicrobial Resistance - Colombia)
+- El-shama Q.A. Nwoko (Global Health Research Unit on Genomic Surveillance of Antimicrobial Resistance - Nigeria)
+- Kazeem Oluwatobiloba S. (Global Health Research Unit on Genomic Surveillance of Antimicrobial Resistance - Nigeria)
+- Blessing Kofi Adu Tabi (Noguchi Memorial Institute for Medical Research, University of Ghana, Accra, Ghana)
+
+## Appendix 1
+
+### Example Script for GC Content Calculation
+
+The GC content formula calculates the percentage of nitrogenous bases in a DNA or RNA molecule that are either Guanine (G) or Cytosine (C). The standard formula is:
+
+![GC Content = ((Count(G) + Count(C)) / Count(A + T + G + C)) × 100%](./gc-content-formula.png)
+
+GC content should be reported to two decimal places to ensure appropriate significant digits and consistency across submissions. The following Bash script calculates nucleotide counts from a FASTA file. It can be adapted to compute GC percentage as required.
+
+#### Example Script
+
+```bash
+#!/bin/bash
+# Usage: ./count_bases.sh path/to/file.fa
+FASTA="$1"
+FILENAME=$(basename "$FASTA")
+# Write header
+echo -e "Filename\tA\tT\tG\tC\tN\tOther"
+# Count nucleotides
+grep -v "^>" "$FASTA" | tr -d '\n' | awk -v file="$FILENAME" '
+BEGIN {
+   A=0; T=0; G=0; C=0; N=0; other=0;
+}
+{
+   for (i = 1; i <= length($0); i++) {
+       b = toupper(substr($0, i, 1));
+       if (b == "A") A++;
+       else if (b == "T") T++;
+       else if (b == "G") G++;
+       else if (b == "C") C++;
+       else if (b == "N") N++;
+       else other++;
+   }
+}
+END {
+   printf "%s\t%d\t%d\t%d\t%d\t%d\t%d\n", file, A, T, G, C, N, other;
+}'
+```
+
+## Appendix 2 Sample output tables
+
+Table A1 provides an illustrative example of a read-level quality control (ReadQC) submission for three genomes. The table demonstrates the required reporting format, including software-friendly metric names, numerical values, and overall QC classification (PASS, WARN, FAIL).
+
+GENOME_001 represents a fully compliant dataset meeting all minimum thresholds.<br />
+GENOME_002 illustrates a borderline dataset with metrics in the warning range but acceptable for analysis with documented justification.<br />
+GENOME_003 demonstrates multiple critical failures and would not be suitable for assembly or downstream analysis without corrective action.
+
+This example is provided to clarify reporting expectations and to support harmonized data submission across laboratories and consortia.
+
+**Table A1. Example ReadQC Submission (Three Genomes)**
+
+| sample_id | coverage_x | contamination_percent | q30_fraction | mean_read_length_bp | duplication_rate | gc_percent | n_content_fraction | adapter_overrep_count | species_assignment | mlst_st | qc_status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GENOME_001 | 72 | 2.3 | 0.91 | 149 | 0.08 | 50 | 0.0002 | 1 | Escherichia coli | ST131 | PASS |
+| GENOME_002 | 24 | 8.7 | 0.78 | 95 | 0.23 | 50 | 0.0005 | 3 | Klebsiella pneumoniae | ST258 | WARN |
+| GENOME_003 | 15 | 27.5 | 0.65 | 78 | 0.34 | 40 | 0.004 | 9 | Salmonella enterica | NA | FAIL |
+
+Table A2 provides an example of assembly-level quality control (GenomeQC) reporting. The table includes structural assembly metrics, biological validation indicators, and overall QC status. The table demonstrates the distinction between:
+
+- Form validation, which confirms that metrics are technically plausible
+- Species-specific validation, which evaluates biological consistency with expected reference distributions
+
+GENOME_001 represents a structurally sound and biologically consistent assembly.<br />
+GENOME_002 shows acceptable form validation but borderline biological validation.<br />
+GENOME_003 illustrates a biologically implausible assembly with low completeness and high contamination.
+
+This example highlights how combined metric interpretation informs overall compliance status.
+
+**Table A2. Example GenomeQC Submission (Three Genomes)**
+
+| sample_id | n50_bp | contig_count | longest_contig_bp | gc_content_percent | completeness_percent | assembly_contamination_percent | cds_count | genome_size_bp | form_validation | species_validation | qc_status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GENOME_001 | 410,532 | 82 | 1,204,388 | 50.84 | 99.2 | 0.8 | 5,218 | 5,182,004 | PASS | PASS | PASS |
+| GENOME_002 | 96,214 | 244 | 301,887 | 57.33 | 94.5 | 6.3 | 5,631 | 5,681,990 | PASS | WARN | WARN |
+| GENOME_003 | 18,502 | 1,102 | 84,991 | 46.12 | 81.3 | 14.8 | 4,102 | 4,211,334 | PASS | FAIL | FAIL |
+
+Table A3 outlines the required reporting of software tools, versions, and database releases used during ReadQC and GenomeQC analyses. Complete documentation of computational methods is essential for reproducibility, auditability, and inter-laboratory comparability. Submissions must include:
+
+- Exact software versions
+- Database name and release version (where applicable)
+- Confirmation of whether non-default parameters were used
+
+**Table A3. Required Software and Database Reporting**
+
+| Analysis Stage | Tool Name | Version | Database / Reference | Database Version / Release | Parameters Modified (Yes/No) |
+| --- | --- | --- | --- | --- | --- |
+| ReadQC | fastp | 0.23.4 | N/A | N/A | No |
+| ReadQC | Sylph | 0.6.1 | GTDB | r226 | No |
+| Species Identification | Sylph | 0.6.1 | GTDB | r226 | No |
+| MLST (optional) | ARIBA | 2.14.6 | PubMLST | 2026-01 snapshot | No |
+| Assembly Metrics | QUAST | 5.2.0 | N/A | N/A | No |
+| Completeness &amp; Contamination | CheckM2 | 1.0.1 | CheckM2 marker set | v1.0 | No |
+| GC Calculation | Custom Script | v1.0 | N/A | N/A | No |
