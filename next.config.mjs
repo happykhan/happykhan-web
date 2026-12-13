@@ -24,6 +24,7 @@ export default {
   },
   async redirects() {
     return [
+      { source: '/pages/contact', destination: '/about#contact', permanent: true },
       { source: coursePath, destination: trainingUrl('/'), permanent: true },
       { source: qualityControl.path, destination: trainingUrl(qualityControl.path), permanent: true },
       ...courseLessonSlugs.map((slug) => ({

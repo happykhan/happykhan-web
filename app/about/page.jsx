@@ -22,6 +22,8 @@ export default async function AboutPage() {
       </article>
       
       <aside 
+        id="contact"
+        aria-labelledby="about-contact-title"
         className="contact-box"
         style={{
           border: '1px solid var(--color-border)',
@@ -33,7 +35,7 @@ export default async function AboutPage() {
           marginTop: '3rem'
         }}
       >
-        <h3 style={{ marginTop: 0, fontSize: '1.1rem' }}>{contact.frontmatter.title || 'Contact'}</h3>
+        <h3 id="about-contact-title" style={{ marginTop: 0, fontSize: '1.1rem' }}>{contact.frontmatter.title || 'Contact'}</h3>
         <div style={{ fontSize: '0.95rem' }}>
           {contact.content}
         </div>

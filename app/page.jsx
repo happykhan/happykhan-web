@@ -137,7 +137,7 @@ export default function HomePage() {
             <div className={styles.socialLinks}>
               <a href="https://github.com/happykhan">GitHub</a>
               <a href="https://mstdn.science/@happykhan" rel="me">Mastodon</a>
-              <a href="/pages/contact">Full contact details</a>
+              <a href="/about#contact">Full contact details</a>
             </div>
           </div>
         </div>
