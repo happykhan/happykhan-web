@@ -146,12 +146,17 @@
 }
 
 .contact {
+  background: var(--contact-bg);
+  color: var(--ink);
+}
+
+.contactInner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 1.5rem 8%;
+  max-width: var(--measure);
+  margin-inline: auto;
   padding: 3.5rem var(--gutter);
-  background: var(--contact-bg);
-  color: var(--ink);
 }
 
 .contact h2 {
@@ -234,5 +239,5 @@
   .introduction h1 { font-size: clamp(2.33rem, 10.2vw, 4rem); }
   .role { margin-top: 0.7rem; }
   .promise { margin-top: 0.8rem; }
-  .contact { grid-template-columns: 1fr; padding-block: 2.5rem; }
+  .contactInner { grid-template-columns: 1fr; padding-block: 2.5rem; }
 }

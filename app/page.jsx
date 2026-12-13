@@ -129,14 +129,16 @@ export default function HomePage() {
       </section>
 
       <section className={styles.contact} id="contact" tabIndex={-1} aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <div className={styles.contactLinks}>
-          <a className={styles.email} href="mailto:nabil@happykhan.com">nabil@happykhan.com <Arrow /></a>
-          <a className={styles.textLink} href="/nabil-fareed-alikhan.vcf" download>Save my contact <Arrow /></a>
-          <div className={styles.socialLinks}>
-            <a href="https://github.com/happykhan">GitHub</a>
-            <a href="https://mstdn.science/@happykhan" rel="me">Mastodon</a>
-            <a href="/pages/contact">Full contact details</a>
+        <div className={styles.contactInner}>
+          <h2 id="contact-title">Contact</h2>
+          <div className={styles.contactLinks}>
+            <a className={styles.email} href="mailto:nabil@happykhan.com">nabil@happykhan.com <Arrow /></a>
+            <a className={styles.textLink} href="/nabil-fareed-alikhan.vcf" download>Save my contact <Arrow /></a>
+            <div className={styles.socialLinks}>
+              <a href="https://github.com/happykhan">GitHub</a>
+              <a href="https://mstdn.science/@happykhan" rel="me">Mastodon</a>
+              <a href="/pages/contact">Full contact details</a>
+            </div>
           </div>
         </div>
       </section>
