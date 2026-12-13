@@ -124,7 +124,6 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-          <p className={editorial.note}>From the blog <a href="/posts/better-online-presence-for-researchers">Why researchers need a website <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
