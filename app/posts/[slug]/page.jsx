@@ -56,7 +56,7 @@ export default async function PostPage({ params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article).replace(/</g, '\\u003c') }} />
-      <PublishedArticle slug={slug} data={data}>
+      <PublishedArticle slug={slug} data={data} className={styles.post}>
         {frontmatter.module?.slug === 'maps-in-r' && (
           <MapsSeriesNavigation slug={slug} series={frontmatter.module} />
         )}
