@@ -32,12 +32,60 @@
   color: var(--color-text-secondary);
 }
 
-.project a {
+.preview {
+  width: 100%;
+  margin: 0;
+  padding-block-start: 0.625rem;
+  padding-block-end: 0.25rem;
+}
+
+.previewImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--section-rule);
+  background: #fff;
+}
+
+.previewImage img {
+  object-fit: contain;
+  border-radius: 0;
+  opacity: 1;
+}
+
+.enlarge {
+  position: absolute;
+  inset-block-end: 0.45rem;
+  inset-inline-end: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--section-rule);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.preview figcaption {
+  padding-block-start: 0.45rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.preview figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.action {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   min-height: 44px;
-  margin-block-start: auto;
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -50,6 +98,13 @@
 }
 
 @media (width > 680px) {
+  .project {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    justify-items: start;
+  }
+
   .project:nth-child(2) {
     border-block-start: 0;
     padding-block-start: 0;
