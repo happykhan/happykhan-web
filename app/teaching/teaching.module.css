@@ -7,10 +7,7 @@
 }
 
 .section {
-  display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
-  gap: 1.4rem 3rem;
-  padding-block: 1.6rem;
+  padding-block-start: 1.6rem;
   border-block-start: 1px solid var(--section-rule);
 }
 
@@ -19,7 +16,6 @@
   padding-block-start: 0;
 }
 
-.section h2,
 .entries :is(h3, p) {
   margin: 0;
 }
@@ -29,6 +25,7 @@
 }
 
 .section h2 {
+  margin: 0 0 1.2rem;
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   scroll-margin-top: 1.5rem;
 }
@@ -46,7 +43,6 @@
 }
 
 .entries h3 {
-  max-width: 36ch;
   margin-bottom: 0.35rem;
   font-size: clamp(1.25rem, 2vw, 1.55rem);
 }
@@ -55,6 +51,8 @@
   max-width: 65ch;
   font-size: 1.1rem;
   line-height: 1.55;
+  text-align: start;
+  hyphens: manual;
 }
 
 .entries .course {
@@ -66,11 +64,6 @@
 
 .entries .course h3 {
   font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-}
-
-.entries .course p {
-  text-align: start;
-  hyphens: manual;
 }
 
 .entries .course + li {
@@ -111,10 +104,4 @@
   gap: 0.25rem 1.25rem;
   margin-block-start: 0.45rem;
   font-size: 1rem;
-}
-
-@media (max-width: 680px) {
-  .section {
-    grid-template-columns: 1fr;
-  }
 }
