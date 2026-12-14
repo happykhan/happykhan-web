@@ -1,6 +1,5 @@
 .blog {
   max-width: 70ch;
-  margin-inline: auto;
 }
 
 .blog .intro h1 {
@@ -53,6 +52,12 @@
 
 .posts p {
   margin: 0.4rem 0 0;
+}
+
+:is(.post, .post > [data-article-fallback]) > :where(
+  h1, h2, h3, h4, h5, h6, p:not(:has(img)), ul, ol, dl, blockquote
+) {
+  max-width: var(--prose-width);
 }
 
 .post p:not(:where(

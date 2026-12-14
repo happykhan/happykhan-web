@@ -1,7 +1,5 @@
 .publications {
   --pub-rule: color-mix(in srgb, var(--ink) 26%, var(--paper));
-  max-width: 66rem;
-  margin: auto;
   color: var(--ink);
 }
 

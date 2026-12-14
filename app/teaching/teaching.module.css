@@ -1,6 +1,6 @@
 .page {
   --teaching-rule: var(--section-rule);
-  max-width: var(--measure);
+  max-width: var(--content-frame);
   margin-inline: auto;
   padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
 }
