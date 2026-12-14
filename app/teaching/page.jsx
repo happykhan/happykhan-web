@@ -42,31 +42,17 @@ export default function TeachingPage() {
     <article className={styles.page} id="teaching" tabIndex={-1}>
       <PageHeader title="Teaching">
         <p>I teach practical bioinformatics for microbial genomics, from reading a FASTQ file to making sense of a genomic surveillance dataset.</p>
-        <div className={styles.introLinks}>
-          <a href={trainingOrigin}>Explore the Bioinformatics Course <span aria-hidden="true">↗</span></a>
-          <a href="#resources">All teaching resources <span aria-hidden="true">↓</span></a>
-        </div>
       </PageHeader>
-
-      <section className={styles.section} aria-labelledby="experience">
-        <h2 id="experience">Teaching experience</h2>
-        <ul className={styles.entries}>
-          {experience.map(({ title, period, description }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p className={styles.period}>{period}</p>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section className={styles.section} aria-labelledby="resources">
         <h2 id="resources" tabIndex={-1}>Teaching resources</h2>
         <ul className={styles.entries}>
-          <li>
-            <h3><a href={trainingOrigin}>Bioinformatics Course</a></h3>
+          <li className={styles.course}>
+            <h3>Bioinformatics Course</h3>
             <p>My self-paced lessons and practical exercises in computing, sequencing data, quality control and visualisation.</p>
+            <a href={trainingOrigin} className={styles.courseLink}>
+              Explore the Bioinformatics Course <span aria-hidden="true">↗</span>
+            </a>
           </li>
           <li>
             <h3><a href="https://mmbdtp.github.io/">MMB DTP bioinformatics curriculum</a></h3>
@@ -84,6 +70,18 @@ export default function TeachingPage() {
             <h3><a href="https://uct-cbio.github.io/ngs-academy/uploads/modern_bioinformatician_work_organisation.pdf">Linux containers and Nextflow workflows (PDF)</a></h3>
             <p>Slides from the February 2022 Bioinformatics Skills for Microbial Genomics course.</p>
           </li>
+        </ul>
+      </section>
+      <section className={styles.section} aria-labelledby="experience">
+        <h2 id="experience">Teaching experience</h2>
+        <ul className={styles.entries}>
+          {experience.map(({ title, period, description }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p className={styles.period}>{period}</p>
+              <p>{description}</p>
+            </li>
+          ))}
         </ul>
       </section>
     </article>
