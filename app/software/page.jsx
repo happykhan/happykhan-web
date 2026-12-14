@@ -1,4 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata.mjs'
+import styles from './software.module.css'
+
 export const metadata = pageMetadata({
   title: 'Software',
   description: 'Bioinformatics software by Nabil-Fareed Alikhan and collaborators, including BRIG, EnteroBase, GrapeTree, QC.watch and the Genomics Costing Tool.',
@@ -7,91 +9,63 @@ export const metadata = pageMetadata({
 
 const softwareList = [
   {
-    title: "Enterobase",
-    description:
-      "EnteroBase aims to establish a world-class, one-stop, user-friendly, backwards-compatible but forward-looking genome database, Enterobase – together with a set of web-based tools, EnteroBase Backend Pipeline – to enable bacteriologists to identify, analyse, quantify and visualise genomic variation",
-    url: "https://enterobase.warwick.ac.uk/",
+    title: 'EnteroBase',
+    description: 'Explore and compare bacterial genomes, genotypes and population structure in a shared database.',
+    contribution: 'I developed the middleware and APIs, designed the database and contributed to the web interface.',
+    action: 'Explore EnteroBase',
+    url: 'https://enterobase.warwick.ac.uk/',
   },
   {
-    title: "GrapeTree",
-    description:
-      "GrapeTree is a stand-alone program that provides bioinformaticians with a tool for rapidly investigating the relationships of genomes of interest by NJ or minimal spanning trees of SNPs or MLST data.",
-    url: "https://github.com/achtman-lab/GrapeTree",
+    title: 'GrapeTree',
+    description: 'Explore how genomes relate to each other using trees built from SNP or MLST data.',
+    contribution: 'I co-developed GrapeTree and continue to maintain it.',
+    action: 'View GrapeTree on GitHub',
+    url: 'https://github.com/achtman-lab/GrapeTree',
   },
   {
-    title: "BLAST Ring Image Generator (BRIG)",
-    description:
-      "BRIG is a free cross-platform (Windows/Mac/Unix) application that can display circular comparisons between a large number of genomes, with a focus on handling genome assembly data.",
-    url: "http://brig.sourceforge.net/",
+    title: 'BLAST Ring Image Generator (BRIG)',
+    description: 'Compare multiple genomes against a reference and visualise the results as concentric rings.',
+    contribution: 'I created and maintain the Java desktop application.',
+    action: 'Download BRIG',
+    url: 'https://brig.sourceforge.net/',
   },
   {
-    title: "GenomicX",
-    description:
-      "An experiment in running established bioinformatics tools entirely in the browser via WebAssembly. Tools including minimap2, Mash, and samtools are cross-compiled to run client-side with no installation, no server uploads, and near-native performance.",
-    url: "https://genomicx.org/",
+    title: 'GenomicX',
+    description: 'Run tools such as minimap2, Mash and samtools in your browser without installing them or uploading files.',
+    contribution: 'I develop and maintain the browser-based tool suite.',
+    action: 'Run GenomicX',
+    url: 'https://genomicx.org/',
   },
   {
-    title: "QC.watch / QualiBact",
-    description:
-      "A versioned resource for assessing bacterial genome assemblies. It publishes species-specific quality thresholds that help laboratories and researchers flag assemblies for further review. Thresholds can change as new data become available.",
-    url: "https://www.qc.watch/",
+    title: 'QC.watch / QualiBact',
+    description: 'Find versioned, species-specific quality thresholds that flag bacterial genome assemblies for further review.',
+    contribution: 'I designed and developed the species-aware assembly quality framework.',
+    action: 'Browse assembly quality thresholds',
+    url: 'https://www.qc.watch/',
   },
   {
-    title: "Genomics Costing Tool",
-    description:
-      "An open-source web app that helps public health laboratories estimate the cost of setting up and running genomic surveillance. It uses the WHO Genomics Costing Tool methodology to estimate annual and per-sample costs, including equipment, consumables, staffing and facilities.",
-    url: "https://genomicscost.vercel.app/",
+    title: 'Genomics Costing Tool',
+    description: 'Estimate annual and per-sample costs for genomic surveillance, including equipment, consumables, staffing and facilities, using the WHO methodology.',
+    contribution: 'I presented the web app to the PulseNet Middle East webinar and the Eastern Europe and Central Asia genomics community of practice.',
+    action: 'Estimate sequencing costs',
+    url: 'https://genomicscost.vercel.app/',
   },
 ]
 
 export default function SoftwarePage() {
   return (
-    <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
-      <h1>Software</h1>
-      
-      <div style={{ display: 'grid', gap: '1.5rem', marginTop: '2rem' }}>
-        {softwareList.map((software) => (
-          <div 
-            key={software.title}
-            style={{
-              border: '1px solid var(--color-border)',
-              borderRadius: '8px',
-              padding: '1.5rem',
-              backgroundColor: 'var(--color-bg-secondary)'
-            }}
-          >
-            <h2 style={{ marginTop: 0, fontSize: '1.5rem' }}>
-              <a 
-                href={software.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--color-primary)', textDecoration: 'none' }}
-              >
-                {software.title}
-              </a>
-            </h2>
-            <p className="prose-paragraph" style={{ color: 'var(--color-text-secondary)', lineHeight: '1.6', marginBottom: '1rem' }}>
-              {software.description}
-            </p>
-            <a 
-              href={software.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-block',
-                padding: '0.5rem 1rem',
-                backgroundColor: 'var(--color-primary)',
-                color: 'var(--color-bg)',
-                textDecoration: 'none',
-                borderRadius: '4px',
-                fontSize: '0.9rem'
-              }}
-            >
-              Visit website
-            </a>
-          </div>
+    <section className={styles.software} aria-labelledby="software-heading">
+      <h1 id="software-heading">Software</h1>
+      <div className={styles.projects}>
+        {softwareList.map(({ title, description, contribution, action, url }) => (
+          <article key={title} className={styles.project}>
+            <h2>{title}</h2>
+            <p>{description}</p>
+            <p className={styles.contribution}>{contribution}</p>
+            <a href={url}>{action} <span aria-hidden="true">↗</span></a>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   )
 }

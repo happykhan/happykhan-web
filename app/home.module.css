@@ -241,3 +241,19 @@
   .promise { margin-top: 0.8rem; }
   .contactInner { grid-template-columns: 1fr; padding-block: 2.5rem; }
 }
+
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.45rem;
+  margin-block-start: 0.85rem;
+}
+
+.heroLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+}

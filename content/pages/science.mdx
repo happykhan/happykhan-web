@@ -1,5 +1,21 @@
 ---
 title: My Research & Impact
+highlights:
+  - id: quadram
+    title: Pandemic sequencing at Quadram
+    summary: I built and ran infrastructure that supported the release of more than 80,000 coronavirus genomes. In our Norfolk study, local sequencing helped rule out a suspected hospital outbreak.
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8461472/
+    link: Read the Norfolk study
+  - id: pathogenwatch
+    title: Pathogenwatch
+    summary: As part of the development team, I built analysis containers and integrated genome quality checks. Public health teams can use the platform to analyse and compare bacterial genomes in their browser.
+    url: https://pathogen.watch/
+    link: Explore Pathogenwatch
+  - id: brig
+    title: Comparing genomes with BRIG
+    summary: I created BRIG to compare many bacterial genomes against a single reference and show the differences as concentric rings.
+    url: https://doi.org/10.1186/1471-2164-12-402
+    link: Read the BRIG paper
 vignettes:
   - title: Pathogenwatch
     what: Global public health genomics platform
@@ -58,7 +74,7 @@ vignettes:
   - title: Scaling Infrastructure
     what: HPC & Cloud Operations
     why: Enabling large-scale genomics to run reliably under real-world constraints (volume, time pressure, messy data).
-    evidence: "Interim Head of Informatics (2018–2023); PI on £1.49M cloud renewal (BBSRC, 2022)."
+    evidence: "Bioinformatics Scientific Programmer (Dec 2018–Apr 2023), then Interim Head of Informatics (May–Dec 2023); PI on £1.49M cloud renewal (BBSRC, 2022)."
     details:
       - Built and maintained robust compute foundations for high-throughput microbial genomics.
       - Focus on reproducibility standards (workflows, environments, auditability) across teams and projects.
@@ -76,7 +92,7 @@ vignettes:
   - title: Teaching & Supervision
     what: Capacity building
     why: Raising the baseline; helping researchers and public health teams become confident, reproducible genomic analysts.
-    evidence: "Bioinformatics lead & board member (MMBDTP, 2021–present); ongoing supervision across projects and placements."
+    evidence: "Bioinformatics lead & board member (MMBDTP, 2021–2024); ongoing supervision across projects and placements."
     details:
       - Training designed to move people from “first command line” to real-world, reproducible genomics.
       - Emphasis on practical habits, version control, workflow thinking, documentation, and defensible interpretation.
@@ -92,7 +108,7 @@ vignettes:
       - Invests in community because long-term impact depends on adoption, not just publication.
 ---
 
-# My Research & Impact
+## Research overview
 
 Pathogens respond to the environments we create. When we introduce a vaccine into poultry production, other lineages fill the niche. When we use antibiotics at scale, resistance genes spread across food chains and into clinical settings. When trade routes open, diseases travel with livestock and people. We have been shaping microbial evolution for millennia without realising it, and microbial genomes have been recording everything.
 
@@ -124,7 +140,7 @@ These questions have immediate stakes. In 2026, a MenB outbreak centred on a Can
 
 Over the next few years I’m focusing on a clear goal: **make microbial genomics more trustworthy, comparable, and usable at the point it meets real-world decisions**, from public health surveillance to research at population scale. That means strengthening the foundations (quality and standards), pushing methods that scale to truly massive collections, and investing in training so capability grows alongside data.
 
-* **Quality and standards for public health bioinformatics.** I’m developing practical best-practice guidance and quality-control standards for bacterial genomics workflows, with an emphasis on approaches that are auditable and deployable across organisations. A key strand of this work is **QualiBact** (https://happykhan.github.io/qualibact/), aimed at making QC expectations explicit so results are more reliable and comparable across labs, time, and platforms.
+* **Quality and standards for public health bioinformatics.** I’m developing practical best-practice guidance and quality-control standards for bacterial genomics workflows, with an emphasis on approaches that are auditable and deployable across organisations. A key strand of this work is [QC.watch / QualiBact](https://www.qc.watch/), aimed at making QC expectations explicit so results are more reliable and comparable across labs, time, and platforms.
 
 * **Next-generation population genomics at 100,000s of genomes.** Building on large-scale comparative frameworks (including EnteroBase, cgMLST, and GrapeTree), I’m working towards hierarchical approaches and new visual strategies that keep analyses interpretable as collections grow. The aim is to move beyond “one giant tree” towards methods that support fast navigation, stable clustering, and clear communication of uncertainty, so scale does not come at the cost of biological meaning.
 

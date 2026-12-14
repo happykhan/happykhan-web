@@ -2,6 +2,7 @@ import Image from 'next/image'
 import PreviewImage from '@/components/PreviewImage'
 import { sitePageClassName } from './SiteHeader'
 import { siteMetadata } from '@/siteMetadata'
+import { listBlogPosts } from '@/lib/content.mjs'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import styles from './home.module.css'
 import editorial from './editorial.module.css'
@@ -19,7 +20,15 @@ function Arrow() {
   )
 }
 
-export default function HomePage() {
+const writingDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+export default async function HomePage() {
+  const recentPosts = (await listBlogPosts()).slice(0, 3)
   return (
     <div className={sitePageClassName}>
       <section className={styles.hero} id="introduction" tabIndex={-1} aria-labelledby="introduction-title">
@@ -27,7 +36,11 @@ export default function HomePage() {
           <div className={styles.introduction}>
             <h1 id="introduction-title">Nabil-Fareed Alikhan</h1>
             <p className={styles.role}>Senior Bioinformatician, University of Oxford</p>
-            <p className={styles.promise}>I study pathogens, pandemics and the promise and perils of AI.</p>
+            <p className={styles.promise}>I use microbial genomics to understand how pathogens spread and build tools for public health. I’m also exploring where AI helps in scientific software.</p>
+            <nav className={styles.heroLinks} aria-label="About my work">
+              <a href="/science">Research <span aria-hidden="true">→</span></a>
+              <a href="/cv">CV <span aria-hidden="true">→</span></a>
+            </nav>
           </div>
           <div className={styles.portrait}>
             <PreviewImage
@@ -77,7 +90,7 @@ export default function HomePage() {
           <div className={editorial.dispatches}>
             <article>
               <p className={editorial.source}>Pandemic surveillance · Quadram Institute</p>
-              <h3><a href="/cv-print">Behind the genome releases at <span className={editorial.linkEnd}>Quadram <Arrow /></span></a></h3>
+              <h3><a href="/science#quadram">Behind the genome releases at <span className={editorial.linkEnd}>Quadram <Arrow /></span></a></h3>
               <p>I built and ran the COG-UK infrastructure at Quadram that supported the release of more than 80,000 coronavirus genomes. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8461472/">our Norfolk study</a>, local sequencing helped the team rule out a suspected hospital outbreak.</p>
             </article>
             <article>
@@ -89,7 +102,6 @@ export default function HomePage() {
           <nav className={editorial.archives} aria-label="Research archives">
             <a href="/science">Research and impact <span aria-hidden="true">→</span></a>
             <a href="/publications">All publications <span aria-hidden="true">→</span></a>
-            <a href="/posts">Blog <span aria-hidden="true">→</span></a>
           </nav>
         </div>
       </section>
@@ -124,6 +136,23 @@ export default function HomePage() {
               </article>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className={editorial.writing} aria-labelledby="writing-title">
+        <div className={editorial.sheet}>
+          <header className={editorial.indexHeader}>
+            <h2 id="writing-title">Recent writing</h2>
+            <a href="/posts">All posts <span aria-hidden="true">→</span></a>
+          </header>
+          <ul className={editorial.writingList}>
+            {recentPosts.map(({ slug, title, date }) => (
+              <li key={slug}>
+                <h3><a href={`/posts/${slug}`}>{title}</a></h3>
+                {date && <time dateTime={new Date(date).toISOString().slice(0, 10)}>{writingDate.format(new Date(date))}</time>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

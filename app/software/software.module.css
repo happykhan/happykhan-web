@@ -1,0 +1,57 @@
+.software {
+  max-width: 66rem;
+  margin-inline: auto;
+}
+
+.software h1 {
+  margin-block-start: 0;
+  font-size: clamp(2.85rem, 6.3vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.4rem, 5vw, 4rem);
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-block-start: 1px solid var(--section-rule);
+  padding-block: 1.25rem;
+}
+
+.project h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.project p {
+  margin: 0 0 0.5rem;
+  text-align: start;
+  hyphens: manual;
+}
+
+.contribution {
+  color: var(--color-text-secondary);
+}
+
+.project a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  margin-block-start: auto;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 680px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+}

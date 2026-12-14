@@ -1,20 +1,24 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import PublicationCard from '@/components/PublicationCard'
 import { publicationMatchesSearch } from '@/lib/bibtex-text.mjs'
 import styles from './Publications.module.css'
 
-export default function PublicationsClient({ publications }) {
-  const searchParams = useSearchParams()
-  const [filterText, setFilterText] = useState(() => searchParams.get('search') ?? '')
+function PublicationSearchQuery({ onChange }) {
+  const search = useSearchParams().get('search') ?? ''
 
   useEffect(() => {
-    setFilterText(searchParams.get('search') ?? '')
-  }, [searchParams])
+    onChange(search)
+  }, [onChange, search])
 
-  const filtered = publications.filter(record => publicationMatchesSearch(record, filterText))
+  return null
+}
+
+export default function PublicationsClient({ publications }) {
+  const [filterText, setFilterText] = useState(null)
+  const filtered = publications.filter(record => publicationMatchesSearch(record, filterText ?? ''))
   const publicationsByYear = new Map()
   for (const record of filtered) {
     const year = record.entryTags.year || 'Undated'
@@ -24,6 +28,9 @@ export default function PublicationsClient({ publications }) {
 
   return (
     <div className={styles.publications}>
+      <Suspense fallback={null}>
+        <PublicationSearchQuery onChange={setFilterText} />
+      </Suspense>
       <header className={styles.intro}>
         <h1>Publications</h1>
         <p>
@@ -46,7 +53,8 @@ export default function PublicationsClient({ publications }) {
               id="publication-search"
               type="search"
               placeholder="Title, author, journal or year"
-              value={filterText}
+              value={filterText ?? ''}
+              disabled={filterText === null}
               onChange={event => setFilterText(event.target.value)}
             />
           </div>
@@ -58,6 +66,7 @@ export default function PublicationsClient({ publications }) {
         </span>
       </div>
 
+      <noscript><p>Use your browser’s Find command to search this list.</p></noscript>
       {filtered.length === 0 && <p className={styles.empty}>No publications match that search.</p>}
       {[...publicationsByYear].map(([year, records]) => (
         <section className={styles.year} key={year} aria-labelledby={`publications-${year}`}>
