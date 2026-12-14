@@ -36,7 +36,7 @@ export default async function HomePage() {
           <div className={styles.introduction}>
             <h1 id="introduction-title">Nabil-Fareed Alikhan</h1>
             <p className={styles.role}>Senior Bioinformatician, University of Oxford</p>
-            <p className={styles.promise}>I use microbial genomics to understand how pathogens spread and build tools for public health. I’m also exploring where AI helps in scientific software.</p>
+            <p className={styles.promise}>I study pathogens, pandemics and the promise and perils of AI.</p>
             <nav className={styles.heroLinks} aria-label="About my work">
               <a href="/science">Research <span aria-hidden="true">→</span></a>
               <a href="/cv">CV <span aria-hidden="true">→</span></a>
