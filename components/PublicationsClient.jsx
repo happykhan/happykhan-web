@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import PageHeader from './PageHeader'
 import PublicationCard from '@/components/PublicationCard'
 import { publicationMatchesSearch } from '@/lib/bibtex-text.mjs'
 import styles from './Publications.module.css'
@@ -31,15 +32,14 @@ export default function PublicationsClient({ publications }) {
       <Suspense fallback={null}>
         <PublicationSearchQuery onChange={setFilterText} />
       </Suspense>
-      <header className={styles.intro}>
-        <h1>Publications</h1>
+      <PageHeader title="Publications">
         <p>
           Full publication record on{' '}
           <a href="https://scholar.google.com/citations?user=BpzrleYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
             Google Scholar <span aria-hidden="true">↗</span>
           </a>.
         </p>
-      </header>
+      </PageHeader>
 
       <div className={styles.tools}>
         <div className={styles.field}>

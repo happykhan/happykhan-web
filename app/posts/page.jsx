@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader'
 import { listBlogPosts } from '@/lib/content.mjs'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import styles from './posts.module.css'
@@ -20,11 +21,10 @@ export default async function BlogPage() {
 
   return (
     <section className={styles.blog} aria-labelledby="blog-title">
-      <header className={styles.intro}>
-        <h1 id="blog-title">Blog</h1>
+      <PageHeader title="Blog" id="blog-title">
         <p>Microbial genomics, bioinformatics and working in research.</p>
         <a href="/rss.xml">Subscribe via RSS</a>
-      </header>
+      </PageHeader>
 
       <ul className={styles.posts}>
         {posts.map(({ slug, title, date, excerpt }) => (

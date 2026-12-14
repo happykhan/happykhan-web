@@ -1,0 +1,14 @@
+.compact,
+.full {
+  display: block;
+  border: 0;
+  color-scheme: light;
+}
+
+.full {
+  border-radius: 4px;
+}
+
+:global(html.dark) .full {
+  filter: invert(1) hue-rotate(180deg) contrast(0.88);
+}

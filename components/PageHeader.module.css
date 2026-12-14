@@ -1,0 +1,29 @@
+.header {
+  border-block-end: 1px solid var(--section-rule);
+  padding-block-end: clamp(1.2rem, 2.7vw, 2rem);
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw + 0.6rem, 4.25rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.header > p {
+  max-width: min(60ch, 100%);
+  margin: 0.75rem 0 0;
+  font-family: var(--homepage-body), system-ui, sans-serif;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.header > p + a {
+  display: inline-block;
+  margin-block-start: 0.65rem;
+}

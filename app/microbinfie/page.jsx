@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import Link from 'next/link'
 import { Suspense } from 'react'
@@ -17,7 +18,7 @@ export default async function MicrobinfieIndexPage() {
   
   return (
     <section>
-      <h1>MicroBinfie Podcast</h1>
+      <PageHeader title="MicroBinfie Podcast" />
       
       {/* Podcast Description */}
       <div style={{ 

@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { readPage } from '@/lib/content.mjs'
 import CodeBlockWrapper from '@/components/CodeBlockWrapper'
@@ -19,10 +20,9 @@ export default async function SciencePage() {
   return (
     <div className="science-page">
 
-      <header className="research-intro">
-        <h1 id="my-research--impact">{frontmatter.title}</h1>
+      <PageHeader title={frontmatter.title} id="my-research--impact">
         <p>I study how pathogens evolve and spread, and build tools that help public health teams interpret genomic data.</p>
-      </header>
+      </PageHeader>
 
       <section className="research-highlights" aria-labelledby="research-highlights-title">
         <h2 id="research-highlights-title">Research in practice</h2>

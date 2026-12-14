@@ -1,38 +1,8 @@
-.page {
-  --teaching-rule: var(--section-rule);
-  max-width: var(--content-frame);
-  margin-inline: auto;
-  padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
-}
-
-.intro {
-  display: grid;
-  justify-items: start;
-  gap: 0.85rem;
-  margin-bottom: clamp(2.5rem, 6vw, 5rem);
-}
-
-.page :is(h1, h2, h3, p) {
-  margin: 0;
-}
-
 .introLinks {
   display: flex;
+  margin-block-start: 0.85rem;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
-}
-
-.intro h1 {
-  font-size: clamp(3.25rem, 7.5vw, 6rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-}
-
-.intro p {
-  max-width: 46ch;
-  font-size: clamp(1.2rem, 2.25vw, 1.6rem);
-  line-height: 1.45;
 }
 
 .page a {
@@ -48,7 +18,12 @@
   grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
   gap: 1.4rem 3rem;
   padding-block: 1.6rem;
-  border-top: 1px solid var(--teaching-rule);
+  border-top: 1px solid var(--section-rule);
+}
+
+.section h2,
+.entries :is(h3, p) {
+  margin: 0;
 }
 
 .section + .section {
@@ -67,7 +42,7 @@
 }
 
 .entries > li + li {
-  border-top: 1px solid var(--teaching-rule);
+  border-top: 1px solid var(--section-rule);
   margin-top: 1.3rem;
   padding-top: 1.3rem;
 }
