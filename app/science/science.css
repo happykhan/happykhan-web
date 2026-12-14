@@ -504,8 +504,11 @@
   text-underline-offset: 0.18em;
 }
 
+.science-page > header > p {
+  max-width: none;
+}
+
 .research-overview {
-  max-width: var(--prose-width);
   border: 0;
   padding: 0;
 }
