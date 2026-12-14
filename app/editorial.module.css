@@ -60,7 +60,7 @@
 }
 
 .leadCopy h3 {
-  font-size: clamp(36px, 4.1vw, 62px);
+  font-size: clamp(36px, 4.1vw, 52px);
   font-weight: 650;
   line-height: 0.99;
   text-wrap: balance;
@@ -73,8 +73,10 @@
 .leadCopy .deck {
   max-width: 43ch;
   margin-top: 22px;
-  font-size: clamp(20px, 1.65vw, 25px);
+  font-size: 21px;
   line-height: 1.38;
+  text-align: left;
+  hyphens: manual;
 }
 
 .leadCopy .byline {
@@ -132,7 +134,7 @@
 
 .dispatches h3 {
   margin: 10px 0 13px;
-  font-size: clamp(25px, 2.7vw, 39px);
+  font-size: clamp(25px, 2.7vw, 32px);
   font-weight: 650;
   line-height: 1.06;
   text-wrap: balance;
