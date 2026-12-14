@@ -76,6 +76,7 @@
   line-height: 1.45;
 }
 
+.contribution a,
 .preview figcaption a {
   text-decoration: underline;
   text-underline-offset: 0.18em;

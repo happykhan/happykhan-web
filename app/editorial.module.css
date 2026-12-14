@@ -252,35 +252,41 @@
   --accent: var(--color-primary-hover);
 }
 
+.writing .indexHeader h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.625rem);
+}
+
 .writingList {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.writingList li {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-block: 0.9rem;
+}
+
+.writingList li + li {
+  border-block-start: 1px solid var(--rule);
+}
+
 .writingList h3 {
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-  line-height: 1.25;
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.35;
 }
 
 .writingList time {
-  display: block;
-  margin-block-start: 0.35rem;
   color: var(--color-text-secondary);
+  font-size: 0.9375rem;
 }
 
-@media (max-width: 680px) {
-  .writingList {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .writingList li + li {
-    border-block-start: 1px solid var(--rule);
-    margin-block-start: 1rem;
-    padding-block-start: 1rem;
+@media (width > 680px) {
+  .writingList li {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: baseline;
+    gap: 1.5rem;
   }
 }
