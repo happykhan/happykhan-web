@@ -17,10 +17,10 @@ const softwareList = [
     action: 'Explore EnteroBase',
     url: 'https://enterobase.warwick.ac.uk/',
     preview: {
-      src: '/images/software/enterobase.webp',
-      alt: 'Rows of strain records with names, accessions and assembly status.',
-      caption: 'Search results show strain IDs, data sources and assembly status.',
-      credit: { label: 'EnteroBase docs', href: 'https://enterobase.readthedocs.io/en/latest/features/main-search-page.html' },
+      src: '/images/software/enterobase-search.webp',
+      alt: 'The Name filter is set to K-12 (MG1655), with seven assembled strain records listed below.',
+      caption: 'A live search for E. coli K-12 MG1655 returned seven strain records.',
+      credit: { label: 'EnteroBase v2.0', href: 'https://enterobase.warwick.ac.uk/species/ecoli/search_strains' },
     },
   },
   {
@@ -42,6 +42,7 @@ const softwareList = [
     contribution: 'I created and maintain the Java desktop application.',
     action: 'Download BRIG',
     url: 'https://brig.sourceforge.net/',
+    browserVersion: { title: 'BRIGx', url: 'https://brigx.genomicx.org/' },
     preview: {
       src: '/images/brig-published-comparison.jpg',
       alt: 'A reference genome surrounded by coloured comparison rings with gaps.',
@@ -93,11 +94,14 @@ export default function SoftwarePage() {
     <section className={styles.software} aria-labelledby="software-heading">
       <PageHeader title="Software" id="software-heading" />
       <div className={styles.projects}>
-        {softwareList.map(({ title, description, contribution, action, url, preview }) => (
+        {softwareList.map(({ title, description, contribution, action, url, browserVersion, preview }) => (
           <article key={title} className={styles.project}>
             <h2>{title}</h2>
             <p>{description}</p>
-            <p className={styles.contribution}>{contribution}</p>
+            <p className={styles.contribution}>
+              {contribution}
+              {browserVersion && <> Try <a href={browserVersion.url}>{browserVersion.title}</a> for circular genome comparisons in your browser.</>}
+            </p>
             <figure className={styles.preview}>
               <a className={styles.previewImage} href={preview.src} aria-label={`View full-size ${title} preview`}>
                 <Image
