@@ -116,7 +116,7 @@ export default function ImpactCarousel({ vignettes }) {
             
             <div style={{ background: 'var(--color-bg-secondary)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
               <strong>Evidence & Impact:</strong>
-              <div style={{ fontFamily: 'var(--font-mono)', marginTop: '0.5rem', fontSize: '0.9rem' }}>
+              <div style={{ marginTop: '0.5rem', fontSize: '0.95rem', color: 'var(--color-text-secondary)' }}>
                 {renderWithLinks(selectedCard.evidence)}
               </div>
             </div>
