@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader'
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import styles from './software.module.css'
 
@@ -55,7 +56,7 @@ const softwareList = [
 export default function SoftwarePage() {
   return (
     <section className={styles.software} aria-labelledby="software-heading">
-      <h1 id="software-heading">Software</h1>
+      <PageHeader title="Software" id="software-heading" />
       <div className={styles.projects}>
         {softwareList.map(({ title, description, contribution, action, url }) => (
           <article key={title} className={styles.project}>

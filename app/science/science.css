@@ -466,23 +466,10 @@
   .science-hero .lead { font-size: 1.15rem; }
 }
 
-.research-intro > p,
-.research-overview {
-  max-width: var(--prose-width);
-}
-
-.research-intro h1 {
-  margin-block-start: 0;
-}
-
-.research-intro > p {
-  font-size: 1.2rem;
-}
-
 .research-highlights {
-  border-block: 1px solid var(--section-rule);
-  padding-block: 1.35rem 1.6rem;
-  margin-block: 1.8rem 2.4rem;
+  border-block-end: 1px solid var(--section-rule);
+  padding-block-end: 1.6rem;
+  margin-block-end: 2.4rem;
 }
 
 .research-highlights h2,
@@ -518,6 +505,7 @@
 }
 
 .research-overview {
+  max-width: var(--prose-width);
   border: 0;
   padding: 0;
 }

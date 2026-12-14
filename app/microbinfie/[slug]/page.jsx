@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata.mjs'
 import { listMicrobinfie, readMicrobinfie } from "@/lib/content.mjs"
 import CodeBlockWrapper from '@/components/CodeBlockWrapper'
+import SoundCloudPlayer, { getSoundCloudTrackId } from '@/components/SoundCloudPlayer'
 import GuestCard from '@/components/GuestCard'
 import { SoundCloudIcon, ApplePodcastsIcon, SpotifyIcon, RSSIcon, DownloadIcon } from '@/components/PodcastPlatformIcons'
 
@@ -23,15 +24,8 @@ export default async function MicrobinfiePostPage({ params }) {
   const { slug } = await params
   const { frontmatter, content } = await readMicrobinfie(slug)
   
-  // Extract SoundCloud track ID from GUID (format: tag:soundcloud,2010:tracks/679080552)
-  let trackId = null
-  if (frontmatter.guid) {
-    const guidMatch = frontmatter.guid.match(/tracks\/(\d+)/)
-    if (guidMatch) {
-      trackId = `soundcloud%3Atracks%3A${guidMatch[1]}`
-    }
-  }
-  
+  const trackId = getSoundCloudTrackId(frontmatter.guid)
+
   return (
     <article>
       <h1>{frontmatter.title || slug}</h1>
@@ -80,15 +74,7 @@ export default async function MicrobinfiePostPage({ params }) {
         {/* SoundCloud Player */}
         {trackId && (
           <div style={{ marginBottom: '1.5rem' }}>
-            <iframe 
-              width="100%" 
-              height="166" 
-              scrolling="no" 
-              frameBorder="no" 
-              allow="autoplay"
-              src={`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${trackId}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true`}
-              style={{ border: 'none', borderRadius: '4px' }}
-            />
+            <SoundCloudPlayer trackId={trackId} title={frontmatter.title || slug} />
           </div>
         )}
 

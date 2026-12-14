@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useSyncExternalStore } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import SoundCloudPlayer, { getSoundCloudTrackId } from './SoundCloudPlayer'
 import { SoundCloudIcon, DownloadIcon } from './PodcastPlatformIcons'
 
 // Simple markdown to HTML converter for excerpts
@@ -22,19 +23,26 @@ function renderMarkdown(text) {
     .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
 }
 
-  // Extract track ID from GUID format: tag:soundcloud,2010:tracks/{trackId}
-  const extractTrackId = (guid) => {
-    if (!guid) return null
-    const match = guid.match(/tracks\/(\d+)/)
-    return match ? match[1] : null
-  }
+const EPISODES_PER_PAGE = 10
 
-  // Pagination
-  const EPISODES_PER_PAGE = 10
+function watchTheme(onChange) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
+}
+
+function currentThemeIsDark() {
+  return document.documentElement.classList.contains('dark')
+}
+
+function initialThemeIsDark() {
+  return false
+}
 
 export default function MicrobinfieFilter({ episodes }) {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const dark = useSyncExternalStore(watchTheme, currentThemeIsDark, initialThemeIsDark)
   
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedTag, setSelectedTag] = useState(null)
@@ -285,17 +293,10 @@ export default function MicrobinfieFilter({ episodes }) {
                     )}
                     {/* SoundCloud mini player */}
                     {(() => {
-                      const trackId = extractTrackId(episode.guid)
+                      const trackId = getSoundCloudTrackId(episode.guid)
                       return trackId ? (
                         <div style={{ marginTop: '0.75rem' }}>
-                          <iframe
-                            width="100%"
-                            height="20"
-                            scrolling="no"
-                            frameBorder="no"
-                            allow="autoplay"
-                            src={`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${trackId}&color=%23ff5500&inverse=false&auto_play=false&show_user=true`}
-                          />
+                          <SoundCloudPlayer trackId={trackId} title={episode.title} compact dark={dark} />
                         </div>
                       ) : null
                     })()}
