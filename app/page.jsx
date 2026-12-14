@@ -95,7 +95,7 @@ export default async function HomePage() {
             </article>
             <article>
               <p className={editorial.source}>MicroBinfie · Episode 150 · March 2026</p>
-              <h3><a href="https://microbinfie.github.io/2026/03/12/150-genomicx.html">Could I trust the browser <span className={editorial.linkEnd}>version? <Arrow /></span></a></h3>
+              <h3><a href="https://microbinfie.github.io/2026/03/12/150-genomicx.html">Could I trust the AI’s <span className={editorial.linkEnd}>output? <Arrow /></span></a></h3>
               <p>Researchers wanted to use familiar tools without installing Linux or uploading their files. AI helped me build the browser interface. When I asked it to compare the browser and desktop versions of Mash, it reported matching results on one small test. A full benchmark was still ahead.</p>
             </article>
           </div>
