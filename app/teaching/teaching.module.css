@@ -18,7 +18,12 @@
   grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
   gap: 1.4rem 3rem;
   padding-block: 1.6rem;
-  border-top: 1px solid var(--section-rule);
+  border-block-start: 1px solid var(--section-rule);
+}
+
+.page > header + .section {
+  border-block-start: 0;
+  padding-block-start: 0;
 }
 
 .section h2,
