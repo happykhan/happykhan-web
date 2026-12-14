@@ -48,7 +48,7 @@ export default async function HomePage() {
               src="/images/nabil-interview-colour.webp"
               alt="Nabil-Fareed Alikhan beside a window, wearing glasses and a bow tie"
               fill
-              sizes="(max-width: 680px) 100vw, 74vw"
+              sizes="(max-width: 680px) 100vw, min(74vw, 63rem)"
               style={{ objectFit: 'cover', objectPosition: 'var(--portrait-position)' }}
               preload
             />
@@ -57,7 +57,7 @@ export default async function HomePage() {
               src="/images/nabil-interview-candlelit.webp"
               alt="Nabil-Fareed Alikhan beside a candlelit window at night, wearing glasses and a bow tie"
               fill
-              sizes="(max-width: 680px) 100vw, 74vw"
+              sizes="(max-width: 680px) 100vw, min(74vw, 63rem)"
               style={{ objectFit: 'cover', objectPosition: 'var(--portrait-position)' }}
               fetchPriority="high"
             />
