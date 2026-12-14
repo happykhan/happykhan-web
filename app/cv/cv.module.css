@@ -10,8 +10,7 @@
 
 :global(.site-main):has(> .cv) {
   display: flow-root;
-  max-width: calc(var(--max-width) + 4rem);
-  padding: 0 2rem 2rem;
+  padding-block: 0 2rem;
   background-color: var(--cv-paper);
   box-shadow: 0 0 20px rgb(0 0 0 / 10%);
 }
@@ -41,10 +40,4 @@
   text-align: start;
   text-align-last: auto;
   hyphens: manual;
-}
-
-@media (max-width: 768px) {
-  :global(.site-main):has(> .cv) {
-    padding-inline: 1rem;
-  }
 }

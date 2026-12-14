@@ -1,8 +1,3 @@
-.software {
-  max-width: 66rem;
-  margin-inline: auto;
-}
-
 .software h1 {
   margin-block-start: 0;
   font-size: clamp(2.85rem, 6.3vw, 5.5rem);

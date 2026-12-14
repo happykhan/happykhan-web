@@ -11,7 +11,7 @@
 }
 
 .sheet {
-  max-width: var(--measure);
+  max-width: var(--content-frame);
   margin-inline: auto;
   padding: 50px var(--gutter) 42px;
 }

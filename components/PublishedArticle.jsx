@@ -28,7 +28,7 @@ export default function PublishedArticle({ slug, data, outline, children, classN
       )}
       {outline}
       <CodeBlockWrapper>
-        {content ?? <div dangerouslySetInnerHTML={{ __html: fallbackHtml }} />}
+        {content ?? <div data-article-fallback dangerouslySetInnerHTML={{ __html: fallbackHtml }} />}
       </CodeBlockWrapper>
       {children}
     </article>

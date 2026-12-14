@@ -48,7 +48,7 @@
   display: flex;
   align-items: center;
   gap: 1.1rem;
-  max-width: var(--measure);
+  max-width: var(--content-frame);
   margin-inline: auto;
   padding: 0.85rem var(--gutter);
 }
@@ -93,7 +93,7 @@
 .heroInner {
   display: flex;
   align-items: center;
-  width: min(var(--measure), 100%);
+  width: min(var(--content-frame), 100%);
   min-height: clamp(30rem, 46vw, 42rem);
   margin-inline: auto;
   padding: 3.5rem var(--gutter);
@@ -154,7 +154,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 1.5rem 8%;
-  max-width: var(--measure);
+  max-width: var(--content-frame);
   margin-inline: auto;
   padding: 3.5rem var(--gutter);
 }
