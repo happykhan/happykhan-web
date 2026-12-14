@@ -244,3 +244,41 @@
   .tools article,
   .tools article + article { margin-top: 18px; padding: 18px 0 0; border-top: 1px solid var(--rule); }
 }
+
+.writing {
+  --rule: var(--section-rule);
+  --accent: var(--color-primary-hover);
+}
+
+.writingList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.writingList h3 {
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1.25;
+}
+
+.writingList time {
+  display: block;
+  margin-block-start: 0.35rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 680px) {
+  .writingList {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .writingList li + li {
+    border-block-start: 1px solid var(--rule);
+    margin-block-start: 1rem;
+    padding-block-start: 1rem;
+  }
+}

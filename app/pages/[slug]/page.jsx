@@ -1,4 +1,5 @@
 import { listPages, readPage } from "@/lib/content.mjs"
+import CitationMetrics from '@/components/CitationMetrics'
 
 export async function generateStaticParams() {
   const items = await listPages()
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }) {
 
 export default async function StaticPage({ params }) {
   const { slug } = await params
-  const { frontmatter, content } = await readPage(slug)
+  const { frontmatter, content } = await readPage(slug, { CitationMetrics })
   return (
     <article>
       <h1>{frontmatter.title || slug}</h1>

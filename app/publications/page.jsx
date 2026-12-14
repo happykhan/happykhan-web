@@ -1,5 +1,4 @@
 import { pageMetadata } from '@/lib/page-metadata.mjs'
-import { Suspense } from 'react'
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { getPublications } from '@/lib/publications.mjs'
@@ -33,9 +32,5 @@ export default async function PublicationsPage() {
     return yearB - yearA
   })
   
-  return (
-    <Suspense fallback={<div>Loading publications…</div>}>
-      <PublicationsClient publications={sorted} />
-    </Suspense>
-  )
+  return <PublicationsClient publications={sorted} />
 }

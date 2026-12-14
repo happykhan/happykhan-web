@@ -19,8 +19,25 @@ export default async function SciencePage() {
   return (
     <div className="science-page">
 
-      {/* Main Content from Markdown (Vision) */}
-      <section className="vision-section" style={{ borderTop: 'none', padding: '0' }}>
+      <header className="research-intro">
+        <h1 id="my-research--impact">{frontmatter.title}</h1>
+        <p>I study how pathogens evolve and spread, and build tools that help public health teams interpret genomic data.</p>
+      </header>
+
+      <section className="research-highlights" aria-labelledby="research-highlights-title">
+        <h2 id="research-highlights-title">Research in practice</h2>
+        <div className="research-highlights-list">
+          {frontmatter.highlights.map(({ id, title, summary, url, link }) => (
+            <article id={id} key={id}>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <a href={url}>{link}</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="vision-section research-overview" aria-label="Research overview">
         <CodeBlockWrapper>
           {content}
         </CodeBlockWrapper>

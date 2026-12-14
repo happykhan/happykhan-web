@@ -1,9 +1,6 @@
 
 description: "Senior bioinformatician and microbial genomicist with more than 15 years' experience developing scientific software, analysing pathogen populations and delivering genomic-surveillance programmes."
 stats:
-  hIndex: 32
-  citations: 13100
-  citationsVerified: 13 December 2026
   yearsExperience: 15
   softwareDownloads: 94150
 grants:
@@ -165,10 +162,10 @@ software:
     role: Development-team member
     contribution: Built species-specific analysis containers, integrated genomic quality controls and developed automated interpretation of AMRFinderPlus outputs.
     url: https://pathogen.watch/
-  - name: QualiBact
+  - name: QC.watch / QualiBact
     role: Designer and developer
     contribution: Created a species-aware bacterial assembly-quality framework benchmarked on 2,440,377 assemblies across 307 species.
-    url: https://github.com/quadram-institute-bioscience/qualibact
+    url: https://www.qc.watch/
   - name: EnteroBase and GrapeTree
     role: Developer and co-developer
     contribution: Developed EnteroBase middleware, APIs and database design; co-developed and continue to maintain GrapeTree.
