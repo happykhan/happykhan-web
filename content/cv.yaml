@@ -30,6 +30,18 @@ grants:
     role: Inherited on appointment as Interim Head of Informatics
     year: 2022
 invited_speakers:
+  - title: From hackathon idea to useful output
+    event: SPREAD Hackathon, Statens Serum Institut (invited speaker and mentor)
+    location: Copenhagen, Denmark
+    date: 2026-11-05
+  - title: Pathogenwatch 2.0
+    event: 16th Global Microbial Identifier Conference (GMI16)
+    location: Tunis, Tunisia
+    date: 2026-09-25
+  - title: WHO Genomics Costing Tool
+    event: 16th Global Microbial Identifier Conference (GMI16)
+    location: Tunis, Tunisia
+    date: 2026-09-25
   - title: Pathogenesis of enteric pathogens; a genomic approach
     event: The Festival of Genomics & Biodata 2026
     location: ExCel, London, UK
@@ -111,6 +123,7 @@ positions:
       - Work within the PathogenWatch and AMRwatch development teams; built and benchmarked E. coli and Salmonella analysis containers and integrated BactScout and QualiBact quality controls into PathogenWatch
       - Designed QualiBact, deriving versioned assembly-quality thresholds from 2,440,377 assemblies across 307 bacterial species and testing how failed quality control changes AMR detection
       - Coordinate bioinformatics delivery across GHRU2 partner sites, including proficiency testing across five international organisations
+      - Co-managed the CGPS stand at the African Society for Laboratory Medicine (ASLM) 2026 conference in Cape Town and recruited early users for the Pathogenwatch Local closed beta
       - Contribute genomic-surveillance expertise to draft WHO AMR guidance, PATH-SAFE national recommendations and training in PathogenWatch, Microreact and genomic epidemiology
       - Contributed to vaccines.watch through design discussion and review, and provided input on the manuscript
   - title: Interim Head of Informatics
@@ -179,6 +192,12 @@ software:
     contribution: Develop browser-based scientific software using TypeScript, React and WebAssembly.
     url: https://genomicx.org/
 service:
+  - role: External Advisory Board Member
+    org: MRC Microbes, Microbiomes and Bioinformatics Doctoral Training Partnership, Norwich Research Park
+    years: 2026–present
+  - role: Scientific Programme Committee Member
+    org: Applied Bioinformatics and Public Health Microbiology (ABPHM) 2027
+    years: 2026–2027
   - role: Technical Group Member
     org: UKHSA TARZET Invasive Meningococcal Disease Technical Group
     years: 2026
@@ -209,8 +228,14 @@ service:
 publications_link: "/publications"
 
 teaching:
+  - year: "October 2026"
+    description: "CADA AI for Public Health Workshop, Bangalore, India. Developed practical exercises, teaching materials and participant feedback for AI-assisted bioinformatics training."
   - year: "2025-present"
     description: PhD co-supervisor (Wa Ode Dwi Daningrat), University of Oxford
+  - year: "2024"
+    description: "GenEpi-BioTrain, Institut Pasteur: Delivered practical training in sequencing data, genome assembly and quality control for an ECDC-funded genomic epidemiology course."
+  - year: "2024"
+    description: "Genomic Pathogen Surveillance, SANBI: Contributed a recorded teaching session and co-developed the workshop handbook."
   - year: "2021–2024"
     description: Bioinformatics lead and board member of the Microbes, Microbiomes and Bioinformatics Doctoral Training Partnership (MMBDTP)
   - year: "2021"
