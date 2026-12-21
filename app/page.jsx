@@ -38,8 +38,8 @@ export default async function HomePage() {
             <p className={styles.role}>Senior Bioinformatician, University of Oxford</p>
             <p className={styles.promise}>I study pathogens, pandemics and the promise and perils of AI.</p>
             <nav className={styles.heroLinks} aria-label="About my work">
-              <a href="/science">Research <span aria-hidden="true">→</span></a>
-              <a href="/cv">CV <span aria-hidden="true">→</span></a>
+              <span><a href="/science">Research</a> <span aria-hidden="true">→</span></span>
+              <span><a href="/cv">CV</a> <span aria-hidden="true">→</span></span>
             </nav>
           </div>
           <div className={styles.portrait}>

@@ -24,6 +24,9 @@ function cleanTex(text) {
 // Convert "YYYY-MM-DD" to "Jan 2026"
 function formatDate(dateStr) {
     if (!dateStr) return ''
+    if (typeof dateStr === 'string' && /^\d{4}-\d{2}$/.test(dateStr)) {
+        return new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(dateStr))
+    }
     try {
         const date = new Date(dateStr)
         if (isNaN(date.getTime())) return dateStr // Return original if not a valid date
@@ -382,7 +385,7 @@ export default async function PrintCVPage() {
         <Section title="Organised Meetings">
             {organisedMeetings.map((meeting, i) => (
                 <div key={i} style={{ marginBottom: '0.6rem', display: 'grid', gridTemplateColumns: '120px 1fr', pageBreakInside: 'avoid' }}>
-                    <div style={{ fontSize: '9pt', color: '#666' }}>{formatDate(meeting.date)}</div>
+                    <div style={{ fontSize: '9pt', color: '#666' }}>{meeting.dateLabel ?? formatDate(meeting.date)}</div>
                     <div>
                         <div style={{ fontSize: '10pt', fontWeight: 600 }}>{meeting.title}</div>
                         <div style={{ fontSize: '9pt', fontStyle: 'italic' }}>{meeting.location}</div>

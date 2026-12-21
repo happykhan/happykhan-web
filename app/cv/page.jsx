@@ -176,7 +176,7 @@ export const metadata = pageMetadata({
     <CVSectionToggle title="Organised Meetings">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.5rem', marginBottom: '1.1rem' }}>
         {organisedMeetings.map((item, i) => (
-          <ConferenceCard key={i} title={item.title} location={item.location} date={item.date} />
+          <ConferenceCard key={i} title={item.title} location={item.location} date={item.date} dateLabel={item.dateLabel} />
         ))}
       </div>
     </CVSectionToggle>

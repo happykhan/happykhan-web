@@ -1,5 +1,8 @@
 function formatDate(date) {
   if (!date) return '';
+  if (typeof date === 'string' && /^\d{4}-\d{2}$/.test(date)) {
+    return new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
+  }
   // Accepts string or Date
   const d = typeof date === 'string' ? new Date(date) : date;
   if (isNaN(d)) return '';
@@ -7,7 +10,7 @@ function formatDate(date) {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-export default function ConferenceCard({ title, event, location, date }) {
+export default function ConferenceCard({ title, event, location, date, dateLabel }) {
   return (
     <div style={{
       background: 'var(--card-bg)',
@@ -25,7 +28,7 @@ export default function ConferenceCard({ title, event, location, date }) {
       </div>
       <div style={{ fontSize: '0.87rem', color: 'var(--card-meta)', lineHeight: 1.18 }}>
         {location}
-        {date && <span style={{ color: 'var(--card-date)' }}>&nbsp;|&nbsp;{formatDate(date)}</span>}
+        {date && <span style={{ color: 'var(--card-date)' }}>{location && '\u00a0|\u00a0'}{dateLabel ?? formatDate(date)}</span>}
       </div>
     </div>
   )
