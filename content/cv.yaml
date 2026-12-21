@@ -195,9 +195,6 @@ service:
   - role: External Advisory Board Member
     org: MRC Microbes, Microbiomes and Bioinformatics Doctoral Training Partnership, Norwich Research Park
     years: 2026–present
-  - role: Scientific Programme Committee Member
-    org: Applied Bioinformatics and Public Health Microbiology (ABPHM) 2027
-    years: 2026–2027
   - role: Technical Group Member
     org: UKHSA TARZET Invasive Meningococcal Disease Technical Group
     years: 2026

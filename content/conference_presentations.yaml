@@ -133,6 +133,10 @@ conference_posters:
     location: "University of Queensland, St Lucia, QLD"
     date: 2009-11-24
 organised_meetings:
+  - title: "Applied Bioinformatics and Public Health Microbiology (ABPHM) 2027: Scientific Programme Committee Member"
+    location: Wellcome Genome Campus, Hinxton, UK
+    date: 2027-06-16
+    dateLabel: 16–18 June 2027
   - title: 12th Microbial Bioinformatics Hackathon
     location: 14th edition of the International Meeting on Microbial Epidemiological Markers, Porto, Portugal
     date: 2025-09-15
